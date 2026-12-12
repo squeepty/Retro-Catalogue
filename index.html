@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f2f0e8" />
+    <meta name="description" data-i18n-content="timelineMeta" content="Explore 54 classic computers and game consoles in an illustrated timeline from 1976 to 2000. Discover the machines that made a generation." />
+    <title data-i18n="timelineTitle">Retro History — Small machines. Big possibilities.</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script src="/src/theme.js"></script>
+    <link rel="stylesheet" href="/src/styles.css" />
+    <script type="module" src="/src/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#timeline" data-i18n="skipTimeline">Skip to the timeline</a>
+    <header class="masthead">
+      <a class="wordmark" href="#" data-i18n-label="home" aria-label="Retro History home"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 4h34v24H24v5h9v4H7v-4h9v-5H3z" fill="currentColor"/><path d="M8 9h24v14H8z" fill="var(--paper)"/><path d="M12 13h7v6h-7zm10 0h6v2h-6zm0 4h6v2h-6z" fill="currentColor"/></svg><span>RETRO<span class="wordmark-light">HISTORY</span></span></a>
+      <nav data-i18n-label="navigation" aria-label="Main navigation">
+        <a class="nav-timeline" href="#timeline"><span data-i18n="navTimeline">Explore the timeline</span> <span aria-hidden="true">↘</span></a>
+        <a class="nav-catalogue" href="/catalogue.html" data-language-link data-i18n="catalogue">Catalogue</a>
+        <button class="text-button" data-about data-i18n-label="aboutArchive" aria-label="About the archive"><span data-i18n="about">About</span><span class="nav-about-detail"> <span data-i18n="aboutDetail">the archive</span></span> <span aria-hidden="true">↗</span></button>
+        <button class="language-toggle" type="button" data-language-toggle hidden></button>
+        <button class="theme-toggle" type="button" data-theme-toggle hidden></button>
+      </nav>
+      <span class="edition">VOL. 01 <span>1976—2000</span></span>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-dot"></span> <span data-i18n="heroEyebrow">A LOVE LETTER TO THE ORIGINALS</span></p>
+          <h1 id="hero-title"><span data-i18n="heroFirst">Small machines.</span><br /><span data-i18n="heroSecond">Big</span> <span class="hero-highlight" data-i18n="heroHighlight">possibilities.</span></h1>
+          <p class="hero-description" data-i18n="heroDescription">Before everything fit in your pocket, a whole new world fit on your desk. Meet the computers and consoles that made a generation.</p>
+          <a class="explore-button" href="#timeline"><span class="button-label" data-i18n="heroAction">Take a trip back</span> <span aria-hidden="true">↓</span></a>
+          <div class="hero-stats"><span><strong id="total-machines">54</strong> <span data-i18n="heroMachines">iconic machines</span></span><span><strong>25</strong> <span data-i18n="heroYears">years of possibility</span></span></div>
+        </div>
+        <div class="hero-exhibit" data-i18n-label="exhibitLabel" aria-label="A selection of classic hardware">
+          <div class="exhibit-grid" aria-hidden="true"></div>
+          <p class="exhibit-caption" data-i18n="exhibitCaption">THE FUTURE USED TO LOOK LIKE THIS.</p>
+          <div class="hero-image hero-image-computer" id="hero-computer"></div>
+          <div class="hero-image hero-image-console" id="hero-console"></div>
+          <div class="exhibit-sticker" aria-hidden="true">100%<span class="sticker-label"><span data-i18n="stickerFirst">GOOD OLD</span><br /><span data-i18n="stickerSecond">HARDWARE</span></span><svg viewBox="0 0 30 20"><path d="m2 10 7 7L28 2" fill="none" stroke="currentColor" stroke-width="3"/></svg></div>
+          <div class="exhibit-index"><span data-i18n="insertMemory">INSERT MEMORY_</span><span>01 / 54</span></div>
+        </div>
+      </section>
+
+      <div class="archive-strip"><span data-i18n="personalComputers">PERSONAL COMPUTERS</span><span class="strip-spark" aria-hidden="true">✳</span><span data-i18n="homeConsoles">HOME CONSOLES</span><span class="strip-spark" aria-hidden="true">✳</span><span data-i18n="pocketWorlds">POCKET-SIZED WORLDS</span><span class="strip-spark" aria-hidden="true">✳</span><span data-i18n="endlessPossibilities">ENDLESS POSSIBILITIES</span></div>
+
+      <section class="timeline-section" id="timeline" aria-labelledby="timeline-title">
+        <div class="section-intro"><div><p class="eyebrow" data-i18n="introEyebrow">THE HARDWARE. THE HISTORY.</p><h2 id="timeline-title"><span data-i18n="introTitle">One timeline.</span> <em data-i18n="introEmphasis">Countless firsts.</em></h2></div><p><span data-i18n="introFirst">Two sides of the same revolution.</span><br /> <span data-i18n="introSecond">Follow the years. Find your first machine.</span></p></div>
+
+        <div class="toolbar">
+          <div class="category-filters" role="group" data-i18n-label="filters" aria-label="Filter by machine type"><button class="filter-button active" data-category="all" aria-pressed="true"><span data-i18n="allMachines">All machines</span> <span id="all-count">54</span></button><button class="filter-button" data-category="computer" aria-pressed="false"><span class="category-dot computer-dot" aria-hidden="true"></span><span data-i18n="computers">Computers</span></button><button class="filter-button" data-category="console" aria-pressed="false"><span class="category-dot console-dot" aria-hidden="true"></span><span data-i18n="consoles">Consoles</span></button></div>
+          <label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span class="sr-only" data-i18n="searchLabel">Search machines</span><input id="search" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Find a machine…" autocomplete="off" aria-controls="timeline-content"/><kbd aria-hidden="true">/</kbd></label>
+        </div>
+        <div class="timeline-tools"><p id="result-count" role="status" aria-live="polite" aria-atomic="true">Loading the archive…</p><nav class="decade-nav" data-i18n-label="jumpLabel" aria-label="Jump to a decade" id="decade-nav"></nav></div>
+        <div class="column-headings" aria-hidden="true"><span class="computer-heading"><span class="category-dot computer-dot"></span> <span data-i18n="computerHeading">THE COMPUTERS</span> <small data-i18n="computerTagline">CREATE. CODE. EXPLORE.</small></span><span class="year-heading" data-i18n="yearHeading">YEAR</span><span class="console-heading"><span class="category-dot console-dot"></span> <span data-i18n="consoleHeading">THE CONSOLES</span> <small data-i18n="consoleTagline">PLUG IN. PRESS PLAY.</small></span></div>
+        <div id="timeline-content" class="timeline-content">
+          <span class="timeline-axis" aria-hidden="true"></span>
+          <div id="timeline-years"></div>
+        </div>
+        <div class="empty-state" id="empty-state" hidden><span class="empty-icon" aria-hidden="true">⌕</span><h3 data-i18n="emptyTitle">No signal found.</h3><p data-i18n="emptyText">Try another machine, maker, or year.</p><button class="explore-button" id="reset-filters"><span class="button-label" data-i18n="reset">Show all machines</span> <span aria-hidden="true">↗</span></button></div>
+        <noscript><p class="noscript">Enable JavaScript to explore the interactive timeline.</p></noscript>
+        <div class="timeline-end"><span aria-hidden="true">✳</span><p><span data-i18n="endFirst">The timeline ends.</span><br /><strong data-i18n="endSecond">The influence doesn’t.</strong></p><a href="#"><span data-i18n="backToTop">Back to the beginning</span> <span aria-hidden="true">↑</span></a></div>
+      </section>
+    </main>
+
+    <footer class="footer"><a class="footer-mark" href="#">RETRO HISTORY<span data-i18n="footerTagline">Made of memories. Built for discovery.</span></a><p data-i18n="footerSource">Dates and system groupings follow the original catalog.</p><button class="text-button" data-about><span data-i18n="sources">Sources &amp; image credits</span> <span aria-hidden="true">↗</span></button></footer>
+
+    <dialog id="about-dialog" aria-labelledby="about-title">
+      <div class="dialog-heading"><p class="eyebrow" data-i18n="dialogEyebrow">THE SMALL PRINT</p><button class="close-button" id="close-about" data-i18n-label="closeAbout" aria-label="Close archive information">×</button></div>
+      <h2 id="about-title" data-i18n="dialogTitle">Every machine has a story.</h2>
+      <p data-i18n="dialogIntro">This illustrated timeline covers 54 computers and consoles from 1976 through 2000. Computers sit on the left; home consoles and handhelds sit on the right.</p>
+      <h3 data-i18n="datesHeading">A note on dates</h3>
+      <p data-i18n="datesText">Years and grouped models follow the source catalog. Some entries combine machines released in different years, and some catalog dates differ from the linked article. Open “Catalog note” on those entries for context. This is a curated collection, not a complete history of every system.</p>
+      <h3 data-i18n="curiosityHeading">Follow your curiosity</h3>
+      <p data-i18n="curiosityText">Each machine links to Wikipedia for its broader history. Hardware photography comes from Wikimedia Commons; original images, authors, and available license details are linked below. Grouped entries show one representative model. Images are resized and displayed against tinted backgrounds.</p>
+      <details class="credits-details"><summary><span data-i18n="credits">Hardware photography &amp; credits</span> <span id="credit-count"></span></summary><ul id="image-credits"></ul></details>
+      <div class="dialog-footer"><span data-i18n="dialogFooter">KEEP THE CURIOSITY. PASS IT ON.</span></div>
+    </dialog>
+  </body>
+</html>

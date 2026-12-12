@@ -1,0 +1,272 @@
+[
+  {
+    "id": "channel-f",
+    "title": "Fairchild Channel F",
+    "filename": "Fairchild-Channel-F.jpg"
+  },
+  {
+    "id": "atari-2600",
+    "title": "Atari 2600",
+    "filename": "Atari-2600-Wood-4Sw-Set.png"
+  },
+  {
+    "id": "trs-80",
+    "title": "TRS-80",
+    "filename": "Radioshack_TRS80-IMG_7206.jpg"
+  },
+  {
+    "id": "apple-ii",
+    "title": "Apple II",
+    "filename": "Apple II, 1977, Computer History Museum.jpg"
+  },
+  {
+    "id": "odyssey-2",
+    "title": "Magnavox Odyssey 2",
+    "filename": "Magnavox-Odyssey-2-Console-Set.jpg"
+  },
+  {
+    "id": "exidy-sorcerer",
+    "title": "Exidy Sorcerer",
+    "filename": "Exidy_Sorcerer_(retouch).jpg"
+  },
+  {
+    "id": "bally-astrocade",
+    "title": "Bally Astrocade",
+    "filename": "Bally-Arcade-Console.jpg"
+  },
+  {
+    "id": "atari-400-800",
+    "title": "Atari 8-bit computers",
+    "filename": "Atari-800-Computer-FL.jpg"
+  },
+  {
+    "id": "ti-99-4a",
+    "title": "TI-99/4A",
+    "filename": "Texas Instruments TI-99-4A (white bg).jpg"
+  },
+  {
+    "id": "intellivision",
+    "title": "Intellivision",
+    "filename": "Intellivision-Console-Set.png"
+  },
+  {
+    "id": "vic-20",
+    "title": "VIC-20",
+    "filename": "Commodore-VIC-20-FL.jpg"
+  },
+  {
+    "id": "game-and-watch",
+    "title": "Game & Watch",
+    "filename": "Game-and-watch-ball.png"
+  },
+  {
+    "id": "zx81",
+    "title": "ZX81",
+    "filename": "Sinclair-ZX81.png"
+  },
+  {
+    "id": "bbc-micro",
+    "title": "BBC Micro",
+    "filename": "BBC_Micro_Front_Restored.jpg"
+  },
+  {
+    "id": "zx-spectrum",
+    "title": "ZX Spectrum",
+    "filename": "ZXSpectrum48k.jpg"
+  },
+  {
+    "id": "commodore-64",
+    "title": "Commodore 64",
+    "filename": "Commodore-64-Computer-FL.jpg"
+  },
+  {
+    "id": "oric",
+    "title": "Oric (computer)",
+    "filename": "Oric1.jpg"
+  },
+  {
+    "id": "colecovision",
+    "title": "ColecoVision",
+    "filename": "ColecoVision-wController-L.jpg"
+  },
+  {
+    "id": "atari-5200",
+    "title": "Atari 5200",
+    "filename": "Atari-5200-4-Port-wController-L.jpg"
+  },
+  {
+    "id": "vectrex",
+    "title": "Vectrex",
+    "filename": "Vectrex-Console-Set.jpg"
+  },
+  {
+    "id": "dragon-32-64",
+    "title": "Dragon 32/64",
+    "filename": "Dragon_32.jpg"
+  },
+  {
+    "id": "msx",
+    "title": "MSX",
+    "filename": "Sony_HitBit_HB-10P_(White_Background).jpg"
+  },
+  {
+    "id": "nes",
+    "title": "Nintendo Entertainment System",
+    "filename": "NES-Console-Set.png"
+  },
+  {
+    "id": "coleco-adam",
+    "title": "Coleco Adam",
+    "filename": "Coleco_Adam_(adjusted_version).jpg"
+  },
+  {
+    "id": "acorn-electron",
+    "title": "Acorn Electron",
+    "filename": "Acorn_Electron_4x3.jpg"
+  },
+  {
+    "id": "sg-1000",
+    "title": "SG-1000",
+    "filename": "Sega-SG-1000-Console-Set.jpg"
+  },
+  {
+    "id": "videopac",
+    "title": "Philips Videopac+ G7400",
+    "filename": "Philips_Videopac_G7400.jpg"
+  },
+  {
+    "id": "othello-multivision",
+    "title": "Othello Multivision",
+    "filename": "Old game.jpg"
+  },
+  {
+    "id": "thomson",
+    "title": "Thomson MO5",
+    "filename": "Thomson_MO5.jpg"
+  },
+  {
+    "id": "amstrad-cpc",
+    "title": "Amstrad CPC",
+    "filename": "Amstrad_CPC464.jpg"
+  },
+  {
+    "id": "atari-st",
+    "title": "Atari ST",
+    "filename": "Atari_1040STf.jpg"
+  },
+  {
+    "id": "amiga",
+    "title": "Amiga 1000",
+    "filename": "Amiga_1000DP.jpg"
+  },
+  {
+    "id": "master-system",
+    "title": "Master System",
+    "filename": "Sega-Master-System-Set.png"
+  },
+  {
+    "id": "atari-7800",
+    "title": "Atari 7800",
+    "filename": "Atari-7800-Console-Set.jpg"
+  },
+  {
+    "id": "sharp-x68000",
+    "title": "X68000",
+    "filename": "X68000ACE-HD.JPG"
+  },
+  {
+    "id": "acorn-archimedes",
+    "title": "Acorn Archimedes",
+    "filename": "AcornArchimedes-Wiki.jpg"
+  },
+  {
+    "id": "pc-engine",
+    "title": "TurboGrafx-16",
+    "filename": "TurboGrafx16-Console-Set.jpg"
+  },
+  {
+    "id": "sega-genesis",
+    "title": "Sega Genesis",
+    "filename": "Sega-Mega-Drive-JP-Mk1-Console-Set.jpg"
+  },
+  {
+    "id": "sam-coupe",
+    "title": "SAM Coupé",
+    "filename": "SAM_Coupé_(white_bg_and_shadow).jpg"
+  },
+  {
+    "id": "game-boy",
+    "title": "Game Boy",
+    "filename": "Game-Boy-FL.png"
+  },
+  {
+    "id": "atari-lynx",
+    "title": "Atari Lynx",
+    "filename": "Atari-Lynx-I-Handheld.jpg"
+  },
+  {
+    "id": "snes",
+    "title": "Super Nintendo Entertainment System",
+    "filename": "SNES-Mod1-Console-Set.png"
+  },
+  {
+    "id": "game-gear",
+    "title": "Game Gear",
+    "filename": "Sega-Game-Gear-FR.jpg"
+  },
+  {
+    "id": "neo-geo",
+    "title": "Neo Geo (system)",
+    "filename": "Neo-Geo-AES-Console-Set.jpg"
+  },
+  {
+    "id": "supervision",
+    "title": "Watara Supervision",
+    "filename": "Watara-Supervision-Tilted.jpg"
+  },
+  {
+    "id": "atari-jaguar",
+    "title": "Atari Jaguar",
+    "filename": "Atari-Jaguar-Console-Set.png"
+  },
+  {
+    "id": "mega-duck",
+    "title": "Mega Duck",
+    "filename": "Mega-Duck-Handheld-FL.jpg"
+  },
+  {
+    "id": "sega-saturn",
+    "title": "Sega Saturn",
+    "filename": "Sega-Saturn-Console-Set-Mk2.png"
+  },
+  {
+    "id": "playstation",
+    "title": "PlayStation (console)",
+    "filename": "PlayStation-SCPH-1000-with-Controller.jpg"
+  },
+  {
+    "id": "nintendo-64",
+    "title": "Nintendo 64",
+    "filename": "Nintendo-64-wController-L.jpg"
+  },
+  {
+    "id": "neo-geo-pocket",
+    "title": "Neo Geo Pocket",
+    "filename": "Neo-Geo-Pocket-Anthra-Left.jpg"
+  },
+  {
+    "id": "dreamcast",
+    "title": "Dreamcast",
+    "filename": "Dreamcast-Console-Set.png"
+  },
+  {
+    "id": "wonderswan",
+    "title": "WonderSwan",
+    "filename": "WonderSwan-Black-Left.jpg"
+  },
+  {
+    "id": "playstation-2",
+    "title": "PlayStation 2",
+    "filename": "Sony_PlayStation_2.png"
+  }
+]
