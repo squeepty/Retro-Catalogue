@@ -11,7 +11,7 @@ The font binaries total **59,300 bytes**. Both retain their original SIL Open Fo
 
 ## CSS integration
 
-Replace the remote Google Fonts import with these local declarations. Use a relative URL strategy if deployment is ever moved beneath a non-root base path.
+The local declarations resolve font URLs relative to `src/styles.css`, so they work under the app’s URL path.
 
 ```css
 @font-face {
@@ -19,7 +19,7 @@ Replace the remote Google Fonts import with these local declarations. Use a rela
   font-style: normal;
   font-weight: 400 700;
   font-display: swap;
-  src: url('/fonts/dm-sans-latin-variable.woff2') format('woff2');
+  src: url('../fonts/dm-sans-latin-variable.woff2') format('woff2');
 }
 
 @font-face {
@@ -27,7 +27,7 @@ Replace the remote Google Fonts import with these local declarations. Use a rela
   font-style: normal;
   font-weight: 400 700;
   font-display: swap;
-  src: url('/fonts/space-grotesk-latin-variable.woff2') format('woff2');
+  src: url('../fonts/space-grotesk-latin-variable.woff2') format('woff2');
 }
 ```
 

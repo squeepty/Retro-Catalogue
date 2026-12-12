@@ -30,7 +30,7 @@ function imageMarkup(system, { hero = false } = {}) {
   const photo = images[system.id];
   if (!photo) return `<span class="image-fallback">${escape(system.name)}<br />${escape(t('missingImage'))}</span>`;
   const alt = language === 'fr' ? t('hardwarePhoto', { name: system.name }) : photo.alt;
-  return `<img src="${escape(photo.src)}" alt="${escape(alt)}" ${hero ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" width="500" height="360" />`;
+  return `<img src=".${escape(photo.src)}" alt="${escape(alt)}" ${hero ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" width="500" height="360" />`;
 }
 
 function card(system) {

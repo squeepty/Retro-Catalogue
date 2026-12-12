@@ -1,6 +1,6 @@
-# Catalog provenance
+# Catalog data and sources
 
-`src/data/systems.js` transcribes **all 53 rows** in the supplied `retro.pdf`, in their original order, and includes the **1977 Apple II** from the original Retro History note. The catalog spans 1976–2000 and contains **22 computer entries and 32 console entries**, including **8 handheld entries**. Each grouped family counts as one entry.
+`src/data/systems.js` contains **54 hardware entries** spanning 1976–2000. The collection includes **22 computer entries and 32 console entries**, eight of them handhelds. Each grouped family counts as one entry.
 
 The source entries determine grouping and the displayed `year`. The entry-level `sourceNote` explains grouped releases, regional names and known discrepancies. The descriptions and manufacturer labels are original editorial text.
 
@@ -15,31 +15,18 @@ The source entries determine grouping and the displayed `year`. The entry-level 
 | `formFactor` | Optional `handheld` marker. |
 | `manufacturer` | Public-facing manufacturer or platform attribution. MSX explicitly has multiple manufacturers. |
 | `description` | Short original description of the system. |
-| `wikipediaUrl` | Corresponding Wikipedia article; normally the PDF's exact hyperlink. |
-| `sourceLabel` | Original row label, including emulator notes; whitespace and PDF-specific punctuation glyphs normalized. |
-| `source` | Optional `note` marker for the Apple II entry. Other entries come from the PDF. |
-| `sourceUrl` | Original PDF hyperlink when different from the reader-facing Wikipedia link. |
+| `wikipediaUrl` | Wikipedia article linked from the timeline. |
+| `sourceLabel` | Original catalog label, including any emulator notes. Used in search. |
+| `source` | Optional `note` marker identifying the Apple II entry from the original Retro History note. |
+| `sourceUrl` | Original catalog link when it differs from the reader-facing Wikipedia link. |
 | `sourceNote` | Explanation of source grouping, date or link differences. |
 
 The catalog intentionally contains no DOM, fetching or image-loading behavior. A future CMS or API can supply the same records without changing the timeline's rendering model. Keep IDs stable when enriching an existing entry.
 
-## Source extraction and link handling
+## Source links
 
-The source was read using both text extraction and embedded hyperlink annotations:
-
-```sh
-pdftotext -layout retro.pdf -
-pdftohtml -xml -stdout retro.pdf
-```
-
-Text extraction alone omits the hyperlink destinations. The XML annotations contain 53 links, including one Sega Retro link. Emulator names in parentheses were retained in `sourceLabel`, rather than being presented as part of hardware names.
-
-Two links need explicit handling:
-
-- **Acorn Electron:** the PDF hyperlink mistakenly points to the SG-1000 article. `wikipediaUrl` opens [Acorn Electron](https://en.wikipedia.org/wiki/Acorn_Electron); `sourceUrl` preserves the original SG-1000 destination.
-- **Othello Multivision:** the PDF points to [Sega Retro](https://segaretro.org/Othello_Multivision). That original link is preserved in `sourceUrl`; `wikipediaUrl` opens [SG-1000](https://en.wikipedia.org/wiki/SG-1000), whose history section covers the Othello Multivision. This is a shared article, not an invented standalone Wikipedia page. Sega Retro returned HTTP 403 during research; its URL was read directly from the PDF.
-
-All other PDF entries preserve their embedded Wikipedia destinations, including percent-encoded punctuation. The Apple II uses the Wikipedia link from the original note.
+- **Acorn Electron** keeps the original SG-1000 destination in `sourceUrl`. The timeline points to the machine’s own Wikipedia article. [Acorn Electron](https://en.wikipedia.org/wiki/Acorn_Electron)
+- **Othello Multivision** keeps its Sega Retro destination in `sourceUrl`. The timeline points to the SG-1000 Wikipedia article, which covers the Othello Multivision in its history section. [Sega Retro](https://segaretro.org/Othello_Multivision) · [SG-1000](https://en.wikipedia.org/wiki/SG-1000)
 
 ## Dates and system names
 
