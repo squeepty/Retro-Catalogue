@@ -7,6 +7,7 @@ import { systems } from '../src/data/systems.js';
 import { images } from '../src/data/images.js';
 import { systemResources } from '../src/data/resources.js';
 import { systemEmulators } from '../src/data/emulators.js';
+import { systemSubreddits } from '../src/data/subreddits.js';
 import { systemSpecs } from '../src/data/specs.js';
 import { frenchSystems } from '../src/data/systems-fr.js';
 import { messages } from '../src/data/messages.js';
@@ -214,6 +215,19 @@ test('every card has an emulator link with bilingual labels', () => {
     }
   }
   assert.equal(systemEmulators['thomson-to8'].url, 'https://www.wide-dot.com/toje/');
+});
+
+test('every card has a subreddit and the Thomson family shares its community', () => {
+  assert.deepEqual(Object.keys(systemSubreddits).sort(), systems.map(({ id }) => id).sort());
+  for (const { id, manufacturer } of systems) {
+    const subreddit = systemSubreddits[id];
+    assert.match(subreddit, /^[A-Za-z0-9_]{3,21}$/, id);
+    if (manufacturer === 'Thomson' || id === 'olivetti-pc128') {
+      assert.equal(subreddit, 'Thomson_TO7_MO5', id);
+    }
+  }
+  assert.equal(messages.redditLinkLabel.length, 2);
+  for (const label of messages.redditLinkLabel) assert.match(label, /r\/\{subreddit\}/);
 });
 
 test('every system has a French description and article, with catalogue notes where applicable', () => {

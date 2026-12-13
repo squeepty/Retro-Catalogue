@@ -139,6 +139,10 @@ export const messages = {
     '{label} · {name} for {system} (opens in a new tab)',
     '{label} · {name} pour {system} (nouvel onglet)',
   ],
+  redditLinkLabel: [
+    'Visit r/{subreddit} on Reddit (opens in a new tab)',
+    'Visiter r/{subreddit} sur Reddit (nouvel onglet)',
+  ],
   trs80EmulatorScope: ['TRS-80 Models I and III', 'TRS-80 modèles I et III'],
   sorcererEmulatorScope: ['Galaxians preloaded', 'Galaxians préchargé'],
   multivisionEmulatorScope: ['Space Armor via SG-1000 emulation', 'Space Armor via l’émulation de la SG-1000'],
