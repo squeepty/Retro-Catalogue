@@ -28,6 +28,11 @@ export const systems = [
     sourceNote: 'The original Retro History note lists the Apple II under Misc. with the Virtual ][ emulator.',
   },
   {
+    id: 'commodore-pet', year: 1977, name: 'Commodore PET', category: 'computer', manufacturer: 'Commodore',
+    description: 'The original PET 2001 put a monochrome monitor, keyboard and cassette drive in one case, ready to program in BASIC.',
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Commodore_PET', sourceLabel: 'Commodore PET 2001', source: 'addition',
+  },
+  {
     id: 'odyssey-2', year: 1978, name: 'Magnavox Odyssey 2', category: 'console', manufacturer: 'Magnavox / Philips',
     description: 'A cartridge console with a built-in keyboard, combining living-room games with a taste of computer-style interaction.',
     wikipediaUrl: 'https://en.wikipedia.org/wiki/Magnavox_Odyssey_2', sourceLabel: 'Magnavox Odyssey 2',
@@ -157,10 +162,16 @@ export const systems = [
     sourceNote: 'MSX is a computer standard used by multiple manufacturers, rather than a single machine made by ASCII.',
   },
   {
-    id: 'nes', year: 1983, name: 'Nintendo Entertainment System', category: 'console', manufacturer: 'Nintendo',
-    description: 'The Famicom and its international NES counterpart built a cartridge library around the now-familiar directional pad and two action buttons.',
+    id: 'famicom', year: 1983, name: 'Nintendo Famicom', category: 'console', manufacturer: 'Nintendo',
+    description: 'Japan’s red-and-cream Family Computer used top-loading cartridges and two hardwired controllers, with a microphone built into the second controller.',
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Nintendo_Entertainment_System', sourceLabel: 'Family Computer (Famicom, Japan)', source: 'model',
+  },
+  {
+    id: 'nes', year: 1985, name: 'Nintendo Entertainment System', category: 'console', manufacturer: 'Nintendo',
+    description: 'Nintendo redesigned the Famicom for North America with front-loading cartridges and detachable controllers.',
     wikipediaUrl: 'https://en.wikipedia.org/wiki/Nintendo_Entertainment_System', sourceLabel: 'NES',
-    sourceNote: '1983 is the Japanese Famicom release year. The NES debuted in North America in 1985.',
+    pdfEntry: { year: 1983 },
+    sourceNote: 'The original catalog uses the Famicom’s 1983 Japanese launch. This card dates the NES to its 1985 North American debut.',
   },
   {
     id: 'coleco-adam', year: 1983, name: 'Coleco Adam', category: 'computer', manufacturer: 'Coleco',
@@ -191,6 +202,11 @@ export const systems = [
     wikipediaUrl: 'https://en.wikipedia.org/wiki/SG-1000', sourceLabel: 'Othello MultiVision',
     sourceUrl: 'https://segaretro.org/Othello_Multivision',
     sourceNote: 'The original catalog links to Sega Retro. Wikipedia covers the Othello Multivision within its SG-1000 article.',
+  },
+  {
+    id: 'commodore-plus-4', year: 1984, name: 'Commodore Plus/4', category: 'computer', manufacturer: 'Commodore',
+    description: 'The Plus/4 paired BASIC 3.5 and a 121-color palette with built-in word processing, spreadsheet, database and graphing tools.',
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Plus/4', sourceLabel: 'Commodore Plus/4, Plus-4, Plus 4, Plus4', source: 'addition',
   },
   {
     id: 'oric-atmos', year: 1984, name: 'Oric Atmos', category: 'computer', manufacturer: 'Oric',
@@ -321,10 +337,16 @@ export const systems = [
     wikipediaUrl: 'https://en.wikipedia.org/wiki/Atari_Lynx', sourceLabel: 'Atari Lynx',
   },
   {
-    id: 'snes', year: 1990, name: 'Super Nintendo', category: 'console', manufacturer: 'Nintendo',
-    description: 'Nintendo’s 16-bit generation paired colorful cartridge games with a controller that added shoulder buttons to the familiar directional pad.',
+    id: 'super-famicom', year: 1990, name: 'Super Famicom', category: 'console', manufacturer: 'Nintendo',
+    description: 'The Japanese successor to the Famicom arrived with four colored face buttons, two shoulder buttons and launch games including Super Mario World and F-Zero.',
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Super_Nintendo_Entertainment_System', sourceLabel: 'Super Family Computer (SFC, Japan)', source: 'model',
+  },
+  {
+    id: 'snes', year: 1991, name: 'Super Nintendo', category: 'console', manufacturer: 'Nintendo',
+    description: 'The North American Super NES put Nintendo’s 16-bit hardware in an angular gray case with purple switches and a redesigned controller.',
     wikipediaUrl: 'https://en.wikipedia.org/wiki/Super_Nintendo_Entertainment_System', sourceLabel: 'SNES',
-    sourceNote: '1990 is the Japanese Super Famicom release. The Super Nintendo reached North America in 1991.',
+    pdfEntry: { year: 1990 },
+    sourceNote: 'The original catalog uses the Super Famicom’s 1990 Japanese launch. This card dates the Super NES to its 1991 North American debut.',
   },
   {
     id: 'game-gear', year: 1990, name: 'Sega Game Gear', category: 'console', formFactor: 'handheld', manufacturer: 'Sega',
@@ -361,6 +383,11 @@ export const systems = [
     id: 'playstation', year: 1994, name: 'Sony PlayStation', category: 'console', manufacturer: 'Sony',
     description: 'Sony’s first PlayStation made CD-based games and polygonal worlds central to a new generation of living-room entertainment.',
     wikipediaUrl: 'https://en.wikipedia.org/wiki/PlayStation_(console)', sourceLabel: 'Sony PS1 (DuckStation)',
+  },
+  {
+    id: 'virtual-boy', year: 1995, name: 'Virtual Boy', category: 'console', manufacturer: 'Nintendo',
+    description: 'Nintendo’s tabletop console used a pair of red LED displays to give cartridge games stereoscopic depth through a stand-mounted viewer.',
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Virtual_Boy', sourceLabel: 'Nintendo Virtual Boy (VB)', source: 'addition',
   },
   {
     id: 'nintendo-64', year: 1996, name: 'Nintendo 64', category: 'console', manufacturer: 'Nintendo',

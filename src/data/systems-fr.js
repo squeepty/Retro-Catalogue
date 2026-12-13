@@ -17,6 +17,10 @@ export const frenchSystems = {
     description: 'Apple a réuni graphismes en couleur, BASIC intégré, clavier et huit connecteurs d’extension dans un même boîtier.',
     sourceNote: 'La note Retro History d’origine classe l’Apple II dans la rubrique Divers et indique l’émulateur Virtual ][.',
   },
+  'commodore-pet': {
+    wikipediaTitle: 'Commodore PET',
+    description: 'Le PET 2001 réunissait un moniteur monochrome, un clavier et un lecteur de cassettes dans un seul boîtier, avec le BASIC intégré.',
+  },
   'odyssey-2': {
     wikipediaTitle: 'Videopac',
     description: 'Cette console à cartouches dotée d’un clavier intégré mêlait jeux de salon et interactions inspirées des ordinateurs.',
@@ -119,10 +123,14 @@ export const frenchSystems = {
     sourceNote: 'MSX désigne un standard informatique adopté par plusieurs fabricants. ASCII a participé à sa définition.',
     manufacturer: 'Plusieurs fabricants',
   },
+  famicom: {
+    wikipediaTitle: 'Famicom',
+    description: 'Au Japon, la Family Computer rouge et crème accueillait les cartouches par le dessus. Ses deux manettes étaient reliées à la console, et la seconde intégrait un microphone.',
+  },
   nes: {
     wikipediaTitle: 'Nintendo Entertainment System',
-    description: 'La Famicom et sa version internationale, la NES, ont bâti un vaste catalogue de jeux sur cartouche autour d’une manette à croix directionnelle et deux boutons d’action.',
-    sourceNote: 'La Famicom est sortie au Japon en 1983. La NES a été lancée en Amérique du Nord en 1985.',
+    description: 'Pour l’Amérique du Nord, Nintendo a redessiné la Famicom avec des cartouches à chargement frontal et des manettes détachables.',
+    sourceNote: 'Le catalogue d’origine retient la sortie japonaise de la Famicom en 1983. Cette fiche date la NES de son lancement nord-américain en 1985.',
   },
   'coleco-adam': {
     wikipediaTitle: 'Coleco Adam',
@@ -140,6 +148,10 @@ export const frenchSystems = {
   videopac: {
     wikipediaTitle: 'Videopac#Historique',
     description: 'Le G7400 ajoutait des arrière-plans détaillés aux jeux compatibles et acceptait les cartouches du premier Videopac.',
+  },
+  'commodore-plus-4': {
+    wikipediaTitle: 'Commodore Plus/4',
+    description: 'Le Plus/4 associait le BASIC 3.5 et une palette de 121 couleurs à des logiciels intégrés de traitement de texte, de tableur, de base de données et de création de graphiques.',
   },
   'oric-atmos': {
     wikipediaTitle: 'Oric#Oric_Atmos_2',
@@ -247,10 +259,14 @@ export const frenchSystems = {
     wikipediaTitle: 'Atari Lynx',
     description: 'Atari a emporté les jeux en couleur hors du salon avec un écran rétroéclairé et des commandes adaptées aux joueurs gauchers comme droitiers.',
   },
+  'super-famicom': {
+    wikipediaTitle: 'Super Nintendo',
+    description: 'Au Japon, la console qui a succédé à la Famicom proposait quatre boutons d’action colorés, deux boutons de tranche et des jeux de lancement comme Super Mario World et F-Zero.',
+  },
   snes: {
     wikipediaTitle: 'Super Nintendo',
-    description: 'La console 16 bits de Nintendo proposait des jeux colorés sur cartouche et ajoutait des boutons de tranche à la manette à croix directionnelle.',
-    sourceNote: 'La Super Famicom est sortie au Japon en 1990. La Super Nintendo est arrivée en Amérique du Nord en 1991.',
+    description: 'La Super NES nord-américaine reprenait le matériel 16 bits de Nintendo dans un boîtier gris anguleux, avec des interrupteurs violets et une manette redessinée.',
+    sourceNote: 'Le catalogue d’origine retient la sortie japonaise de la Super Famicom en 1990. Cette fiche date la Super NES de son lancement nord-américain en 1991.',
   },
   'game-gear': {
     wikipediaTitle: 'Game Gear',
@@ -280,6 +296,10 @@ export const frenchSystems = {
   playstation: {
     wikipediaTitle: 'PlayStation',
     description: 'La première PlayStation de Sony a placé les jeux sur CD et les univers en 3D polygonale au cœur d’une nouvelle génération de consoles de salon.',
+  },
+  'virtual-boy': {
+    wikipediaTitle: 'Virtual Boy',
+    description: 'Posée sur un support, cette console de Nintendo affichait des images rouges en relief grâce à deux écrans à LED intégrés au viseur.',
   },
   'nintendo-64': {
     wikipediaTitle: 'Nintendo 64',

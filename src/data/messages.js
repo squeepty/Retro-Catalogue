@@ -1,8 +1,8 @@
 export const messages = {
   timelineTitle: ['Retro-Catalogue — Small machines. Big possibilities.', 'Retro-Catalogue — Petites machines, grandes possibilités'],
   timelineMeta: [
-    'Explore 73 classic computers and game consoles from 1976 to 2000 in Retro-Catalogue’s illustrated timeline.',
-    'Découvrez 73 ordinateurs et consoles de 1976 à 2000 dans la chronologie illustrée de Retro-Catalogue.',
+    'Explore 78 classic computers and game consoles from 1976 to 2000 in Retro-Catalogue’s illustrated timeline.',
+    'Découvrez 78 ordinateurs et consoles de 1976 à 2000 dans la chronologie illustrée de Retro-Catalogue.',
   ],
   catalogueTitle: ['Computers and consoles · Retro-Catalogue', 'Ordinateurs et consoles · Retro-Catalogue'],
   catalogueMeta: [
@@ -74,8 +74,8 @@ export const messages = {
   closeAbout: ['Close archive information', 'Fermer les informations sur les archives'],
   dialogTitle: ['Every machine has a story.', 'Chaque machine a son histoire.'],
   dialogIntro: [
-    'This illustrated timeline covers 73 computers and consoles from 1976 through 2000. Computers sit on the left; home consoles and handhelds sit on the right.',
-    'Cette chronologie illustrée présente 73 ordinateurs et consoles de 1976 à 2000. Les ordinateurs sont à gauche, et les consoles de salon et portables à droite.',
+    'This illustrated timeline covers 78 computers and consoles from 1976 through 2000. Computers sit on the left; home consoles and handhelds sit on the right.',
+    'Cette chronologie illustrée présente 78 ordinateurs et consoles de 1976 à 2000. Les ordinateurs sont à gauche, et les consoles de salon et portables à droite.',
   ],
   datesHeading: ['A note on dates', 'À propos des dates'],
   datesText: [

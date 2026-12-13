@@ -23,6 +23,9 @@ export const systemResources = {
     ['Apple II Asimov Archive', 'https://mirrors.apple2.org.za/ftp.apple.asimov.net/', 'Archives Asimov de l’Apple II'],
     ['Brutal Deluxe Documentation', 'https://www.brutaldeluxe.fr/documentation/', 'Documentation de Brutal Deluxe'],
   ],
+  'commodore-pet': [
+    ['Computer History Museum', 'https://www.computerhistory.org/revolution/memory-storage/8/258/1029'],
+  ],
   'odyssey-2': [
     ['The Odyssey² Homepage', 'https://www.odyssey2.info/'],
     ['Videopac / Odyssey² Forum', 'https://videopac.nl/forum/', 'Forum Videopac / Odyssey²'],
@@ -154,6 +157,10 @@ export const systemResources = {
     ['Generation MSX', 'https://generation-msx.nl/'],
     ['openMSX', 'https://openmsx.org/'],
   ],
+  famicom: [
+    ['Nintendo’s Famicom Timeline', 'https://www.nintendo.com/jp/famicom/history/index.html', 'Chronologie de la Famicom par Nintendo'],
+    ['Famicom World', 'https://famicomworld.com/'],
+  ],
   nes: [
     ['NESdev Wiki', 'https://www.nesdev.org/wiki/Nesdev_Wiki'],
     ['NES Cart Database', 'https://nescartdb.com/', 'Base de données des cartouches NES'],
@@ -186,6 +193,10 @@ export const systemResources = {
   'othello-multivision': [
     ['SMS Power! Tsukuda Archive', 'https://www.smspower.org/Companies/TsukudaOriginal', 'Archives Tsukuda sur SMS Power!'],
     ['Recalbox Multivision Guide', 'https://wiki.recalbox.com/en/emulators/consoles/multivision', 'Guide Multivision de Recalbox'],
+  ],
+  'commodore-plus-4': [
+    ['Plus/4 World', 'https://plus4world.com/'],
+    ['Plus/4 Technical Documents', 'https://www.pagetable.com/109', 'Documentation technique du Plus/4'],
   ],
   thomson: [
     ['DCMOTO', 'https://dcmoto.pages-perso.free.fr/'],
@@ -286,6 +297,10 @@ export const systemResources = {
     ['Atari Lynx Dev Wiki', 'https://atarilynxdev.net/doku.php/start', 'Wiki de développement Atari Lynx'],
     ['Atarimania Lynx', 'https://www.atarimania.com/machines/atari-lynx'],
   ],
+  'super-famicom': [
+    ['Super Famicom Development Wiki', 'https://wiki.superfamicom.org/', 'Wiki de développement Super Famicom'],
+    ['SNES Central', 'https://snescentral.com/gameindex.php'],
+  ],
   snes: [
     ['SNES Central', 'https://snescentral.com/gameindex.php'],
     ['SNESdev Wiki', 'https://snes.nesdev.org/wiki/SNESdev_Wiki'],
@@ -326,6 +341,9 @@ export const systemResources = {
     ],
     ['PSX DataCenter', 'https://psxdatacenter.com/psxdata.html'],
     ['PSX-SPX Technical Reference', 'https://psx-spx.consoledev.net/', 'Documentation technique PSX-SPX'],
+  ],
+  'virtual-boy': [
+    ['Planet Virtual Boy', 'https://www.virtual-boy.com/'],
   ],
   'nintendo-64': [
     ['Nintendo64EVER', 'https://www.nintendo64ever.com/home.html'],

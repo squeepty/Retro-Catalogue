@@ -1,6 +1,6 @@
 # Catalog data and sources
 
-`src/data/systems.js` contains **73 hardware entries** spanning 1976–2000. The collection includes **36 computer entries and 37 console entries**, ten of them handhelds. Each grouped family counts as one entry.
+`src/data/systems.js` contains **78 hardware entries** spanning 1976–2000. The collection includes **38 computer entries and 40 console entries**, ten of them handhelds. Each grouped family counts as one entry.
 
 The timeline generally follows the original catalog’s dates and model groupings. Split models and later additions use the historical sources listed here. The entry-level `sourceNote` explains grouped releases, regional names and known discrepancies. The descriptions and manufacturer labels are original editorial text.
 
@@ -51,9 +51,11 @@ Some entries use a single year for several models or pair an early release year 
 | 1982 · Oric-1 & Atmos | Oric-1 (1983), Oric Atmos (1984). [Centre for Computing History](https://www.computinghistory.org.uk/det/66083/Oric-1-16k/) |
 | 1982 · Dragon 32/64 | Dragon 32 (1982), Dragon 64 (1983). [Dragon 32](https://www.computinghistory.org.uk/det/1337/Dragon-32/) · [Dragon 64](https://www.computinghistory.org.uk/det/5772/Dragon-64/) |
 | 1983 · Videopac / Videopac+ | Philips Videopac G7000 (1978), Philips Videopac+ G7400 (1983). [G7000](https://www.computinghistory.org.uk/det/2788/Philips-Videopac-G7000/) · [G7400](https://www.computinghistory.org.uk/det/61004/Philips-Videopac-G7400/) |
+| 1983 · Nintendo Entertainment System | Famicom (1983, Japan), NES (1985, North America). [Nintendo of America](https://press.nintendo.com/CompanyHistory) |
 | 1984 · MO5 TO7/70 TO8 | Thomson MO5 (1984), Thomson TO7/70 (1984), Thomson TO8 (1986). [Thomson chronology](https://www.histoireinformatique.info/wp-content/uploads/1984/03/thomson-mo5-to7-to8-histoire.pdf#page=76) |
 | 1987 · PC Engine / TurboGrafx-16 | PC Engine (1987, Japan), TurboGrafx-16 (1989, North America). [Retro Console Museum](https://retro.chiba.tw/en/consoles/pc-engine/) |
 | 1988 · Sega Genesis | Sega Mega Drive (1988, Japan), Sega Genesis (1989, North America). [Sega history](https://www.sega.jp/history/companyTimeline/en/) |
+| 1990 · Super Nintendo | Super Famicom (1990, Japan), Super NES (1991, North America). [Nintendo Japan](https://iwataasks.nintendo.com/interviews/wii/nsmb/1/0/) · [Nintendo of America](https://press.nintendo.com/CompanyHistory) |
 | 1998 · Neo Geo Pocket & Color | Neo Geo Pocket (1998), Neo Geo Pocket Color (1999). [Neo Geo Pocket model history](https://manicemu.site/History-NGP/) · [SNK](https://www.snk-corp.co.jp/official/ngpcs/) |
 | 1999 · WonderSwan & Color | WonderSwan (1999), WonderSwan Color (2000). [WonderSwan hardware guide](https://swanrevival.com/hardware/consoles/) · [Bandai announcement](https://www.bandai.co.jp/releases/images/3/204.pdf) |
 
@@ -61,9 +63,12 @@ Some entries use a single year for several models or pair an early release year 
 
 | Entry in the app | Release years |
 | --- | --- |
+| 1977 · Commodore PET | The first PET 2001 combined a monochrome monitor, cassette drive and keyboard. [Computer History Museum](https://www.computerhistory.org/timeline/1977/) |
 | 1982–1986 · Other Thomson and Olivetti models | The TO7 launched in 1982, the TO9 in 1985, and the MO6 and Italian Olivetti Prodest PC128 in 1986. [Thomson chronology](https://www.histoireinformatique.info/wp-content/uploads/1984/03/thomson-mo5-to7-to8-histoire.pdf#page=76) · [HomeComputerMuseum PC128](https://www.homecomputermuseum.nl/en/collectie/olivetti/olivetti-prodest-pc-128/) |
 | 1984 · Matra Alice 90 | French magazines reviewed the Alice 90 in late 1984. The Vintage Computer Museum dates it to 1985. [Science & Vie Micro, December 1984](https://www.oric.org/ftp/ceo/ceomag/downloads/svm/1984/SVM-12ocr.pdf#page=18) · [Vintage Computer Museum](https://vintagecomputermuseum.com/collection/matra-hachette-alice-90/) |
+| 1984 · Commodore Plus/4 | Commodore’s 64 KB model in the TED family came with the 3-Plus-1 software suite in ROM. [Vintage Computer Museum](https://vintagecomputermuseum.com/collection/commodore-plus-4/) |
 | 1985 · Commodore Amiga | The 1985 Amiga 1000 debut represents the family. |
+| 1995 · Virtual Boy | Nintendo introduced its stereoscopic tabletop system in Japan and North America in 1995. [Nintendo of America](https://press.nintendo.com/CompanyHistory) · [Planet Virtual Boy](https://www.virtual-boy.com/hardware/virtual-boy/) |
 
 ### Names and regional launches
 
@@ -73,9 +78,7 @@ Some entries use a single year for several models or pair an early release year 
 | 1977 · Atari 2600 | It launched in 1977 as the **Atari VCS**. The Atari 2600 name dates to 1982. [Centre for Computing History](https://www.computinghistory.org.uk/det/71805/Atari-launches-the-VCS-2600-console/) |
 | 1978 · Bally Astrocade | The **Bally Professional Arcade** reached stores in 1978. The Astrocade name followed in 1982. [HCI Museum](https://interfacemuseum.com/exhibits/bally-professional-arcade/) |
 | 1980 · Commodore VIC-20 | The **VIC-1001** debuted in Japan in 1980. The VIC-20 reached the US and Europe in 1981. [Centre for Computing History](https://www.computinghistory.org.uk/det/65596/Commodore-VIC-1001-RTO/) |
-| 1983 · Nintendo Entertainment System | The **Famicom** launched in Japan in 1983. The NES arrived in North America in 1985. [Nintendo](https://press.nintendo.com/CompanyHistory) |
 | 1985 · Sega Master System | The **Sega Mark III** launched in Japan in 1985. The Master System branding followed in North America in 1986. [Sega history](https://www.sega.jp/history/companyTimeline/en/) · [Centre for Computing History](https://www.computinghistory.org.uk/det/4034/sega-master-system/) |
-| 1990 · Super Nintendo | The **Super Famicom** launched in Japan in 1990. The Super NES arrived in North America in 1991. [Nintendo UK](https://www.nintendo.com/en-gb/Hardware/Nintendo-History/Nintendo-History-625945.html) · [Nintendo of America](https://press.nintendo.com/CompanyHistory) |
 
 ### Test markets, rentals and retail launches
 

@@ -86,13 +86,16 @@ test('the catalog preserves the PDF rows and records the source of subsequent en
   assert.deepEqual(
     systems.filter(({ source }) => source === 'addition').map(({ id, year, category }) => [id, year, category]),
     [
+      ['commodore-pet', 1977, 'computer'],
       ['thomson-to7', 1982, 'computer'],
+      ['commodore-plus-4', 1984, 'computer'],
       ['philips-vg5000', 1984, 'computer'],
       ['exelvision-exl-100', 1984, 'computer'],
       ['matra-alice-90', 1984, 'computer'],
       ['thomson-to9', 1985, 'computer'],
       ['thomson-mo6', 1986, 'computer'],
       ['olivetti-pc128', 1986, 'computer'],
+      ['virtual-boy', 1995, 'console'],
     ],
   );
 });
@@ -110,6 +113,8 @@ test('individual model cards have their own names and release years', () => {
     ['oric-atmos', 'Oric Atmos', 1984],
     ['dragon-32-64', 'Dragon 32', 1982],
     ['dragon-64', 'Dragon 64', 1983],
+    ['famicom', 'Nintendo Famicom', 1983, 'console'],
+    ['nes', 'Nintendo Entertainment System', 1985, 'console'],
     ['videopac-g7000', 'Philips Videopac (G7000)', 1978, 'console'],
     ['videopac', 'Philips Videopac+ (G7400)', 1983, 'console'],
     ['thomson-to7', 'Thomson TO7', 1982],
@@ -123,6 +128,8 @@ test('individual model cards have their own names and release years', () => {
     ['turbografx-16', 'TurboGrafx-16', 1989, 'console'],
     ['sega-mega-drive', 'Sega Mega Drive', 1988, 'console'],
     ['sega-genesis', 'Sega Genesis', 1989, 'console'],
+    ['super-famicom', 'Super Famicom', 1990, 'console'],
+    ['snes', 'Super Nintendo', 1991, 'console'],
     ['neo-geo-pocket', 'Neo Geo Pocket', 1998, 'console', 'handheld'],
     ['neo-geo-pocket-color', 'Neo Geo Pocket Color', 1999, 'console', 'handheld'],
     ['wonderswan', 'WonderSwan', 1999, 'console', 'handheld'],
@@ -133,7 +140,7 @@ test('individual model cards have their own names and release years', () => {
     assert.ok(system, id);
     assert.deepEqual([system.name, system.year, system.category, system.formFactor], [name, year, category, formFactor], id);
   }
-  assert.equal(systems.filter(({ source }) => source === 'model').length, 12);
+  assert.equal(systems.filter(({ source }) => source === 'model').length, 14);
 });
 
 test('all releases have unique stable identifiers and useful metadata', () => {
@@ -151,8 +158,8 @@ test('all releases have unique stable identifiers and useful metadata', () => {
     assert.equal(wikipedia.hostname, 'en.wikipedia.org', system.id);
     assert.ok(wikipedia.pathname.startsWith('/wiki/'), system.id);
   }
-  assert.equal(systems.filter(({ category }) => category === 'computer').length, 36);
-  assert.equal(systems.filter(({ category }) => category === 'console').length, 37);
+  assert.equal(systems.filter(({ category }) => category === 'computer').length, 38);
+  assert.equal(systems.filter(({ category }) => category === 'console').length, 40);
 });
 
 test('source links correspond to the PDF when the source file is available', async (t) => {

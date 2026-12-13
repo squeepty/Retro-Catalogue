@@ -44,6 +44,18 @@ export const images = {
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
   },
+  "commodore-pet": {
+    "src": "/images/systems/commodore-pet.jpg",
+    "alt": "Commodore PET 2001 hardware",
+    "credit": "Alexander Svensson",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Commodore_PET_2001_(1).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "caption": [
+      "Photo shows the PET 2001 with its built-in cassette drive.",
+      "La photo montre le PET 2001 avec son lecteur de cassettes intégré."
+    ]
+  },
   "odyssey-2": {
     "src": "/images/systems/odyssey-2.jpg",
     "alt": "Magnavox Odyssey 2 hardware",
@@ -184,6 +196,14 @@ export const images = {
     "license": "CC BY-SA 3.0",
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
   },
+  "commodore-plus-4": {
+    "src": "/images/systems/commodore-plus-4.jpg",
+    "alt": "Commodore Plus/4 hardware",
+    "credit": "Thomas Conté",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Commodore_Plus-4_(T_Cont%C3%A9)_(angle_left).jpg",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
   "oric-atmos": {
     "src": "/images/systems/oric-atmos.jpg",
     "alt": "Oric Atmos hardware",
@@ -252,6 +272,14 @@ export const images = {
       "La photo montre un Sony Hit Bit HB-10P (MSX1)."
     ]
   },
+  "famicom": {
+    "src": "/images/systems/famicom.jpg",
+    "alt": "Nintendo Famicom hardware",
+    "credit": "Evan-Amos",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nintendo-Famicom-Console-Set-FL.jpg",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
   "nes": {
     "src": "/images/systems/nes.png",
     "alt": "Nintendo Entertainment System hardware",
@@ -260,8 +288,8 @@ export const images = {
     "license": "Public domain",
     "licenseUrl": "",
     "caption": [
-      "Photo shows the front-loading NES sold outside Japan. The 1983 date refers to the Famicom.",
-      "La photo montre la NES à chargement frontal vendue hors du Japon. L’année 1983 correspond à la Famicom."
+      "Photo shows the front-loading NES.",
+      "La photo montre la NES à chargement frontal."
     ]
   },
   "coleco-adam": {
@@ -528,6 +556,14 @@ export const images = {
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
   },
+  "super-famicom": {
+    "src": "/images/systems/super-famicom.jpg",
+    "alt": "Super Famicom hardware",
+    "credit": "Evan-Amos",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nintendo-Super-Famicom-Set-FL.jpg",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
   "snes": {
     "src": "/images/systems/snes.png",
     "alt": "Super Nintendo Entertainment System hardware",
@@ -536,8 +572,8 @@ export const images = {
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "caption": [
-      "Photo shows the North American Super NES. The 1990 date refers to the Japanese Super Famicom.",
-      "La photo montre la Super NES nord-américaine. L’année 1990 correspond à la Super Famicom japonaise."
+      "Photo shows the North American Super NES.",
+      "La photo montre la Super NES nord-américaine."
     ]
   },
   "game-gear": {
@@ -603,6 +639,14 @@ export const images = {
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:PlayStation-SCPH-1000-with-Controller.jpg",
     "license": "Public domain",
     "licenseUrl": ""
+  },
+  "virtual-boy": {
+    "src": "/images/systems/virtual-boy.jpg",
+    "alt": "Nintendo Virtual Boy hardware",
+    "credit": "Evan-Amos",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Virtual-Boy-Set.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
   },
   "nintendo-64": {
     "src": "/images/systems/nintendo-64.jpg",

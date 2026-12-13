@@ -23,6 +23,24 @@ const pcEngineBits = [
   '8 bits · contrôleur vidéo de 16 bits',
 ];
 
+const ntscNes = {
+  cpu: 'Ricoh 2A03 (6502-compatible)', clock: '1.79 MHz',
+  cpuBits: '8 bits',
+  memory: ['2 KB CPU RAM · 2 KB video RAM', '2 Ko de RAM processeur · 2 Ko de RAM vidéo'],
+  video: 'Ricoh 2C02 PPU · 256 × 240',
+  sound: ['5 channels in the 2A03', '5 voies intégrées au 2A03'],
+  reference: 'https://www.nesdev.org/wiki/Cycle_reference_chart',
+};
+
+const ntscSuperNintendo = {
+  cpu: 'Ricoh 5A22 (65C816-compatible)', clock: ['Up to 3.58 MHz', 'Jusqu’à 3,58 MHz'],
+  cpuBits: ['16 bits · 8-bit data bus', '16 bits · bus de données de 8 bits'],
+  memory: ['128 KB main RAM · 64 KB VRAM · 64 KB audio RAM', '128 Ko de RAM principale · 64 Ko de RAM vidéo · 64 Ko de RAM audio'],
+  video: ['Dual PPU · typical 256 × 224 game mode', 'Deux PPU · mode de jeu courant en 256 × 224'],
+  sound: ['Sony SPC700 and S-DSP · 8 sampled voices', 'Sony SPC700 et S-DSP · 8 voix échantillonnées'],
+  media: cartridge, reference: 'https://snescentral.com/article.php?id=0088',
+};
+
 export const systemSpecs = {
   'channel-f': {
     model: 'Channel F Series I (NTSC)',
@@ -53,6 +71,14 @@ export const systemSpecs = {
     cpuBits: '8 bits',
     video: ['40 × 24 text · up to 280 × 192 graphics', 'Texte en 40 × 24 · graphismes jusqu’à 280 × 192'],
     sound: ['Built-in speaker', 'Haut-parleur intégré'], media: cassetteOrDisk,
+  },
+  'commodore-pet': {
+    model: 'PET 2001 (1977)',
+    cpu: 'MOS Technology 6502', clock: '1 MHz', cpuBits: '8 bits',
+    memory: ['4 or 8 KB RAM', '4 ou 8 Ko de RAM'],
+    video: ['Built-in monochrome monitor · 40 × 25 text', 'Moniteur monochrome intégré · texte en 40 × 25'],
+    sound: noAudio, media: cassette,
+    reference: 'https://www.computerhistory.org/timeline/1977/',
   },
   'odyssey-2': {
     model: ['North American console (NTSC)', 'Console nord-américaine (NTSC)'],
@@ -226,13 +252,15 @@ export const systemSpecs = {
     media: ['MSX cartridge or cassette', 'Cartouche MSX ou cassette'],
     reference: 'https://www.retrobug.org/system/msx_hb10p',
   },
+  famicom: {
+    model: ['Family Computer (Japan, NTSC)', 'Family Computer (Japon, NTSC)'],
+    ...ntscNes,
+    media: ['60-pin ROM cartridge', 'Cartouche ROM à 60 broches'],
+  },
   nes: {
     model: ['NES (North America, NTSC)', 'NES (Amérique du Nord, NTSC)'],
-    cpu: 'Ricoh 2A03 (6502-compatible)', clock: '1.79 MHz', memory: '2 KB CPU RAM · 2 KB video RAM',
-    cpuBits: '8 bits',
-    video: 'Ricoh 2C02 PPU · 256 × 240',
-    sound: ['5 channels in the 2A03', '5 voies intégrées au 2A03'], media: cartridge,
-    reference: 'https://www.nesdev.org/wiki/Cycle_reference_chart',
+    ...ntscNes,
+    media: ['72-pin ROM cartridge', 'Cartouche ROM à 72 broches'],
   },
   'coleco-adam': {
     cpu: 'Zilog Z80A', clock: '3.58 MHz (NTSC)', memory: '64 KB RAM · 16 KB VRAM',
@@ -271,6 +299,15 @@ export const systemSpecs = {
     sound: ['SN76489A · 3 tone channels and noise', 'SN76489A · 3 voies tonales et bruit'],
     media: ['ROM cartridge; built-in Othello', 'Cartouche ROM et jeu Othello intégré'],
     reference: 'https://www.segadriven.com/othello-multivision-fg-1000/',
+  },
+  'commodore-plus-4': {
+    model: 'Plus/4 (PAL)',
+    cpu: 'MOS Technology 7501 / 8501', clock: ['Up to 1.77 MHz', 'Jusqu’à 1,77 MHz'], cpuBits: '8 bits',
+    memory: ['64 KB RAM · 64 KB ROM', '64 Ko de RAM · 64 Ko de ROM'],
+    video: ['TED · 320 × 200 high-resolution mode · 121-color palette', 'TED · mode haute résolution 320 × 200 · palette de 121 couleurs'],
+    sound: ['TED · 2 channels, one switchable to noise', 'TED · 2 voies, dont une utilisable comme générateur de bruit'],
+    media: ['Cassette tape, floppy disk or ROM cartridge', 'Cassette audio, disquette ou cartouche ROM'],
+    reference: 'https://www.pagetable.com/109',
   },
   'oric-atmos': {
     cpu: 'MOS Technology 6502A', clock: '1 MHz', memory: '48 KB RAM',
@@ -462,14 +499,13 @@ export const systemSpecs = {
     sound: ['Mikey · 4 audio channels', 'Mikey · 4 voies audio'], media: cartridge,
     reference: 'https://github.com/asterick/atari-lynx-hardware-reference/blob/main/docs/01-system-overview.md',
   },
+  'super-famicom': {
+    model: ['Super Famicom (Japan, NTSC)', 'Super Famicom (Japon, NTSC)'],
+    ...ntscSuperNintendo,
+  },
   snes: {
-    model: ['NTSC Super NES / Super Famicom', 'Super NES / Super Famicom (NTSC)'],
-    cpu: 'Ricoh 5A22 (65C816-compatible)', clock: ['Up to 3.58 MHz', 'Jusqu’à 3,58 MHz'],
-    cpuBits: ['16 bits · 8-bit data bus', '16 bits · bus de données de 8 bits'],
-    memory: ['128 KB main RAM · 64 KB VRAM · 64 KB audio RAM', '128 Ko de RAM principale · 64 Ko de RAM vidéo · 64 Ko de RAM audio'],
-    video: ['Dual PPU · typical 256 × 224 game mode', 'Deux PPU · mode de jeu courant en 256 × 224'],
-    sound: ['Sony SPC700 and S-DSP · 8 sampled voices', 'Sony SPC700 et S-DSP · 8 voix échantillonnées'], media: cartridge,
-    reference: 'https://snescentral.com/article.php?id=0088',
+    model: ['Super NES (North America, NTSC)', 'Super NES (Amérique du Nord, NTSC)'],
+    ...ntscSuperNintendo,
   },
   'game-gear': {
     cpu: 'Zilog Z80', clock: '3.58 MHz', memory: '8 KB RAM · 16 KB VRAM',
@@ -528,6 +564,13 @@ export const systemSpecs = {
     video: ['Sony GPU · textured polygons and sprites', 'GPU Sony · polygones texturés et sprites'],
     sound: ['SPU · 24 ADPCM voices', 'SPU · 24 voix ADPCM'], media: 'CD-ROM',
     reference: 'https://www.appelsiini.net/keitai-l/ps/PS1_press_release.pdf#page=2',
+  },
+  'virtual-boy': {
+    cpu: 'NEC V810', clock: '20 MHz', cpuBits: '32 bits',
+    memory: ['64 KB work RAM', '64 Ko de RAM de travail'],
+    video: ['Red LED displays · 384 × 224 pixels per eye', 'Écrans à LED rouges · 384 × 224 pixels par œil'],
+    sound: ['Digital stereo sound', 'Son stéréo numérique'], media: cartridge,
+    reference: 'https://www.virtual-boy.com/hardware/virtual-boy/guides/976521/',
   },
   'nintendo-64': {
     cpu: 'NEC VR4300', clock: '93.75 MHz',

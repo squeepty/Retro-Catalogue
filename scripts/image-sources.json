@@ -29,6 +29,15 @@
     "filename": "Apple II, 1977, Computer History Museum.jpg"
   },
   {
+    "id": "commodore-pet",
+    "title": "Commodore PET 2001",
+    "filename": "Commodore PET 2001 (1).jpg",
+    "caption": [
+      "Photo shows the PET 2001 with its built-in cassette drive.",
+      "La photo montre le PET 2001 avec son lecteur de cassettes intégré."
+    ]
+  },
+  {
     "id": "odyssey-2",
     "title": "Magnavox Odyssey 2",
     "filename": "Magnavox-Odyssey-2-Console-Set.jpg"
@@ -121,6 +130,11 @@
     "filename": "Oric1.jpg"
   },
   {
+    "id": "commodore-plus-4",
+    "title": "Commodore Plus/4",
+    "filename": "Commodore Plus-4 (T Conté) (angle left).jpg"
+  },
+  {
     "id": "oric-atmos",
     "title": "Oric Atmos",
     "filename": "Oric Atmos - Clean.jpg"
@@ -165,12 +179,17 @@
     ]
   },
   {
+    "id": "famicom",
+    "title": "Nintendo Famicom",
+    "filename": "Nintendo-Famicom-Console-Set-FL.jpg"
+  },
+  {
     "id": "nes",
     "title": "Nintendo Entertainment System",
     "filename": "NES-Console-Set.png",
     "caption": [
-      "Photo shows the front-loading NES sold outside Japan. The 1983 date refers to the Famicom.",
-      "La photo montre la NES à chargement frontal vendue hors du Japon. L’année 1983 correspond à la Famicom."
+      "Photo shows the front-loading NES.",
+      "La photo montre la NES à chargement frontal."
     ]
   },
   {
@@ -354,12 +373,17 @@
     "filename": "Atari-Lynx-I-Handheld.jpg"
   },
   {
+    "id": "super-famicom",
+    "title": "Super Famicom",
+    "filename": "Nintendo-Super-Famicom-Set-FL.jpg"
+  },
+  {
     "id": "snes",
     "title": "Super Nintendo Entertainment System",
     "filename": "SNES-Mod1-Console-Set.png",
     "caption": [
-      "Photo shows the North American Super NES. The 1990 date refers to the Japanese Super Famicom.",
-      "La photo montre la Super NES nord-américaine. L’année 1990 correspond à la Super Famicom japonaise."
+      "Photo shows the North American Super NES.",
+      "La photo montre la Super NES nord-américaine."
     ]
   },
   {
@@ -404,6 +428,11 @@
     "id": "playstation",
     "title": "PlayStation (console)",
     "filename": "PlayStation-SCPH-1000-with-Controller.jpg"
+  },
+  {
+    "id": "virtual-boy",
+    "title": "Nintendo Virtual Boy",
+    "filename": "Virtual-Boy-Set.jpg"
   },
   {
     "id": "nintendo-64",
