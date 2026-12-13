@@ -1,15 +1,15 @@
 export const messages = {
-  timelineTitle: ['Retro History — Small machines. Big possibilities.', 'Retro History — Petites machines, grandes possibilités'],
+  timelineTitle: ['Retro-Catalogue — Small machines. Big possibilities.', 'Retro-Catalogue — Petites machines, grandes possibilités'],
   timelineMeta: [
-    'Explore 73 classic computers and game consoles in an illustrated timeline from 1976 to 2000. Discover the machines that made a generation.',
-    'Découvrez 73 ordinateurs et consoles dans une chronologie illustrée de 1976 à 2000.',
+    'Explore 73 classic computers and game consoles from 1976 to 2000 in Retro-Catalogue’s illustrated timeline.',
+    'Découvrez 73 ordinateurs et consoles de 1976 à 2000 dans la chronologie illustrée de Retro-Catalogue.',
   ],
-  catalogueTitle: ['Catalogue · Retro History', 'Catalogue · Retro History'],
+  catalogueTitle: ['Computers and consoles · Retro-Catalogue', 'Ordinateurs et consoles · Retro-Catalogue'],
   catalogueMeta: [
-    'Browse the Retro History catalogue of computers and consoles from 1976 to 2000.',
-    'Parcourez le catalogue Retro History des ordinateurs et consoles de 1976 à 2000.',
+    'Browse computers and consoles from 1976 to 2000 in Retro-Catalogue.',
+    'Parcourez les ordinateurs et consoles de 1976 à 2000 dans Retro-Catalogue.',
   ],
-  home: ['Retro History home', 'Accueil de Retro History'],
+  home: ['Retro-Catalogue home', 'Accueil de Retro-Catalogue'],
   navigation: ['Main navigation', 'Navigation principale'],
   skipTimeline: ['Skip to the timeline', 'Aller à la chronologie'],
   skipCatalogue: ['Skip to the catalogue', 'Aller au catalogue'],

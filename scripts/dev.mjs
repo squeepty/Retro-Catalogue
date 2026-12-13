@@ -37,5 +37,5 @@ const server = createServer(async (request, response) => {
   }
 });
 server.on('error', (error) => { console.error(`Could not start preview: ${error.message}`); process.exitCode = 1; });
-server.listen(port, '127.0.0.1', () => console.log(`Retro History: http://127.0.0.1:${server.address().port}/timeline.html${built ? ' (production build)' : ''}`));
+server.listen(port, '127.0.0.1', () => console.log(`Retro-Catalogue: http://127.0.0.1:${server.address().port}/timeline.html${built ? ' (production build)' : ''}`));
 for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => server.close());

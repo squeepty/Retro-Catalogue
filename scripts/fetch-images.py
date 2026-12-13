@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / "public/images/systems"
-USER_AGENT = "RetroHistory/1.0 (educational hardware timeline; local image attribution)"
+USER_AGENT = "Retro-Catalogue/1.0 (educational hardware timeline; local image attribution)"
 
 
 def fetch(url):
