@@ -2,6 +2,8 @@
 
 Retro-Catalogue is an illustrated timeline and catalogue of 73 classic hardware entries from 1976 to 2000. The collection includes 36 computers and 37 consoles, ten of them handhelds. Computers appear to the left of the year axis and consoles to the right. On small screens, the lanes stack beneath each year.
 
+Online here https://squeepty.github.io/Retro-Catalogue/ 🔥
+
 ## Run locally
 
 Requires **Node.js 20 or later**. There are no npm dependencies to install.
