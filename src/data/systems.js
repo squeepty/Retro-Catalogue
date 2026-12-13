@@ -1,7 +1,6 @@
 /**
- * All rows in retro.pdf, in source order, plus the Apple II from the original note.
- * `year` deliberately preserves the PDF's year, including grouped families.
- * `sourceLabel` retains the source's names and emulator annotations.
+ * Entries follow the original catalog order. Split cards use model release years.
+ * `pdfEntry` records original dates, labels, or links changed by a split.
  * See docs/catalog.md for editorial choices and verification sources.
  * Images live separately in images.js so this catalog can later come from an API.
  */
@@ -17,10 +16,10 @@ export const systems = [
     wikipediaUrl: 'https://en.wikipedia.org/wiki/Atari_2600', sourceLabel: 'Atari 2600',
   },
   {
-    id: 'trs-80', year: 1977, name: 'TRS-80 & CoCo', category: 'computer', manufacturer: 'Tandy / Radio Shack',
-    description: 'Radio Shack brought personal computing to its shop counters with the TRS-80 and, later, the Color Computer.',
-    wikipediaUrl: 'https://en.wikipedia.org/wiki/TRS-80', sourceLabel: 'TRS-80 & Coco (TRS80 & XRoar)',
-    sourceNote: 'The PDF groups these systems under 1977, the original TRS-80 year. The Color Computer followed in 1980.',
+    id: 'trs-80', year: 1977, name: 'TRS-80 Model I', category: 'computer', manufacturer: 'Tandy / Radio Shack',
+    description: 'The original TRS-80 put a Z80 computer on Radio Shack shelves with built-in BASIC, a separate monochrome monitor and cassette storage.',
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/TRS-80', sourceLabel: 'TRS-80 Model 1 (TRS80)',
+    pdfEntry: { label: 'TRS-80 & Coco (TRS80 & XRoar)' },
   },
   {
     id: 'apple-ii', year: 1977, name: 'Apple II', category: 'computer', manufacturer: 'Apple Computer',
@@ -34,6 +33,11 @@ export const systems = [
     wikipediaUrl: 'https://en.wikipedia.org/wiki/Magnavox_Odyssey_2', sourceLabel: 'Magnavox Odyssey 2',
   },
   {
+    id: 'videopac-g7000', year: 1978, name: 'Philips Videopac (G7000)', category: 'console', manufacturer: 'Philips',
+    description: 'Philips sold the G7000 as the European member of the Odyssey 2 family. It paired cartridge games with a flat membrane keyboard.',
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Magnavox_Odyssey_2#Market_life', sourceLabel: 'Philips Videopac G7000', source: 'model',
+  },
+  {
     id: 'exidy-sorcerer', year: 1978, name: 'Exidy Sorcerer', category: 'computer', manufacturer: 'Exidy',
     description: 'Arcade company Exidy entered home computing with a keyboard computer and plug-in ROM-Pac software cartridges.',
     wikipediaUrl: 'https://en.wikipedia.org/wiki/Exidy_Sorcerer', sourceLabel: 'Exidy Sorcerer (Mame)',
@@ -44,21 +48,38 @@ export const systems = [
     wikipediaUrl: 'https://en.wikipedia.org/wiki/Bally_Astrocade', sourceLabel: 'Bally Astrocade (Mame)',
   },
   {
-    id: 'atari-400-800', year: 1979, name: 'Atari 400 / 800', category: 'computer', manufacturer: 'Atari',
-    description: 'Atari brought its gaming heritage to a family of home computers with color graphics, sound and cartridge software.',
-    wikipediaUrl: 'https://en.wikipedia.org/wiki/Atari_8-bit_computers', sourceLabel: 'Atari 400/800 8-bit computers',
+    id: 'atari-400', year: 1979, name: 'Atari 400', category: 'computer', manufacturer: 'Atari',
+    description: 'Atari’s lower-cost 8-bit computer had a flat membrane keyboard and a single cartridge slot for games and programming tools.',
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Atari_8-bit_computers#400_and_800_release', sourceLabel: 'Atari 400 8-bit computer', source: 'model',
   },
   {
-    id: 'ti-99-4a', year: 1979, name: 'TI-99/4A', category: 'computer', manufacturer: 'Texas Instruments',
-    description: 'A home computer from Texas Instruments, pairing a full keyboard with BASIC programming and a slot for cartridge software.',
+    id: 'atari-400-800', year: 1979, name: 'Atari 800', category: 'computer', manufacturer: 'Atari',
+    description: 'The higher-end Atari 800 matched color graphics and four joystick ports with a typewriter-style keyboard, two cartridge slots and expandable memory.',
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Atari_8-bit_computers#400_and_800_release', sourceLabel: 'Atari 800 8-bit computer',
+    pdfEntry: { label: 'Atari 400/800 8-bit computers', url: 'https://en.wikipedia.org/wiki/Atari_8-bit_computers' },
+  },
+  {
+    id: 'ti-99-4', year: 1979, name: 'TI-99/4', category: 'computer', manufacturer: 'Texas Instruments',
+    description: 'Texas Instruments’ first home computer paired a 16-bit processor with a calculator-style keyboard and software on Solid State Command Modules.',
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/TI-99/4A#99/4', sourceLabel: 'TI-99/4 (MAME)', source: 'model',
+  },
+  {
+    id: 'ti-99-4a', year: 1981, name: 'TI-99/4A', category: 'computer', manufacturer: 'Texas Instruments',
+    description: 'The 4A upgrade brought a typewriter-style keyboard and improved color graphics to Texas Instruments’ cartridge-based home computer.',
     wikipediaUrl: 'https://en.wikipedia.org/wiki/TI-99/4A', sourceLabel: 'TI-99/4A (Mame)',
-    sourceNote: '1979 is retained from the PDF and refers to the TI-99/4. The revised TI-99/4A was released in 1981.',
+    pdfEntry: { year: 1979 },
+    sourceNote: 'The original catalog lists the 4A under 1979, the year of the original TI-99/4. The 4A went on sale in 1981.',
+  },
+  {
+    id: 'trs-80-coco', year: 1980, name: 'TRS-80 Color Computer (CoCo)', category: 'computer', manufacturer: 'Tandy / Radio Shack',
+    description: 'The original silver CoCo brought color graphics, Microsoft BASIC and plug-in Program Paks to a Motorola 6809-based home computer.',
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/TRS-80_Color_Computer#Color_Computer_1_(1980%E2%80%931983)', sourceLabel: 'Tandy CoCo 1 (XRoar)', source: 'model',
   },
   {
     id: 'intellivision', year: 1979, name: 'Mattel Intellivision', category: 'console', manufacturer: 'Mattel',
     description: 'Mattel paired its home game console with disc controllers, numeric keypads and interchangeable overlays for individual games.',
     wikipediaUrl: 'https://en.wikipedia.org/wiki/Intellivision', sourceLabel: 'Mattel Intellivision',
-    sourceNote: 'The PDF uses the 1979 test-market year; the broader US release followed in 1980.',
+    sourceNote: 'The original catalog uses the 1979 test-market year. The broader US release followed in 1980.',
   },
   {
     id: 'vic-20', year: 1980, name: 'Commodore VIC-20', category: 'computer', manufacturer: 'Commodore',
@@ -92,10 +113,11 @@ export const systems = [
     wikipediaUrl: 'https://en.wikipedia.org/wiki/Commodore_64', sourceLabel: 'Commodore 64',
   },
   {
-    id: 'oric', year: 1982, name: 'Oric-1 & Atmos', category: 'computer', manufacturer: 'Tangerine / Oric',
-    description: 'Compact British home computers with color graphics and BASIC, distinguished by the Atmos model’s red-and-black case and improved keyboard.',
-    wikipediaUrl: 'https://en.wikipedia.org/wiki/Oric_(computer)', sourceLabel: 'Tangerine Oric-1 & Atmos',
-    sourceNote: 'The PDF groups both models under 1982. The Oric-1 reached the market in 1983 and the Atmos in 1984.',
+    id: 'oric', year: 1983, name: 'Oric-1', category: 'computer', manufacturer: 'Tangerine / Oric',
+    description: 'The compact Oric-1 offered color graphics, three-channel sound and built-in BASIC in 16 KB and 48 KB versions.',
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Oric_(computer)#Oric-1', sourceLabel: 'Tangerine Oric-1 Oric 1',
+    pdfEntry: { year: 1982, label: 'Tangerine Oric-1 & Atmos', url: 'https://en.wikipedia.org/wiki/Oric_(computer)' },
+    sourceNote: 'The original catalog dates this model to 1982. The Oric-1 went on sale in 1983.',
   },
   {
     id: 'colecovision', year: 1982, name: 'ColecoVision', category: 'console', manufacturer: 'Coleco',
@@ -113,10 +135,20 @@ export const systems = [
     wikipediaUrl: 'https://en.wikipedia.org/wiki/Vectrex', sourceLabel: 'Vectrex',
   },
   {
-    id: 'dragon-32-64', year: 1982, name: 'Dragon 32 / 64', category: 'computer', manufacturer: 'Dragon Data',
-    description: 'These Welsh home computers offered full keyboards and BASIC, with their names reflecting 32 or 64 kilobytes of memory.',
-    wikipediaUrl: 'https://en.wikipedia.org/wiki/Dragon_32/64', sourceLabel: 'Dragon 32/64 (Mame) (XRoar)',
-    sourceNote: 'The PDF groups the Dragon 32 and 64 under 1982. The Dragon 64 followed in 1983.',
+    id: 'thomson-to7', year: 1982, name: 'Thomson TO7', category: 'computer', manufacturer: 'Thomson',
+    description: 'The TO7 paired a membrane keyboard with a light pen and loaded Microsoft BASIC from a MEMO7 cartridge.',
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Thomson_TO7', sourceLabel: 'Thomson TO7 (TO-7)', source: 'addition',
+  },
+  {
+    id: 'dragon-32-64', year: 1982, name: 'Dragon 32', category: 'computer', manufacturer: 'Dragon Data',
+    description: 'Built in Wales, the Dragon 32 combined a Motorola 6809 processor, 32 KB of RAM and Microsoft Extended Color BASIC.',
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Dragon_32/64', sourceLabel: 'Dragon 32 (MAME, XRoar)',
+    pdfEntry: { label: 'Dragon 32/64 (Mame) (XRoar)' },
+  },
+  {
+    id: 'dragon-64', year: 1983, name: 'Dragon 64', category: 'computer', manufacturer: 'Dragon Data',
+    description: 'The Dragon 64 doubled the original machine’s RAM to 64 KB and added a serial port.',
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Dragon_32/64', sourceLabel: 'Dragon 64 (MAME, XRoar)', source: 'model',
   },
   {
     id: 'msx', year: 1983, name: 'MSX', category: 'computer', manufacturer: 'Multiple manufacturers',
@@ -140,7 +172,7 @@ export const systems = [
     description: 'Acorn brought BBC BASIC to a smaller, lower-cost computer designed for the growing home market.',
     wikipediaUrl: 'https://en.wikipedia.org/wiki/Acorn_Electron', sourceLabel: 'Acorn Electron (Retroarch)',
     sourceUrl: 'https://en.wikipedia.org/wiki/SG-1000',
-    sourceNote: 'The PDF’s Electron link mistakenly points to the SG-1000. The Wikipedia link here opens the Acorn Electron article.',
+    sourceNote: 'The original catalog’s Electron link mistakenly points to the SG-1000. The Wikipedia link here opens the Acorn Electron article.',
   },
   {
     id: 'sg-1000', year: 1983, name: 'Sega SG-1000', category: 'console', manufacturer: 'Sega',
@@ -148,28 +180,54 @@ export const systems = [
     wikipediaUrl: 'https://en.wikipedia.org/wiki/SG-1000', sourceLabel: 'SG-1000',
   },
   {
-    id: 'videopac', year: 1983, name: 'Videopac / Videopac+', category: 'console', manufacturer: 'Philips',
-    description: 'Philips extended its keyboard-equipped Videopac family with the G7400, adding detailed backgrounds to compatible games.',
-    wikipediaUrl: 'https://en.wikipedia.org/wiki/Philips_Videopac%2B_G7400', sourceLabel: 'Videopac / Videopac+',
-    sourceNote: 'The PDF groups Videopac models under the 1983 Videopac+ G7400 year; the original Videopac belongs to the Odyssey 2 family.',
+    id: 'videopac', year: 1983, name: 'Philips Videopac+ (G7400)', category: 'console', manufacturer: 'Philips',
+    description: 'The G7400 added detailed background graphics to compatible games and could still play cartridges from the original Videopac.',
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Philips_Videopac%2B_G7400', sourceLabel: 'Philips Videopac Plus G7400',
+    pdfEntry: { label: 'Videopac / Videopac+' },
   },
   {
     id: 'othello-multivision', year: 1983, name: 'Othello Multivision', category: 'console', manufacturer: 'Tsukuda Original',
     description: 'Tsukuda Original’s Japanese console combined a built-in Othello game with hardware based on Sega’s SG-1000 family.',
     wikipediaUrl: 'https://en.wikipedia.org/wiki/SG-1000', sourceLabel: 'Othello MultiVision',
     sourceUrl: 'https://segaretro.org/Othello_Multivision',
-    sourceNote: 'The PDF links to Sega Retro. Wikipedia covers the Othello Multivision within its SG-1000 article.',
+    sourceNote: 'The original catalog links to Sega Retro. Wikipedia covers the Othello Multivision within its SG-1000 article.',
   },
   {
-    id: 'thomson', year: 1984, name: 'Thomson MO5 / TO7/70 / TO8', category: 'computer', manufacturer: 'Thomson',
-    description: 'A family of French home computers combining built-in keyboards with colorful graphics and BASIC programming.',
-    wikipediaUrl: 'https://en.wikipedia.org/wiki/Thomson_TO7/70', sourceLabel: 'MO5 TO7/70 TO8',
-    sourceNote: 'The PDF groups three Thomson models under 1984 and links to the TO7/70. The TO8 was released in 1986.',
+    id: 'oric-atmos', year: 1984, name: 'Oric Atmos', category: 'computer', manufacturer: 'Oric',
+    description: 'The red-and-black Atmos updated the Oric line with a full-size keyboard and a revised version of its built-in BASIC.',
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Oric_(computer)#Oric_Atmos', sourceLabel: 'Oric Atmos', source: 'model',
+  },
+  {
+    id: 'thomson', year: 1984, name: 'Thomson MO5', category: 'computer', manufacturer: 'Thomson',
+    description: 'With rubber keys and built-in BASIC, the MO5 became a familiar computer in French classrooms through the Informatique pour tous programme.',
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Thomson_MO5', sourceLabel: 'Thomson MO5',
+    pdfEntry: { label: 'MO5 TO7/70 TO8', url: 'https://en.wikipedia.org/wiki/Thomson_TO7/70' },
+  },
+  {
+    id: 'thomson-to7-70', year: 1984, name: 'Thomson TO7/70', category: 'computer', manufacturer: 'Thomson',
+    description: 'The TO7/70 expanded the original TO7’s memory and video palette while retaining MEMO7 cartridges and light-pen input.',
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Thomson_TO7/70', sourceLabel: 'Thomson TO7-70 (TO7 70)', source: 'model',
   },
   {
     id: 'amstrad-cpc', year: 1984, name: 'Amstrad CPC', category: 'computer', manufacturer: 'Amstrad',
     description: 'The CPC 464 packaged a keyboard computer, built-in cassette deck and dedicated monitor into a complete home-computing setup.',
     wikipediaUrl: 'https://en.wikipedia.org/wiki/Amstrad_CPC', sourceLabel: 'Amstrad CPC',
+  },
+  {
+    id: 'philips-vg5000', year: 1984, name: 'Philips VG5000', category: 'computer', manufacturer: 'Philips',
+    description: 'This Z80-based home computer booted straight into BASIC and loaded software from cassette. It was also sold under the Radiola and Schneider brands.',
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Philips_VG5000', sourceLabel: 'Philips VG5000µ / VG 5000 (VG5K)', source: 'addition',
+  },
+  {
+    id: 'exelvision-exl-100', year: 1984, name: 'Exelvision EXL 100', category: 'computer', manufacturer: 'Exelvision',
+    description: 'A French home computer with an infrared keyboard, French speech synthesis, and the ExelBasic programming language on cartridge.',
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/EXL_100', sourceLabel: 'Exelvision EXL 100 (EXL100)', source: 'addition',
+  },
+  {
+    id: 'matra-alice-90', year: 1984, name: 'Matra Alice 90', category: 'computer', manufacturer: 'Matra-Hachette',
+    description: 'The bright red successor to the Alice 32 added a mechanical keyboard and expanded main memory to 32 KB.',
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Matra_Alice#Successor_Models', sourceLabel: 'Matra-Hachette Alice 90', source: 'addition',
+    sourceNote: 'French computing magazines reviewed the Alice 90 in late 1984. Some museum records date it to 1985.',
   },
   {
     id: 'atari-st', year: 1985, name: 'Atari ST', category: 'computer', manufacturer: 'Atari',
@@ -180,7 +238,12 @@ export const systems = [
     id: 'amiga', year: 1985, name: 'Commodore Amiga', category: 'computer', manufacturer: 'Commodore',
     description: 'Colorful graphics, sampled sound and a multitasking desktop made the Amiga a home for games and digital creativity.',
     wikipediaUrl: 'https://en.wikipedia.org/wiki/Amiga', sourceLabel: 'Amiga',
-    sourceNote: 'The PDF dates the Amiga family to the 1985 Amiga 1000; later models share this entry.',
+    sourceNote: 'The original catalog dates the Amiga family to the 1985 Amiga 1000. Later models share this entry.',
+  },
+  {
+    id: 'thomson-to9', year: 1985, name: 'Thomson TO9', category: 'computer', manufacturer: 'Thomson',
+    description: 'The TO9 had a separate keyboard, a built-in 3.5-inch floppy drive, and office software in ROM alongside two versions of BASIC.',
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Thomson_TO9', sourceLabel: 'Thomson TO9', source: 'addition',
   },
   {
     id: 'master-system', year: 1985, name: 'Sega Master System', category: 'console', manufacturer: 'Sega',
@@ -192,7 +255,22 @@ export const systems = [
     id: 'atari-7800', year: 1986, name: 'Atari 7800', category: 'console', manufacturer: 'Atari',
     description: 'Atari’s next cartridge console offered new arcade-style games while keeping compatibility with most of the Atari 2600 library.',
     wikipediaUrl: 'https://en.wikipedia.org/wiki/Atari_7800', sourceLabel: 'Atari 7800',
-    sourceNote: '1986 is the wider release used by the PDF; a limited initial launch took place in 1984.',
+    sourceNote: 'The original catalog uses 1986, the year of the retail launch. Atari planned a test-market launch for 1984, and reports of sales that year are disputed.',
+  },
+  {
+    id: 'thomson-mo6', year: 1986, name: 'Thomson MO6', category: 'computer', manufacturer: 'Thomson',
+    description: 'The MO5’s successor added 128 KB of memory, an integrated cassette deck, and Microsoft BASIC 128.',
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Thomson_MO6', sourceLabel: 'Thomson MO6', source: 'addition',
+  },
+  {
+    id: 'thomson-to8', year: 1986, name: 'Thomson TO8', category: 'computer', manufacturer: 'Thomson',
+    description: 'The TO8 combined 256 KB of memory with improved graphics modes and supported an external 3.5-inch floppy drive.',
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Thomson_TO8', sourceLabel: 'Thomson TO8', source: 'model',
+  },
+  {
+    id: 'olivetti-pc128', year: 1986, name: 'Olivetti Prodest PC128', category: 'computer', manufacturer: 'Olivetti',
+    description: 'Olivetti sold this version of Thomson’s MO6 in Italy with a QWERTY keyboard, localized firmware, and a built-in cassette deck.',
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Thomson_MO6', sourceLabel: 'Olivetti Prodest PC 128', source: 'addition',
   },
   {
     id: 'sharp-x68000', year: 1987, name: 'Sharp X68000', category: 'computer', manufacturer: 'Sharp',
@@ -205,16 +283,27 @@ export const systems = [
     wikipediaUrl: 'https://en.wikipedia.org/wiki/Acorn_Archimedes', sourceLabel: 'Acorn Archimedes (online em)',
   },
   {
-    id: 'pc-engine', year: 1987, name: 'PC Engine / TurboGrafx-16', category: 'console', manufacturer: 'NEC / Hudson Soft',
-    description: 'A compact Japanese console with thin HuCard games, later reaching North America in a larger case as the TurboGrafx-16.',
-    wikipediaUrl: 'https://en.wikipedia.org/wiki/TurboGrafx-16', sourceLabel: 'PC Engine aka TurboGrafx-16',
-    sourceNote: '1987 is the Japanese PC Engine release. The TurboGrafx-16 arrived in North America in 1989.',
+    id: 'pc-engine', year: 1987, name: 'PC Engine', category: 'console', manufacturer: 'NEC / Hudson Soft',
+    description: 'The compact Japanese console ran games from thin HuCards and gained a CD-ROM add-on the following year.',
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/TurboGrafx-16', sourceLabel: 'PC Engine (Japan)',
+    pdfEntry: { label: 'PC Engine aka TurboGrafx-16' },
   },
   {
-    id: 'sega-genesis', year: 1988, name: 'Sega Genesis / Mega Drive', category: 'console', manufacturer: 'Sega',
-    description: 'Sega’s 16-bit console carried arcade energy into the home and became the platform for Sonic the Hedgehog.',
+    id: 'sega-mega-drive', year: 1988, name: 'Sega Mega Drive', category: 'console', manufacturer: 'Sega',
+    description: 'Sega’s 16-bit console debuted in Japan with home versions of the arcade games Space Harrier II and Super Thunder Blade.',
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Sega_Genesis', sourceLabel: 'Mega Drive (Japan)', source: 'model',
+  },
+  {
+    id: 'sega-genesis', year: 1989, name: 'Sega Genesis', category: 'console', manufacturer: 'Sega',
+    description: 'The North American edition of Sega’s 16-bit console shipped with Altered Beast. Sega later bundled Sonic the Hedgehog.',
     wikipediaUrl: 'https://en.wikipedia.org/wiki/Sega_Genesis', sourceLabel: 'Sega Genesis',
-    sourceNote: 'The PDF uses the 1988 Japanese Mega Drive release. The Genesis launched in North America in 1989.',
+    pdfEntry: { year: 1988 },
+    sourceNote: 'The original catalog lists the Genesis under 1988, the year of the Japanese Mega Drive launch. The Genesis reached North America in 1989.',
+  },
+  {
+    id: 'turbografx-16', year: 1989, name: 'TurboGrafx-16', category: 'console', manufacturer: 'NEC / Hudson Soft',
+    description: 'The North American version of the PC Engine used a larger black case and TurboChip-branded game cards.',
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/TurboGrafx-16', sourceLabel: 'TurboGrafx 16 (North America)', source: 'model',
   },
   {
     id: 'sam-coupe', year: 1989, name: 'SAM Coupé', category: 'computer', manufacturer: 'Miles Gordon Technology',
@@ -246,7 +335,7 @@ export const systems = [
     id: 'neo-geo', year: 1990, name: 'SNK Neo Geo', category: 'console', manufacturer: 'SNK',
     description: 'SNK connected arcade and living-room play with closely related hardware and a library of fighting games and action classics.',
     wikipediaUrl: 'https://en.wikipedia.org/wiki/Neo_Geo', sourceLabel: 'NeoGeo (romset)',
-    sourceNote: 'The PDF names the Neo Geo platform. This entry represents its home-console side alongside the related arcade hardware.',
+    sourceNote: 'The original catalog names the Neo Geo platform. This entry represents its home-console side alongside the related arcade hardware.',
   },
   {
     id: 'supervision', year: 1992, name: 'Watara Supervision', category: 'console', formFactor: 'handheld', manufacturer: 'Watara',
@@ -279,10 +368,10 @@ export const systems = [
     wikipediaUrl: 'https://en.wikipedia.org/wiki/Nintendo_64', sourceLabel: 'N64 (M6 4Plus FZ)',
   },
   {
-    id: 'neo-geo-pocket', year: 1998, name: 'Neo Geo Pocket & Color', category: 'console', formFactor: 'handheld', manufacturer: 'SNK',
-    description: 'SNK shrank its arcade spirit into a handheld family known for a clicky directional stick and portable fighting games.',
-    wikipediaUrl: 'https://en.wikipedia.org/wiki/Neo_Geo_Pocket', sourceLabel: 'SNK NeoGeo Pocket + Color',
-    sourceNote: 'The PDF groups both handhelds under the original’s 1998 debut. Neo Geo Pocket Color followed in 1999.',
+    id: 'neo-geo-pocket', year: 1998, name: 'Neo Geo Pocket', category: 'console', formFactor: 'handheld', manufacturer: 'SNK',
+    description: 'SNK’s first handheld had a monochrome screen and a clicky directional stick for portable fighting games such as King of Fighters R-1.',
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Neo_Geo_Pocket', sourceLabel: 'SNK NeoGeo Pocket',
+    pdfEntry: { label: 'SNK NeoGeo Pocket + Color' },
   },
   {
     id: 'dreamcast', year: 1998, name: 'Sega Dreamcast', category: 'console', manufacturer: 'Sega',
@@ -290,10 +379,20 @@ export const systems = [
     wikipediaUrl: 'https://en.wikipedia.org/wiki/Dreamcast', sourceLabel: 'Sega Dreamcast',
   },
   {
-    id: 'wonderswan', year: 1999, name: 'WonderSwan & Color', category: 'console', formFactor: 'handheld', manufacturer: 'Bandai',
-    description: 'Bandai’s compact handheld family supported games played horizontally or vertically, with monochrome and later color-screen models.',
-    wikipediaUrl: 'https://en.wikipedia.org/wiki/WonderSwan', sourceLabel: 'WonderSwan + WonderSwan Color',
-    sourceNote: 'The PDF groups both models under the original’s 1999 debut. WonderSwan Color followed in 2000.',
+    id: 'neo-geo-pocket-color', year: 1999, name: 'Neo Geo Pocket Color', category: 'console', formFactor: 'handheld', manufacturer: 'SNK',
+    description: 'The color-screen successor kept SNK’s distinctive directional stick and ran both original cartridges and new games such as SNK vs. Capcom: Match of the Millennium.',
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Neo_Geo_Pocket#Color_model', sourceLabel: 'SNK NeoGeo Pocket Color', source: 'model',
+  },
+  {
+    id: 'wonderswan', year: 1999, name: 'WonderSwan', category: 'console', formFactor: 'handheld', manufacturer: 'Bandai',
+    description: 'Bandai’s monochrome handheld ran on one AA battery and had two directional pads so games could use the screen horizontally or vertically.',
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/WonderSwan', sourceLabel: 'Bandai WonderSwan',
+    pdfEntry: { label: 'WonderSwan + WonderSwan Color' },
+  },
+  {
+    id: 'wonderswan-color', year: 2000, name: 'WonderSwan Color', category: 'console', formFactor: 'handheld', manufacturer: 'Bandai',
+    description: 'A larger color screen and more memory expanded Bandai’s handheld while keeping compatibility with the original WonderSwan cartridges.',
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/WonderSwan_Color', sourceLabel: 'Bandai WonderSwan Color', source: 'model',
   },
   {
     id: 'playstation-2', year: 2000, name: 'Sony PlayStation 2', category: 'console', manufacturer: 'Sony',

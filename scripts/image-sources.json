@@ -7,12 +7,21 @@
   {
     "id": "atari-2600",
     "title": "Atari 2600",
-    "filename": "Atari-2600-Wood-4Sw-Set.png"
+    "filename": "Atari-2600-Wood-4Sw-Set.png",
+    "caption": [
+      "Photo shows the later four-switch Atari 2600 with woodgrain trim.",
+      "La photo montre l’Atari 2600 à quatre interrupteurs, un modèle plus tardif à finition imitation bois."
+    ]
   },
   {
     "id": "trs-80",
-    "title": "TRS-80",
+    "title": "TRS-80 Model I",
     "filename": "Radioshack_TRS80-IMG_7206.jpg"
+  },
+  {
+    "id": "trs-80-coco",
+    "title": "TRS-80 Color Computer 1",
+    "filename": "TRS-80 Color Computer 1 4x3.jpg"
   },
   {
     "id": "apple-ii",
@@ -25,6 +34,11 @@
     "filename": "Magnavox-Odyssey-2-Console-Set.jpg"
   },
   {
+    "id": "videopac-g7000",
+    "title": "Philips Videopac G7000",
+    "filename": "PhilipsVideopacG7000.jpg"
+  },
+  {
     "id": "exidy-sorcerer",
     "title": "Exidy Sorcerer",
     "filename": "Exidy_Sorcerer_(retouch).jpg"
@@ -32,12 +46,26 @@
   {
     "id": "bally-astrocade",
     "title": "Bally Astrocade",
-    "filename": "Bally-Arcade-Console.jpg"
+    "filename": "Bally-Arcade-Console.jpg",
+    "caption": [
+      "Photo shows the console branded Bally Professional Arcade.",
+      "La photo montre la console sous le nom Bally Professional Arcade."
+    ]
+  },
+  {
+    "id": "atari-400",
+    "title": "Atari 400",
+    "filename": "Atari-400-Comp.jpg"
   },
   {
     "id": "atari-400-800",
-    "title": "Atari 8-bit computers",
+    "title": "Atari 800",
     "filename": "Atari-800-Computer-FL.jpg"
+  },
+  {
+    "id": "ti-99-4",
+    "title": "TI-99/4",
+    "filename": "Texas Instruments TI-99-4 (white bg).jpg"
   },
   {
     "id": "ti-99-4a",
@@ -52,12 +80,20 @@
   {
     "id": "vic-20",
     "title": "VIC-20",
-    "filename": "Commodore-VIC-20-FL.jpg"
+    "filename": "Commodore-VIC-20-FL.jpg",
+    "caption": [
+      "Photo shows the VIC-20 sold outside Japan. The 1980 date refers to the Japanese VIC-1001.",
+      "La photo montre le VIC-20 vendu hors du Japon. L’année 1980 correspond au VIC-1001 japonais."
+    ]
   },
   {
     "id": "game-and-watch",
     "title": "Game & Watch",
-    "filename": "Game-and-watch-ball.png"
+    "filename": "Game-and-watch-ball.png",
+    "caption": [
+      "Photo shows Ball (AC-01), the first Game & Watch model.",
+      "La photo montre Ball (AC-01), le premier modèle de la gamme Game & Watch."
+    ]
   },
   {
     "id": "zx81",
@@ -81,8 +117,13 @@
   },
   {
     "id": "oric",
-    "title": "Oric (computer)",
+    "title": "Oric-1",
     "filename": "Oric1.jpg"
+  },
+  {
+    "id": "oric-atmos",
+    "title": "Oric Atmos",
+    "filename": "Oric Atmos - Clean.jpg"
   },
   {
     "id": "colecovision",
@@ -100,19 +141,37 @@
     "filename": "Vectrex-Console-Set.jpg"
   },
   {
+    "id": "thomson-to7",
+    "title": "Thomson TO7",
+    "filename": "Thomson TO-07-IMG 0414-white.jpg"
+  },
+  {
     "id": "dragon-32-64",
-    "title": "Dragon 32/64",
+    "title": "Dragon 32",
     "filename": "Dragon_32.jpg"
+  },
+  {
+    "id": "dragon-64",
+    "title": "Dragon 64",
+    "filename": "Dragon 64.jpg"
   },
   {
     "id": "msx",
     "title": "MSX",
-    "filename": "Sony_HitBit_HB-10P_(White_Background).jpg"
+    "filename": "Sony_HitBit_HB-10P_(White_Background).jpg",
+    "caption": [
+      "Photo shows a Sony Hit Bit HB-10P (MSX1).",
+      "La photo montre un Sony Hit Bit HB-10P (MSX1)."
+    ]
   },
   {
     "id": "nes",
     "title": "Nintendo Entertainment System",
-    "filename": "NES-Console-Set.png"
+    "filename": "NES-Console-Set.png",
+    "caption": [
+      "Photo shows the front-loading NES sold outside Japan. The 1983 date refers to the Famicom.",
+      "La photo montre la NES à chargement frontal vendue hors du Japon. L’année 1983 correspond à la Famicom."
+    ]
   },
   {
     "id": "coleco-adam",
@@ -145,24 +204,77 @@
     "filename": "Thomson_MO5.jpg"
   },
   {
+    "id": "thomson-to7-70",
+    "title": "Thomson TO7/70",
+    "filename": "Thomson TO7-70.jpg",
+    "caption": [
+      "Photo shows a Thomson TO7/70 with a QWERTY keyboard.",
+      "La photo montre un Thomson TO7/70 à clavier QWERTY."
+    ]
+  },
+  {
     "id": "amstrad-cpc",
     "title": "Amstrad CPC",
-    "filename": "Amstrad_CPC464.jpg"
+    "filename": "Amstrad_CPC464.jpg",
+    "caption": [
+      "Photo shows the Amstrad CPC 464.",
+      "La photo montre l’Amstrad CPC 464."
+    ]
+  },
+  {
+    "id": "philips-vg5000",
+    "title": "Schneider-branded VG5000",
+    "filename": "Vg5000.jpg",
+    "caption": [
+      "Photo shows the Schneider-branded VG5000.",
+      "La photo montre le VG5000 vendu sous la marque Schneider."
+    ]
+  },
+  {
+    "id": "exelvision-exl-100",
+    "title": "Exelvision EXL 100",
+    "filename": "Exelvision EXL-100 couleur.jpg"
+  },
+  {
+    "id": "matra-alice-90",
+    "title": "Matra Alice 90",
+    "filename": "Alice 90 console.jpg"
   },
   {
     "id": "atari-st",
     "title": "Atari ST",
-    "filename": "Atari_1040STf.jpg"
+    "filename": "Atari_1040STf.jpg",
+    "caption": [
+      "Photo shows the Atari 1040STF. The specs cover the 520ST.",
+      "La photo montre l’Atari 1040STF. La fiche technique présente le 520ST."
+    ]
   },
   {
     "id": "amiga",
     "title": "Amiga 1000",
-    "filename": "Amiga_1000DP.jpg"
+    "filename": "Amiga_1000DP.jpg",
+    "caption": [
+      "Photo shows the Commodore Amiga 1000.",
+      "La photo montre le Commodore Amiga 1000."
+    ]
+  },
+  {
+    "id": "thomson-to9",
+    "title": "Thomson TO9 keyboard",
+    "filename": "Thomson TO9 keyboard.jpg",
+    "caption": [
+      "Photo shows the TO9’s separate keyboard.",
+      "La photo montre le clavier séparé du TO9."
+    ]
   },
   {
     "id": "master-system",
     "title": "Master System",
-    "filename": "Sega-Master-System-Set.png"
+    "filename": "Sega-Master-System-Set.png",
+    "caption": [
+      "Photo shows the Master System Power Base. The 1985 date refers to the Japanese Sega Mark III.",
+      "La photo montre la Master System Power Base. L’année 1985 correspond à la Sega Mark III japonaise."
+    ]
   },
   {
     "id": "atari-7800",
@@ -170,24 +282,61 @@
     "filename": "Atari-7800-Console-Set.jpg"
   },
   {
+    "id": "thomson-mo6",
+    "title": "Thomson MO6",
+    "filename": "MO6.jpg"
+  },
+  {
+    "id": "thomson-to8",
+    "title": "Thomson TO8D",
+    "filename": "Thomson TO8D.jpg",
+    "caption": [
+      "Photo shows the TO8D with a built-in floppy drive. The specs cover the original TO8.",
+      "La photo montre le TO8D à lecteur de disquettes intégré. La fiche technique présente le TO8 d’origine."
+    ]
+  },
+  {
+    "id": "olivetti-pc128",
+    "title": "Olivetti Prodest PC128",
+    "filename": "Olivetti Prodest PC128.png"
+  },
+  {
     "id": "sharp-x68000",
     "title": "X68000",
-    "filename": "X68000ACE-HD.JPG"
+    "filename": "X68000ACE-HD.JPG",
+    "caption": [
+      "Photo shows the X68000 ACE-HD. The specs cover the original CZ-600C.",
+      "La photo montre le X68000 ACE-HD. La fiche technique présente le CZ-600C d’origine."
+    ]
   },
   {
     "id": "acorn-archimedes",
     "title": "Acorn Archimedes",
-    "filename": "AcornArchimedes-Wiki.jpg"
+    "filename": "AcornArchimedes-Wiki.jpg",
+    "caption": [
+      "Photo shows the Archimedes A410/1. The specs cover the A310.",
+      "La photo montre l’Archimedes A410/1. La fiche technique présente l’A310."
+    ]
   },
   {
     "id": "pc-engine",
+    "title": "PC Engine",
+    "filename": "PC-Engine-Console-Set.jpg"
+  },
+  {
+    "id": "turbografx-16",
     "title": "TurboGrafx-16",
     "filename": "TurboGrafx16-Console-Set.jpg"
   },
   {
+    "id": "sega-mega-drive",
+    "title": "Sega Mega Drive",
+    "filename": "Sega-Mega-Drive-JP-Mk1-Console-Set.jpg"
+  },
+  {
     "id": "sega-genesis",
     "title": "Sega Genesis",
-    "filename": "Sega-Mega-Drive-JP-Mk1-Console-Set.jpg"
+    "filename": "Sega-Genesis-Mod1-Set.jpg"
   },
   {
     "id": "sam-coupe",
@@ -207,7 +356,11 @@
   {
     "id": "snes",
     "title": "Super Nintendo Entertainment System",
-    "filename": "SNES-Mod1-Console-Set.png"
+    "filename": "SNES-Mod1-Console-Set.png",
+    "caption": [
+      "Photo shows the North American Super NES. The 1990 date refers to the Japanese Super Famicom.",
+      "La photo montre la Super NES nord-américaine. L’année 1990 correspond à la Super Famicom japonaise."
+    ]
   },
   {
     "id": "game-gear",
@@ -217,7 +370,11 @@
   {
     "id": "neo-geo",
     "title": "Neo Geo (system)",
-    "filename": "Neo-Geo-AES-Console-Set.jpg"
+    "filename": "Neo-Geo-AES-Console-Set.jpg",
+    "caption": [
+      "Photo shows the Neo Geo AES home console.",
+      "La photo montre la console de salon Neo Geo AES."
+    ]
   },
   {
     "id": "supervision",
@@ -237,7 +394,11 @@
   {
     "id": "sega-saturn",
     "title": "Sega Saturn",
-    "filename": "Sega-Saturn-Console-Set-Mk2.png"
+    "filename": "Sega-Saturn-Console-Set-Mk2.png",
+    "caption": [
+      "Photo shows the later North American Sega Saturn Model 2.",
+      "La photo montre la Sega Saturn Model 2, une révision nord-américaine plus tardive."
+    ]
   },
   {
     "id": "playstation",
@@ -255,9 +416,18 @@
     "filename": "Neo-Geo-Pocket-Anthra-Left.jpg"
   },
   {
+    "id": "neo-geo-pocket-color",
+    "title": "Neo Geo Pocket Color",
+    "filename": "Neo-Geo-Pocket-Color-Blue-Left.jpg"
+  },
+  {
     "id": "dreamcast",
     "title": "Dreamcast",
-    "filename": "Dreamcast-Console-Set.png"
+    "filename": "Dreamcast-Console-Set.png",
+    "caption": [
+      "Photo shows the North American Dreamcast, released in 1999.",
+      "La photo montre la Dreamcast nord-américaine, sortie en 1999."
+    ]
   },
   {
     "id": "wonderswan",
@@ -265,8 +435,17 @@
     "filename": "WonderSwan-Black-Left.jpg"
   },
   {
+    "id": "wonderswan-color",
+    "title": "WonderSwan Color",
+    "filename": "WonderSwan-Color-Blue-Left.jpg"
+  },
+  {
     "id": "playstation-2",
     "title": "PlayStation 2",
-    "filename": "Sony_PlayStation_2.png"
+    "filename": "Sony_PlayStation_2.png",
+    "caption": [
+      "The image shows the original PlayStation 2 design and two Slim revisions.",
+      "L’image montre la PlayStation 2 au design d’origine et deux versions Slim."
+    ]
   }
 ]

@@ -2,8 +2,9 @@ import { systems } from './data/systems.js';
 import { images } from './data/images.js';
 import { systemResources } from './data/resources.js';
 import { systemEmulators } from './data/emulators.js';
+import { systemSpecs } from './data/specs.js';
 import { frenchSystems } from './data/systems-fr.js';
-import { filterSystems, groupByYear, getDecades } from './catalog.js';
+import { filterSystems, getBrands, groupByYear, getDecades } from './catalog.js';
 import { countLabel, initLanguage, language, localizeSystem, t } from './i18n.js';
 
 const $ = (selector) => document.querySelector(selector);
@@ -14,23 +15,57 @@ const searchableSystems = systems.map((system) => ({
   searchDescription: frenchSystems[system.id]?.description,
 }));
 const decades = getDecades(systems);
-const params = new URLSearchParams(location.search);
-const state = { query: params.get('q') || '', category: ['computer', 'console'].includes(params.get('type')) ? params.get('type') : 'all' };
+const brands = getBrands(systems);
+const frenchBrandLabels = new Map(systems.flatMap(({ id, manufacturer }) => {
+  const label = frenchSystems[id]?.manufacturer;
+  return label ? [[manufacturer, label]] : [];
+}));
+const state = readFilters();
 const timelineSection = $('#timeline');
 const timeline = $('#timeline-content');
 const timelineYears = $('#timeline-years');
 const toolbar = $('.toolbar');
 const search = $('#search');
+const brandFilter = $('#brand-filter');
 const dialog = $('#about-dialog');
+const specsDialog = $('#specs-dialog');
+const specFields = [
+  ['cpu', 'specsCpu'],
+  ['cpuBits', 'specsCpuBits'],
+  ['clock', 'specsClock'],
+  ['memory', 'specsMemory'],
+  ['video', 'specsVideo'],
+  ['sound', 'specsSound'],
+  ['media', 'specsMedia'],
+];
 let decadeObserver;
 let inputTimer;
 let filterTransition;
 
-function imageMarkup(system, { hero = false } = {}) {
+function readFilters() {
+  const params = new URLSearchParams(location.search);
+  const category = params.get('type');
+  const brand = params.get('brand');
+  return {
+    query: params.get('q') || '',
+    category: ['computer', 'console'].includes(category) ? category : 'all',
+    brand: brands.includes(brand) ? brand : '',
+  };
+}
+
+function imageMarkup(system, { hero = false, captioned = false } = {}) {
   const photo = images[system.id];
   if (!photo) return `<span class="image-fallback">${escape(system.name)}<br />${escape(t('missingImage'))}</span>`;
-  const alt = language === 'fr' ? t('hardwarePhoto', { name: system.name }) : photo.alt;
+  const description = language === 'fr' ? t('hardwarePhoto', { name: system.name }) : photo.alt;
+  const alt = captioned ? '' : description;
   return `<img src=".${escape(photo.src)}" alt="${escape(alt)}" ${hero ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" width="500" height="360" />`;
+}
+
+function cardPhoto(system) {
+  const caption = images[system.id]?.caption?.[language === 'fr' ? 1 : 0];
+  const photo = `<div class="system-image">${imageMarkup(system, { captioned: Boolean(caption) })}</div>`;
+  if (!caption) return photo;
+  return `<figure class="card-photo">${photo}<figcaption>${escape(caption)}</figcaption></figure>`;
 }
 
 function card(system) {
@@ -43,11 +78,12 @@ function card(system) {
     return `<li><a href="${escape(url)}" target="_blank" rel="noopener" aria-label="${escape(t('resourceLabel', { name }))}">${escape(name)} <span aria-hidden="true">↗</span></a></li>`;
   }).join('');
   return `<article class="system-card category-${system.category}" id="${system.id}" aria-labelledby="name-${system.id}" style="--transition-name:system-${system.id}">
-    <div class="card-main"><div class="system-image">${imageMarkup(system)}</div><div class="system-info">
+    <div class="card-main">${cardPhoto(system)}<div class="system-info">
       <p class="card-kicker">${escape(system.manufacturer)}</p><h3 id="name-${system.id}">${escape(system.name)}</h3>
       <p class="system-description">${escape(system.description)}</p>
       <div class="card-links">
         <a class="wiki-link" href="${escape(system.wikipediaUrl)}" target="_blank" rel="noopener" aria-label="${escape(t('cardWikiLabel', { name: system.name }))}">${escape(t('cardWiki'))} <span aria-hidden="true">↗</span></a>
+        <button class="wiki-link specs-link" type="button" data-specs="${system.id}" aria-haspopup="dialog" aria-controls="specs-dialog" aria-label="${escape(t('specsButtonLabel', { name: system.name }))}">${escape(t('specs'))}</button>
         <a class="emulator-link" href="${escape(emulatorUrl)}" target="_blank" rel="noopener" title="${escape(emulator)}" aria-label="${escape(t('emulatorLinkLabel', { label: emulatorLabel, name: emulator, system: system.name }))}">${escape(emulatorLabel)} <span aria-hidden="true">↗</span></a>
       </div>
       ${scope ? `<p class="emulator-scope">${escape(t(scope))}</p>` : ''}
@@ -66,6 +102,7 @@ function render({ updateUrl = false } = {}) {
   const groups = groupByYear(results);
   const availableDecades = getDecades(results);
   timelineSection.dataset.filter = state.category;
+  brandFilter.value = state.brand;
   let previousDecade;
   timelineYears.innerHTML = groups.map(({ year, computers, consoles }) => {
     const decade = Math.floor(year / 10) * 10;
@@ -106,6 +143,7 @@ function render({ updateUrl = false } = {}) {
     const url = new URL(location.href);
     if (state.query) url.searchParams.set('q', state.query); else url.searchParams.delete('q');
     if (state.category !== 'all') url.searchParams.set('type', state.category); else url.searchParams.delete('type');
+    if (state.brand) url.searchParams.set('brand', state.brand); else url.searchParams.delete('brand');
     // A filtered-out release or decade must not remain a misleading permalink.
     if (url.hash) {
       try { if (!document.getElementById(decodeURIComponent(url.hash.slice(1)))) url.hash = ''; }
@@ -115,10 +153,10 @@ function render({ updateUrl = false } = {}) {
   }
 }
 
-function renderFilters({ updateUrl = false, categoryChanged = false } = {}) {
+function renderFilters({ updateUrl = false, keepYear = false } = {}) {
   filterTransition?.skipTransition();
   filterTransition = null;
-  if (!categoryChanged) {
+  if (!keepYear) {
     render({ updateUrl });
     return;
   }
@@ -186,58 +224,95 @@ function renderCredits() {
   }).join('');
 }
 
+timelineYears.addEventListener('click', (event) => {
+  const trigger = event.target.closest('[data-specs]');
+  if (!trigger || specsDialog.open) return;
+
+  const system = localizeSystem(systems.find(({ id }) => id === trigger.dataset.specs));
+  const specs = systemSpecs[system.id];
+  const localizedValue = (value) => Array.isArray(value) ? value[language === 'fr' ? 1 : 0] : value;
+  $('#specs-title').textContent = system.name;
+  const model = $('#specs-model');
+  model.hidden = !specs.model;
+  model.textContent = specs.model ? t('specsModel', { model: localizedValue(specs.model) }) : '';
+  $('#specs-list').innerHTML = specFields.map(([field, label]) => (
+    `<div><dt>${escape(t(label))}</dt><dd>${escape(localizedValue(specs[field]))}</dd></div>`
+  )).join('');
+  $('#specs-reference').href = specs.reference ?? system.wikipediaUrl;
+
+  trigger.focus({ preventScroll: true });
+  specsDialog.showModal();
+  specsDialog.scrollTop = 0;
+});
+
 search.value = state.query;
+for (const brand of brands) brandFilter.add(new Option(brand, brand));
+
 search.addEventListener('input', () => {
   clearTimeout(inputTimer);
   // Give typing a short pause before rebuilding the timeline and announcing results.
   inputTimer = setTimeout(() => { state.query = search.value; renderFilters({ updateUrl: true }); }, 120);
 });
+brandFilter.addEventListener('change', () => {
+  clearTimeout(inputTimer);
+  state.query = search.value;
+  state.brand = brandFilter.value;
+  renderFilters({ updateUrl: true, keepYear: true });
+});
 document.querySelectorAll('[data-category]').forEach((button) => button.addEventListener('click', () => {
   clearTimeout(inputTimer);
-  const categoryChanged = state.category !== button.dataset.category;
+  const keepYear = state.category !== button.dataset.category;
   state.query = search.value;
   state.category = button.dataset.category;
-  renderFilters({ updateUrl: true, categoryChanged });
+  renderFilters({ updateUrl: true, keepYear });
 }));
 $('#reset-filters').addEventListener('click', () => {
   clearTimeout(inputTimer);
-  const categoryChanged = state.category !== 'all';
-  state.query = ''; state.category = 'all'; search.value = '';
-  renderFilters({ updateUrl: true, categoryChanged }); search.focus({ preventScroll: true });
+  const keepYear = state.category !== 'all' || Boolean(state.brand);
+  state.query = ''; state.category = 'all'; state.brand = ''; search.value = '';
+  renderFilters({ updateUrl: true, keepYear }); search.focus({ preventScroll: true });
 });
 document.addEventListener('keydown', (event) => {
+  if (dialog.open || specsDialog.open) return;
   const typing = event.target instanceof HTMLElement && (event.target.matches('input, textarea, select') || event.target.isContentEditable);
-  if (event.key === '/' && !typing && !event.ctrlKey && !event.metaKey && !event.altKey && !dialog.open) { event.preventDefault(); search.focus(); }
-  if (event.key === 'Escape' && document.activeElement === search && !dialog.open) {
+  if (event.key === '/' && !typing && !event.ctrlKey && !event.metaKey && !event.altKey) { event.preventDefault(); search.focus(); }
+  if (event.key === 'Escape' && document.activeElement === search) {
     clearTimeout(inputTimer); search.value = ''; state.query = ''; renderFilters({ updateUrl: true });
   }
 });
 document.querySelectorAll('[data-about]').forEach((button) => button.addEventListener('click', () => dialog.showModal()));
 $('#close-about').addEventListener('click', () => dialog.close());
-dialog.addEventListener('click', (event) => { if (event.target === dialog) {
-  const rect = dialog.getBoundingClientRect();
-  if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
-} });
+for (const modal of [dialog, specsDialog]) {
+  modal.addEventListener('click', (event) => {
+    if (event.target !== modal) return;
+    const rect = modal.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) modal.close();
+  });
+}
 document.addEventListener('error', (event) => {
   if (!(event.target instanceof HTMLImageElement)) return;
+  const caption = event.target.closest('.card-photo')?.querySelector('figcaption');
+  if (caption) caption.hidden = true;
   const fallback = document.createElement('span'); fallback.className = 'image-fallback'; fallback.textContent = t('missingImage');
   event.target.replaceWith(fallback);
 }, true);
 window.addEventListener('popstate', () => {
   clearTimeout(inputTimer);
-  const next = new URLSearchParams(location.search);
-  const query = next.get('q') || '';
-  const category = ['computer', 'console'].includes(next.get('type')) ? next.get('type') : 'all';
+  const next = readFilters();
+  const keepYear = next.category !== state.category || next.brand !== state.brand;
   // Hash navigation should preserve the DOM and the browser's scroll target.
-  if (query === state.query && category === state.category) return;
-  const categoryChanged = state.category !== category;
-  state.query = query; state.category = category;
-  search.value = state.query; renderFilters({ categoryChanged });
+  if (next.query === state.query && !keepYear) return;
+  Object.assign(state, next);
+  search.value = state.query; renderFilters({ keepYear });
 });
 
 $('#total-machines').textContent = systems.length;
 $('#all-count').textContent = systems.length;
 initLanguage(() => {
+  if (specsDialog.open) specsDialog.close();
+  for (const option of brandFilter.options) {
+    if (option.value) option.textContent = language === 'fr' ? frenchBrandLabels.get(option.value) ?? option.value : option.value;
+  }
   setHero('#hero-computer', 'commodore-64', 'COMMODORE 64 / 1982');
   setHero('#hero-console', 'atari-2600', 'ATARI 2600 / 1977');
   renderCredits();

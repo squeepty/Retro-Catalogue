@@ -70,6 +70,8 @@ def main():
                 "license": detail("LicenseShortName"),
                 "licenseUrl": detail("LicenseUrl"),
             }
+            if "caption" in entry:
+                manifest[entry["id"]]["caption"] = entry["caption"]
             target.write_text("// Local Wikimedia hardware photography. See each record for attribution.\nexport const images = " + json.dumps(manifest, ensure_ascii=False, indent=2) + ";\n")
             print(f"{entry['id']}: {local.name}", flush=True)
     print(f"Saved {len(manifest)} image records.")

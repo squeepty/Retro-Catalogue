@@ -11,7 +11,7 @@ The font binaries total **59,300 bytes**. Both retain their original SIL Open Fo
 
 ## CSS integration
 
-The local declarations resolve font URLs relative to `src/styles.css`, so they work under the app’s URL path.
+The timeline and catalogue both load `src/styles.css`. Its font URLs resolve relative to the stylesheet. The development server serves the font files from `public/fonts/`, and the build copies them to `dist/fonts/`.
 
 ```css
 @font-face {

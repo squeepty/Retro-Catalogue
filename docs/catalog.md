@@ -1,50 +1,69 @@
 # Catalog data and sources
 
-`src/data/systems.js` contains **54 hardware entries** spanning 1976–2000. The collection includes **22 computer entries and 32 console entries**, eight of them handhelds. Each grouped family counts as one entry.
+`src/data/systems.js` contains **73 hardware entries** spanning 1976–2000. The collection includes **36 computer entries and 37 console entries**, ten of them handhelds. Each grouped family counts as one entry.
 
-The source entries determine grouping and the displayed `year`. The entry-level `sourceNote` explains grouped releases, regional names and known discrepancies. The descriptions and manufacturer labels are original editorial text.
+The timeline generally follows the original catalog’s dates and model groupings. Split models and later additions use the historical sources listed here. The entry-level `sourceNote` explains grouped releases, regional names and known discrepancies. The descriptions and manufacturer labels are original editorial text.
 
 ## Data contract
 
 | Field | Meaning |
 | --- | --- |
 | `id` | Stable slug used for filtering, links and the separate image manifest. |
-| `year` | Year listed in the source, which can reflect a specific region or the first model in a group. |
+| `year` | Displayed year, which can reflect a specific region or the first model in a group. |
 | `name` | Readable system name, with familiar abbreviations expanded where useful. |
 | `category` | `computer` or `console`; handhelds are consoles. |
 | `formFactor` | Optional `handheld` marker. |
-| `manufacturer` | Public-facing manufacturer or platform attribution. MSX explicitly has multiple manufacturers. |
+| `manufacturer` | Public-facing manufacturer or platform attribution. The brand filter offers each name separately when the attribution uses a slash, as in `NEC / Hudson Soft`. |
 | `description` | Short original description of the system. |
 | `wikipediaUrl` | Wikipedia article linked from the timeline. |
-| `sourceLabel` | Original catalog label, including any emulator notes. Used in search. |
-| `source` | Optional `note` marker identifying the Apple II entry from the original Retro History note. |
+| `sourceLabel` | Catalog label or alternate names for the displayed model. Used in search. |
+| `source` | Optional provenance marker. `note` identifies the Apple II from the original Retro History note, `addition` identifies later catalog additions, and `model` identifies an extra card split from an original catalog entry. |
+| `pdfEntry` | Optional year, label or URL from the original catalog for an entry split into individual models. |
 | `sourceUrl` | Original catalog link when it differs from the reader-facing Wikipedia link. |
 | `sourceNote` | Explanation of source grouping, date or link differences. |
 
 The catalog intentionally contains no DOM, fetching or image-loading behavior. A future CMS or API can supply the same records without changing the timeline's rendering model. Keep IDs stable when enriching an existing entry.
 
+## Hardware specifications
+
+`src/data/specs.js` stores the seven fields shown in each timeline card’s **Specs** dialog. The entries are keyed by system ID and cover CPU, CPU bit width, clock speed, memory, video, sound and media. Use a string for a value shared by both languages or an `[English, French]` pair for translated text. The optional `model` identifies the configuration shown. The optional `reference` provides a specifications link. The dialog uses the system’s Wikipedia link when a reference is absent.
+
+`cpuBits` describes the main processor and calls out differences in register, data bus or graphics widths where relevant. The Super Nintendo lists a 16-bit CPU with an 8-bit data bus. The PC Engine and TurboGrafx-16 list the 8-bit HuC6280 and identify the 16-bit video controller. [Ricoh 5A22](https://en.wikipedia.org/wiki/Ricoh_5A22) · [PC Engine hardware](https://www.copetti.org/writings/consoles/pc-engine/)
+
 ## Source links
 
 - **Acorn Electron** keeps the original SG-1000 destination in `sourceUrl`. The timeline points to the machine’s own Wikipedia article. [Acorn Electron](https://en.wikipedia.org/wiki/Acorn_Electron)
 - **Othello Multivision** keeps its Sega Retro destination in `sourceUrl`. The timeline points to the SG-1000 Wikipedia article, which covers the Othello Multivision in its history section. [Sega Retro](https://segaretro.org/Othello_Multivision) · [SG-1000](https://en.wikipedia.org/wiki/SG-1000)
+- The **Thomson TO8** card links to wide-dot and its TO JE emulator. [wide-dot](https://www.wide-dot.com/) · [TO JE](https://www.wide-dot.com/toje/)
+- The **TO7, TO9, MO6 and Olivetti Prodest PC128** cards link to the DCMOTO desktop emulator. The **MO5 and TO7/70** cards link to browser emulators. [DCMOTO](https://dcmoto.pages-perso.free.fr/emulateur/index.html) · [YAME for MO5](https://scemino.github.io/yame_wp/) · [TO7/70 on TO7.fr](https://to7.fr/demarrage)
 
 ## Dates and system names
 
-The clearest mismatches are the **TI-99/4A**, shown as 1979 and released in 1981, and **Oric-1 & Atmos**, shown as 1982 with releases in 1983 and 1984. Other entries use a single year for several models or pair an early release year with a later regional name.
+Some entries use a single year for several models or pair an early release year with a later regional name. The rows below now have a card for each model or regional release.
+
+### Split models
+
+| Original catalog entry | Individual cards |
+| --- | --- |
+| 1977 · TRS-80 & CoCo | TRS-80 Model I (1977), TRS-80 Color Computer (1980). [TRS-80 Model I](https://www.trs-80.org/model-1/) · [Radio Shack Color Computer manual](https://www.videohistoryproject.org/tandy-corporation-radio-shack-trs-80-color-computer-operation-manual-catalog-no-26-30013002) |
+| 1979 · Atari 400/800 | Atari 400 (1979), Atari 800 (1979). [Computer History Museum](https://www.computerhistory.org/timeline/1979/) |
+| 1979 · TI-99/4A | TI-99/4 (1979), TI-99/4A (1981). [Centre for Computing History](https://www.computinghistory.org.uk/det/1344/TI-99-4A/) |
+| 1982 · Oric-1 & Atmos | Oric-1 (1983), Oric Atmos (1984). [Centre for Computing History](https://www.computinghistory.org.uk/det/66083/Oric-1-16k/) |
+| 1982 · Dragon 32/64 | Dragon 32 (1982), Dragon 64 (1983). [Dragon 32](https://www.computinghistory.org.uk/det/1337/Dragon-32/) · [Dragon 64](https://www.computinghistory.org.uk/det/5772/Dragon-64/) |
+| 1983 · Videopac / Videopac+ | Philips Videopac G7000 (1978), Philips Videopac+ G7400 (1983). [G7000](https://www.computinghistory.org.uk/det/2788/Philips-Videopac-G7000/) · [G7400](https://www.computinghistory.org.uk/det/61004/Philips-Videopac-G7400/) |
+| 1984 · MO5 TO7/70 TO8 | Thomson MO5 (1984), Thomson TO7/70 (1984), Thomson TO8 (1986). [Thomson chronology](https://www.histoireinformatique.info/wp-content/uploads/1984/03/thomson-mo5-to7-to8-histoire.pdf#page=76) |
+| 1987 · PC Engine / TurboGrafx-16 | PC Engine (1987, Japan), TurboGrafx-16 (1989, North America). [Retro Console Museum](https://retro.chiba.tw/en/consoles/pc-engine/) |
+| 1988 · Sega Genesis | Sega Mega Drive (1988, Japan), Sega Genesis (1989, North America). [Sega history](https://www.sega.jp/history/companyTimeline/en/) |
+| 1998 · Neo Geo Pocket & Color | Neo Geo Pocket (1998), Neo Geo Pocket Color (1999). [Neo Geo Pocket model history](https://manicemu.site/History-NGP/) · [SNK](https://www.snk-corp.co.jp/official/ngpcs/) |
+| 1999 · WonderSwan & Color | WonderSwan (1999), WonderSwan Color (2000). [WonderSwan hardware guide](https://swanrevival.com/hardware/consoles/) · [Bandai announcement](https://www.bandai.co.jp/releases/images/3/204.pdf) |
 
 ### Model years
 
 | Entry in the app | Release years |
 | --- | --- |
-| 1977 · TRS-80 & CoCo | The original TRS-80 dates to 1977. The Color Computer followed in **1980**. [Radio Shack manual archive](https://www.videohistoryproject.org/tandy-corporation-radio-shack-trs-80-color-computer-operation-manual-catalog-no-26-30013002) |
-| 1979 · TI-99/4A | **1979** belongs to the TI-99/4. The TI-99/4A arrived in **1981**. [Centre for Computing History](https://www.computinghistory.org.uk/det/1344/TI-99-4A/) |
-| 1982 · Oric-1 & Atmos | The Oric-1 went on sale in **1983** and the Atmos in **1984**. [Centre for Computing History](https://www.computinghistory.org.uk/det/66083/Oric-1-16k/) |
-| 1982 · Dragon 32 / 64 | The Dragon 32 dates to 1982 and the Dragon 64 to **1983**. [Dragon 32](https://www.computinghistory.org.uk/det/1337/Dragon-32/) · [Dragon 64](https://www.computinghistory.org.uk/det/5772/Dragon-64/) |
-| 1983 · Videopac / Videopac+ | The original G7000 dates to **1978**. The Videopac+ G7400 dates to 1983. [G7000](https://www.computinghistory.org.uk/det/2788/Philips-Videopac-G7000/) · [G7400](https://www.computinghistory.org.uk/det/61004/Philips-Videopac-G7400/) |
-| 1984 · Thomson MO5 / TO7/70 / TO8 | The MO5 and TO7/70 date to 1984. The TO8 followed in **1986**. [Thomson chronology](https://www.histoireinformatique.info/wp-content/uploads/1984/03/thomson-mo5-to7-to8-histoire.pdf#page=76) |
+| 1982–1986 · Other Thomson and Olivetti models | The TO7 launched in 1982, the TO9 in 1985, and the MO6 and Italian Olivetti Prodest PC128 in 1986. [Thomson chronology](https://www.histoireinformatique.info/wp-content/uploads/1984/03/thomson-mo5-to7-to8-histoire.pdf#page=76) · [HomeComputerMuseum PC128](https://www.homecomputermuseum.nl/en/collectie/olivetti/olivetti-prodest-pc-128/) |
+| 1984 · Matra Alice 90 | French magazines reviewed the Alice 90 in late 1984. The Vintage Computer Museum dates it to 1985. [Science & Vie Micro, December 1984](https://www.oric.org/ftp/ceo/ceomag/downloads/svm/1984/SVM-12ocr.pdf#page=18) · [Vintage Computer Museum](https://vintagecomputermuseum.com/collection/matra-hachette-alice-90/) |
 | 1985 · Commodore Amiga | The 1985 Amiga 1000 debut represents the family. |
-| 1998 · Neo Geo Pocket & Color | The original dates to 1998. The Color model arrived in **1999**. [SNK](https://www.snk-corp.co.jp/official/ngpcs/) |
-| 1999 · WonderSwan & Color | The original dates to 1999. The Color model arrived in **2000**. [Bandai](https://www.bandai.co.jp/releases/images/3/204.pdf) |
 
 ### Names and regional launches
 
@@ -56,8 +75,6 @@ The clearest mismatches are the **TI-99/4A**, shown as 1979 and released in 1981
 | 1980 · Commodore VIC-20 | The **VIC-1001** debuted in Japan in 1980. The VIC-20 reached the US and Europe in 1981. [Centre for Computing History](https://www.computinghistory.org.uk/det/65596/Commodore-VIC-1001-RTO/) |
 | 1983 · Nintendo Entertainment System | The **Famicom** launched in Japan in 1983. The NES arrived in North America in 1985. [Nintendo](https://press.nintendo.com/CompanyHistory) |
 | 1985 · Sega Master System | The **Sega Mark III** launched in Japan in 1985. The Master System branding followed in North America in 1986. [Sega history](https://www.sega.jp/history/companyTimeline/en/) · [Centre for Computing History](https://www.computinghistory.org.uk/det/4034/sega-master-system/) |
-| 1987 · PC Engine / TurboGrafx-16 | The PC Engine launched in Japan in 1987 and the TurboGrafx-16 in North America in 1989. [Retro Console Museum](https://retro.chiba.tw/en/consoles/pc-engine/) |
-| 1988 · Sega Genesis / Mega Drive | The Mega Drive launched in Japan in 1988 and the Genesis in North America in 1989. [Sega](https://www.sega.jp/history/companyTimeline/en/) |
 | 1990 · Super Nintendo | The **Super Famicom** launched in Japan in 1990. The Super NES arrived in North America in 1991. [Nintendo UK](https://www.nintendo.com/en-gb/Hardware/Nintendo-History/Nintendo-History-625945.html) · [Nintendo of America](https://press.nintendo.com/CompanyHistory) |
 
 ### Test markets, rentals and retail launches
@@ -84,9 +101,12 @@ The linked Wikipedia articles remain the reader-facing reference requested by th
 - [Exidy's 1979 Sorcerer software manual](https://bitsavers.computerhistory.org/pdf/exidy/Sorcerer_Software_Manual_Apr79.pdf) documents its ROM-based software, alongside the [Smithsonian's physical Sorcerer collection record](https://www.si.edu/object/exidy-sorcerer-microcomputer%3Anmah_334653).
 - [Miles Gordon Technology's SAM Coupé technical manual](https://sam.speccy.cz/systech/sam-coupe_tech-man_v3-0.pdf) documents the computer and manufacturer.
 - [Philips' original Videopac+ G7400 instructions](https://www.manualslib.de/manual/1153786/Philips-Videopacplus-G7400.html) document the hardware and operation.
+- The 1984 VG5000 used a Z80 and had built-in BASIC. The catalog photo shows the Schneider-branded version. [Philips technical manual](https://www.valoroso.it/file-share/documenti-manuali/Philips-VG-5000-technical-manual.pdf#page=4) · [HomeComputerMuseum](https://www.homecomputermuseum.nl/en/collectie/philips/philips-vg5000/) · [Photo](https://commons.wikimedia.org/wiki/File:Vg5000.jpg)
+- A 1984 trade magazine profiled the EXL 100. The Exelvision archive documents its infrared keyboard and French speech synthesizer. [Électronique Pratique, May 1984](https://www.worldradiohistory.com/INTERNATIONAL/Electronique-Pratique/Electronique-Pratique-071-1984-05.pdf#page=8) · [Exelvision archive](https://p7398.webmo.fr/httpdocs/exelvision/website/index.php?page=exl100)
 
 ### Museum records and additional date context
 
+- [Vintage Computer Museum collection](https://vintagecomputermuseum.com/collection/)
 - [Computer History Museum: Fairchild Channel F](https://www.computerhistory.org/revolution/digital-logic/12/284/1562) identifies the removable ROM cartridge milestone.
 - [Centre for Computing History: 1981 timeline](https://www.computinghistory.org.uk/cgi/computing-timeline.pl?year=1981) places the TI-99/4A release in 1981.
 - [Centre for Computing History: Oric-1](https://www.computinghistory.org.uk/det/66083/Oric-1-16k/) records the 1983 Oric-1 and 1984 Atmos.
@@ -95,4 +115,4 @@ The linked Wikipedia articles remain the reader-facing reference requested by th
 - [Centre for Computing History: VIC-1001](https://www.computinghistory.org.uk/det/65596/Commodore-VIC-1001/) distinguishes the 1980 Japanese model from later VIC-20 releases.
 - [The Archive of Retro Computing at Kingston University: SAM Coupé](https://www.arcatku.org/exhibit/sam-coupe) provides collection context for the late British 8-bit machine.
 
-Descriptions avoid sales totals, exact launch prices and detailed performance claims. Photographs are representative of the named hardware or family; image provenance belongs in the separate image manifest and image-credit documentation.
+Descriptions avoid sales totals, exact launch prices and detailed performance claims. Card captions identify representative hardware, regional variants, and relevant details such as the TO9’s separate keyboard. Image provenance is recorded in the image manifest and the site’s credits.

@@ -7,6 +7,7 @@ import { systems } from '../src/data/systems.js';
 import { images } from '../src/data/images.js';
 import { systemResources } from '../src/data/resources.js';
 import { systemEmulators } from '../src/data/emulators.js';
+import { systemSpecs } from '../src/data/specs.js';
 import { frenchSystems } from '../src/data/systems-fr.js';
 import { messages } from '../src/data/messages.js';
 
@@ -70,17 +71,68 @@ const sourceRows = [
 
 const normalizeWhitespace = (text) => text.replace(/\s+/g, ' ').trim();
 const publicRoot = fileURLToPath(new URL('../public/', import.meta.url));
-const pdfSystems = systems.filter(({ source }) => source !== 'note');
+const pdfSystems = systems.filter(({ source }) => source === undefined);
 
-test('the catalog preserves every PDF row and adds only the 1977 Apple II from the original note', () => {
+test('the catalog preserves the PDF rows and records the source of subsequent entries', () => {
   assert.deepEqual(
-    pdfSystems.map(({ year, sourceLabel }) => [year, normalizeWhitespace(sourceLabel)]),
+    pdfSystems.map(({ year, sourceLabel, pdfEntry }) => [pdfEntry?.year ?? year, normalizeWhitespace(pdfEntry?.label ?? sourceLabel)]),
     sourceRows,
   );
   assert.deepEqual(
     systems.filter(({ source }) => source === 'note').map(({ id, year, category }) => [id, year, category]),
     [['apple-ii', 1977, 'computer']],
   );
+  assert.deepEqual(
+    systems.filter(({ source }) => source === 'addition').map(({ id, year, category }) => [id, year, category]),
+    [
+      ['thomson-to7', 1982, 'computer'],
+      ['philips-vg5000', 1984, 'computer'],
+      ['exelvision-exl-100', 1984, 'computer'],
+      ['matra-alice-90', 1984, 'computer'],
+      ['thomson-to9', 1985, 'computer'],
+      ['thomson-mo6', 1986, 'computer'],
+      ['olivetti-pc128', 1986, 'computer'],
+    ],
+  );
+});
+
+test('individual model cards have their own names and release years', () => {
+  const byId = new Map(systems.map((system) => [system.id, system]));
+  const models = [
+    ['trs-80', 'TRS-80 Model I', 1977],
+    ['trs-80-coco', 'TRS-80 Color Computer (CoCo)', 1980],
+    ['atari-400', 'Atari 400', 1979],
+    ['atari-400-800', 'Atari 800', 1979],
+    ['ti-99-4', 'TI-99/4', 1979],
+    ['ti-99-4a', 'TI-99/4A', 1981],
+    ['oric', 'Oric-1', 1983],
+    ['oric-atmos', 'Oric Atmos', 1984],
+    ['dragon-32-64', 'Dragon 32', 1982],
+    ['dragon-64', 'Dragon 64', 1983],
+    ['videopac-g7000', 'Philips Videopac (G7000)', 1978, 'console'],
+    ['videopac', 'Philips Videopac+ (G7400)', 1983, 'console'],
+    ['thomson-to7', 'Thomson TO7', 1982],
+    ['thomson', 'Thomson MO5', 1984],
+    ['thomson-to7-70', 'Thomson TO7/70', 1984],
+    ['thomson-to9', 'Thomson TO9', 1985],
+    ['thomson-mo6', 'Thomson MO6', 1986],
+    ['thomson-to8', 'Thomson TO8', 1986],
+    ['olivetti-pc128', 'Olivetti Prodest PC128', 1986],
+    ['pc-engine', 'PC Engine', 1987, 'console'],
+    ['turbografx-16', 'TurboGrafx-16', 1989, 'console'],
+    ['sega-mega-drive', 'Sega Mega Drive', 1988, 'console'],
+    ['sega-genesis', 'Sega Genesis', 1989, 'console'],
+    ['neo-geo-pocket', 'Neo Geo Pocket', 1998, 'console', 'handheld'],
+    ['neo-geo-pocket-color', 'Neo Geo Pocket Color', 1999, 'console', 'handheld'],
+    ['wonderswan', 'WonderSwan', 1999, 'console', 'handheld'],
+    ['wonderswan-color', 'WonderSwan Color', 2000, 'console', 'handheld'],
+  ];
+  for (const [id, name, year, category = 'computer', formFactor] of models) {
+    const system = byId.get(id);
+    assert.ok(system, id);
+    assert.deepEqual([system.name, system.year, system.category, system.formFactor], [name, year, category, formFactor], id);
+  }
+  assert.equal(systems.filter(({ source }) => source === 'model').length, 12);
 });
 
 test('all releases have unique stable identifiers and useful metadata', () => {
@@ -98,19 +150,34 @@ test('all releases have unique stable identifiers and useful metadata', () => {
     assert.equal(wikipedia.hostname, 'en.wikipedia.org', system.id);
     assert.ok(wikipedia.pathname.startsWith('/wiki/'), system.id);
   }
-  assert.equal(systems.filter(({ category }) => category === 'computer').length, 22);
-  assert.equal(systems.filter(({ category }) => category === 'console').length, 32);
+  assert.equal(systems.filter(({ category }) => category === 'computer').length, 36);
+  assert.equal(systems.filter(({ category }) => category === 'console').length, 37);
 });
 
-test('source links correspond to the PDF and corrected destinations remain documented', async () => {
-  const pdf = await readFile(new URL('../retro.pdf', import.meta.url), 'latin1');
+test('source links correspond to the PDF when the source file is available', async (t) => {
+  let pdf;
+  for (const location of ['../retro.pdf', '../tmp/evernote/retro.pdf']) {
+    try {
+      pdf = await readFile(new URL(location, import.meta.url), 'latin1');
+      break;
+    } catch (error) {
+      if (error.code !== 'ENOENT') throw error;
+    }
+  }
+  if (pdf === undefined) {
+    t.skip('The original retro.pdf is not included in the checkout.');
+    return;
+  }
   // The source PDF contains plain URI annotations, repeated in a second object
   // collection. Parentheses inside Wikipedia titles use PDF backslash escapes.
   const sourceLinks = [...pdf.matchAll(/\/URI\s*\(((?:\\.|[^\\)])*)\)/g)]
     .slice(0, sourceRows.length)
     .map(([, url]) => url.replace(/\\([\\()])/g, '$1'));
   assert.equal(sourceLinks.length, sourceRows.length);
-  assert.deepEqual(pdfSystems.map((system) => system.sourceUrl ?? system.wikipediaUrl), sourceLinks);
+  assert.deepEqual(pdfSystems.map((system) => system.pdfEntry?.url ?? system.sourceUrl ?? system.wikipediaUrl), sourceLinks);
+});
+
+test('corrected Wikipedia destinations retain their original source links and notes', () => {
   const electron = systems.find(({ id }) => id === 'acorn-electron');
   assert.equal(electron.wikipediaUrl, 'https://en.wikipedia.org/wiki/Acorn_Electron');
   assert.match(electron.sourceNote, /SG-1000/);
@@ -134,7 +201,7 @@ test('every system has one to five dedicated sites with distinct names and URLs'
   }
 });
 
-test('every card has a distinct emulator link with bilingual labels', () => {
+test('every card has an emulator link with bilingual labels', () => {
   assert.deepEqual(Object.keys(systemEmulators).sort(), systems.map(({ id }) => id).sort());
   for (const { id, wikipediaUrl } of systems) {
     const { name, url, kind = 'browserEmulator', scope } = systemEmulators[id];
@@ -146,7 +213,7 @@ test('every card has a distinct emulator link with bilingual labels', () => {
       assert.ok(messages[key]?.length === 2 && messages[key].every((label) => label.trim()), key);
     }
   }
-  assert.equal(systemEmulators.thomson.url, 'https://www.wide-dot.com/toje/');
+  assert.equal(systemEmulators['thomson-to8'].url, 'https://www.wide-dot.com/toje/');
 });
 
 test('every system has a French description and article, with catalogue notes where applicable', () => {
@@ -163,12 +230,36 @@ test('every system has a French description and article, with catalogue notes wh
   }
 });
 
+test('every timeline system has complete specifications with usable English and French values', () => {
+  assert.deepEqual(Object.keys(systemSpecs).sort(), systems.map(({ id }) => id).sort());
+  for (const [id, specs] of Object.entries(systemSpecs)) {
+    const fields = ['cpu', 'cpuBits', 'clock', 'memory', 'video', 'sound', 'media'];
+    if (specs.model !== undefined) fields.push('model');
+    for (const field of fields) {
+      const value = specs[field];
+      if (Array.isArray(value)) assert.equal(value.length, 2, `${id}.${field}`);
+      for (const detail of Array.isArray(value) ? value : [value]) {
+        assert.equal(typeof detail, 'string', `${id}.${field}`);
+        assert.ok(detail.trim(), `${id}.${field} is empty`);
+      }
+    }
+    if (specs.reference) assert.equal(new URL(specs.reference).protocol, 'https:', id);
+  }
+});
+
 test('every release has a distinct local system image with attribution', async () => {
   assert.deepEqual(Object.keys(images).sort(), systems.map(({ id }) => id).sort());
   assert.equal(new Set(Object.values(images).map(({ src }) => src)).size, systems.length);
 
+  const imageSources = JSON.parse(await readFile(new URL('../scripts/image-sources.json', import.meta.url), 'utf8'));
+  const sourceCaptions = new Map(imageSources.map(({ id, caption }) => [id, caption]));
   await Promise.all(systems.map(async ({ id }) => {
     const image = images[id];
+    assert.deepEqual(image.caption, sourceCaptions.get(id), `${id}.caption differs from its source`);
+    if (image.caption !== undefined) {
+      assert.ok(Array.isArray(image.caption) && image.caption.length === 2, `${id}.caption needs two languages`);
+      assert.ok(image.caption.every((line) => typeof line === 'string' && line.trim()), `${id}.caption is empty`);
+    }
     assert.match(image.src, /^\/images\/systems\/[a-z0-9-]+\.(?:png|jpg|jpeg|webp|svg)$/i, id);
     for (const field of ['alt', 'credit', 'sourceUrl']) {
       assert.equal(typeof image[field], 'string', `${id}.${field}`);

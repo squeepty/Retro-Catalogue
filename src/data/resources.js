@@ -13,7 +13,10 @@ export const systemResources = {
   'trs-80': [
     ['Ira Goldklang’s TRS-80', 'https://www.trs-80.com/', 'TRS-80 d’Ira Goldklang'],
     ['TRS-80.org', 'https://www.trs-80.org/'],
+  ],
+  'trs-80-coco': [
     ['Color Computer Archive', 'https://colorcomputerarchive.com/', 'Archives du Color Computer'],
+    ['HomeComputerMuseum Color Computer', 'https://www.homecomputermuseum.nl/en/collectie/tandy/tandy-trs80-color-computer/'],
   ],
   'apple-ii': [
     ['Apple II History', 'https://www.apple2history.org/'],
@@ -24,6 +27,11 @@ export const systemResources = {
     ['The Odyssey² Homepage', 'https://www.odyssey2.info/'],
     ['Videopac / Odyssey² Forum', 'https://videopac.nl/forum/', 'Forum Videopac / Odyssey²'],
     ['O2EM Emulator', 'https://o2em.sourceforge.net/', 'Émulateur O2EM'],
+  ],
+  'videopac-g7000': [
+    ['Videopac Catalogue', 'https://www.videopac.fr/', 'Catalogue Videopac'],
+    ['Videopac / Odyssey² Forum', 'https://videopac.nl/forum/', 'Forum Videopac / Odyssey²'],
+    ['HomeComputerMuseum G7000', 'https://www.homecomputermuseum.nl/en/collectie/philips/philips-videopac-g7000/'],
   ],
   'exidy-sorcerer': [
     ['Trailing Edge Sorcerer Archive', 'https://www.trailingedge.com/exidy/', 'Archives Sorcerer de Trailing Edge'],
@@ -43,10 +51,18 @@ export const systemResources = {
       'Historique des jeux sur Atari Archive',
     ],
   ],
+  'atari-400': [
+    ['Atari 400 and 800', 'https://www.computerhistory.org/timeline/1979/', 'Les Atari 400 et 800'],
+    ['Atarimania 8-bit', 'https://www.atarimania.com/machines/atari-400-800-xl-xe/home', 'Atarimania 8 bits'],
+  ],
   'atari-400-800': [
     ['Atari Archives', 'https://www.atariarchives.org/', 'Archives Atari'],
     ['Atarimania 8-bit', 'https://www.atarimania.com/machines/atari-400-800-xl-xe/home', 'Atarimania 8 bits'],
     ['Trailing Edge Atari 8-bit Manuals', 'https://trailingedge.com/atari8/', 'Manuels Atari 8 bits sur Trailing Edge'],
+  ],
+  'ti-99-4': [
+    ['Centre for Computing History TI-99/4', 'https://www.computinghistory.org.uk/det/49852/Texas-Instruments-TI-99-4/'],
+    ['TI-99/4 History', 'https://www.ti994.com/overview/goodarticle.html', 'Histoire du TI-99/4'],
   ],
   'ti-99-4a': [
     ['99er.net', 'https://99er.net/'],
@@ -94,7 +110,12 @@ export const systemResources = {
   oric: [
     ['Oric.org Software Archive', 'https://www.oric.org/software/', 'Archives logicielles sur Oric.org'],
     ['Defence Force Oric Archive', 'https://www.defence-force.org/computing/oric/', 'Archives Oric de Defence Force'],
+    ['Centre for Computing History Oric-1', 'https://www.computinghistory.org.uk/det/66083/Oric-1-16k/'],
+  ],
+  'oric-atmos': [
+    ['Oric.org Software Archive', 'https://www.oric.org/software/', 'Archives logicielles sur Oric.org'],
     ['The Oric Software Page', 'https://oric-soft.bedroomlan.org/', 'Logiciels Oric'],
+    ['Centre for Computing History Oric Atmos', 'https://www.computinghistory.org.uk/det/527/oric-atmos/'],
   ],
   colecovision: [
     ['ColecoVision & ADAM Museum', 'https://www.colecovisionadam.com/', 'Musée ColecoVision et ADAM'],
@@ -114,7 +135,16 @@ export const systemResources = {
     ['PlayVectrex', 'https://playvectrex.com/home_f.htm'],
     ['Spike’s Big Vectrex Page', 'https://archive.kontek.net/vectrex.classicgaming.gamespy.com/main.htm'],
   ],
+  'thomson-to7': [
+    ['DCMOTO', 'https://dcmoto.pages-perso.free.fr/'],
+    ['Thomson Collection TO7', 'https://thomson.ghislain.fr/thomson/uc/to7', 'TO7 de la Collection Thomson'],
+  ],
   'dragon-32-64': [
+    ['The Dragon Archive', 'https://worldofdragon.org/index.php?title=Main_Page', 'Archives Dragon'],
+    ['XRoar', 'https://www.6809.org.uk/xroar/'],
+    ['Centre for Computing History', 'https://www.computinghistory.org.uk/det/1337/Dragon-32/'],
+  ],
+  'dragon-64': [
     ['The Dragon Archive', 'https://worldofdragon.org/index.php?title=Main_Page', 'Archives Dragon'],
     ['XRoar', 'https://www.6809.org.uk/xroar/'],
     ['Centre for Computing History', 'https://www.computinghistory.org.uk/det/5772/Dragon-64/'],
@@ -159,12 +189,25 @@ export const systemResources = {
   ],
   thomson: [
     ['DCMOTO', 'https://dcmoto.pages-perso.free.fr/'],
-    ['Logiciels MOTO', 'https://www.logicielsmoto.com/home.php'],
+  ],
+  'thomson-to7-70': [
+    ['DCMOTO', 'https://dcmoto.pages-perso.free.fr/'],
+    ['Histoire Informatique TO7/70', 'https://www.histoireinformatique.info/1984/06/01/thomson-to7-70/'],
   ],
   'amstrad-cpc': [
     ['CPC Rulez', 'https://cpcrulez.fr/info-cpcrulez.htm'],
     ['CPCWiki', 'https://www.cpcwiki.eu/index.php/Main_Page'],
     ['CPC-Power', 'https://www.cpc-power.com/'],
+  ],
+  'philips-vg5000': [
+    ['HomeComputerMuseum VG5000', 'https://www.homecomputermuseum.nl/en/collectie/philips/philips-vg5000/'],
+  ],
+  'exelvision-exl-100': [
+    ['Exelvision Hardware Archive', 'https://p7398.webmo.fr/httpdocs/exelvision/website/index.php?page=exl100', 'Archives matérielles Exelvision'],
+  ],
+  'matra-alice-90': [
+    ['The Alice Wiki', 'https://alice.system-cfg.com/', 'Le wiki d’Alice'],
+    ['Centre for Computing History Alice 90', 'https://www.computinghistory.org.uk/det/31844/Alice-90/'],
   ],
   'atari-st': [
     ['Atari Legend', 'https://www.atarilegend.com/'],
@@ -177,6 +220,10 @@ export const systemResources = {
     ['Big Book of Amiga Hardware', 'https://bigbookofamigahardware.com/'],
     ['Aminet', 'https://aminet.net/'],
   ],
+  'thomson-to9': [
+    ['DCMOTO', 'https://dcmoto.pages-perso.free.fr/'],
+    ['Thomson Collection TO9', 'https://thomson.ghislain.fr/thomson/uc/to9', 'TO9 de la Collection Thomson'],
+  ],
   'master-system': [
     ['SMS Power! Master System', 'https://www.smspower.org/Hardware/MasterSystem'],
     ['Sega Hardware Archive', 'https://www.sega.jp/history/hard/mastersystem/index.html', 'Archives matérielles de Sega'],
@@ -185,6 +232,18 @@ export const systemResources = {
     ['Atari 7800 Development Wiki', 'https://7800.8bitdev.org/index.php/Main_Page', 'Wiki de développement Atari 7800'],
     ['AtariAge 7800 Hardware', 'https://www.atariage.com/7800/archives/hardware.php?SystemID=7800', 'Matériel Atari 7800 sur AtariAge'],
     ['Atari Archive Game History', 'https://www.atariarchive.org/atari-7800-game-release-dates/', 'Historique des jeux sur Atari Archive'],
+  ],
+  'thomson-mo6': [
+    ['DCMOTO', 'https://dcmoto.pages-perso.free.fr/'],
+  ],
+  'thomson-to8': [
+    ['DCMOTO', 'https://dcmoto.pages-perso.free.fr/'],
+    ['wide-dot', 'https://www.wide-dot.com/'],
+    ['Vintage Computer Museum TO8', 'https://vintagecomputermuseum.com/collection/thomson-to8/'],
+  ],
+  'olivetti-pc128': [
+    ['HomeComputerMuseum PC128', 'https://www.homecomputermuseum.nl/en/collectie/olivetti/olivetti-prodest-pc-128/'],
+    ['Olivetti Prodest PC128', 'https://www.valoroso.it/en/olivetti-prodest-pc128-computer/'],
   ],
   'sharp-x68000': [
     ['IPSJ Computer Museum', 'https://museum.ipsj.or.jp/en/computer/personal/0038.html'],
@@ -200,10 +259,17 @@ export const systemResources = {
     ['PC Engine Software Bible', 'https://www.pcengine.co.uk/'],
     ['PCEngine-FX Community', 'https://www.pcengine-fx.com/forums/index.php', 'Communauté PCEngine-FX'],
   ],
-  'sega-genesis': [
-    ['Sega-16', 'https://www.sega-16.com/'],
+  'turbografx-16': [
+    ['Retro Console Museum TurboGrafx-16', 'https://retro.chiba.tw/en/consoles/pc-engine/'],
+    ['PC Engine Software Bible', 'https://www.pcengine.co.uk/'],
+  ],
+  'sega-mega-drive': [
     ['Sega Hardware Archive', 'https://www.sega.jp/history/hard/megadrive/', 'Archives matérielles de Sega'],
     ['Plutiedev Mega Drive Guides', 'https://plutiedev.com/', 'Guides Mega Drive de Plutiedev'],
+  ],
+  'sega-genesis': [
+    ['Sega-16', 'https://www.sega-16.com/'],
+    ['Sega Company Timeline', 'https://www.sega.jp/history/companyTimeline/en/', 'Chronologie de Sega'],
   ],
   'sam-coupe': [
     ['World of SAM', 'https://www.worldofsam.org/'],
@@ -267,6 +333,9 @@ export const systemResources = {
     ['Nintendo’s N64 Software Archive', 'https://www.nintendo.co.jp/n01/n64/software/allsoft.html', 'Catalogue des jeux Nintendo 64'],
   ],
   'neo-geo-pocket': [
+    ['SNK Neo Geo Pocket History', 'https://www.snk-corp.co.jp/official/ngpcs/', 'Histoire de la Neo Geo Pocket par SNK'],
+  ],
+  'neo-geo-pocket-color': [
     ['Neo Geo Pocket Color Development', 'https://www.ngpc.dev/', 'Développement sur Neo Geo Pocket Color'],
     ['SNK Neo Geo Pocket Color Selection', 'https://www.snk-corp.co.jp/us/games/ngpcs/index.html'],
     ['Neo Geo Pocket Color Title Screens', 'https://titlescreen.org/platform/ngpc', 'Écrans-titres Neo Geo Pocket Color'],
@@ -280,6 +349,10 @@ export const systemResources = {
     ['Swan Revival', 'https://swanrevival.com/reference/'],
     ['Wonderful Toolchain', 'https://wonderful.asie.pl/docs/target/wswan/'],
     ['WonderSwan Title Screens', 'https://titlescreen.org/platform/ws', 'Écrans-titres WonderSwan'],
+  ],
+  'wonderswan-color': [
+    ['Swan Revival Hardware Guide', 'https://swanrevival.com/hardware/consoles/', 'Guide des consoles de Swan Revival'],
+    ['Bandai’s WonderSwan Color Announcement', 'https://www.bandai.co.jp/releases/images/3/204.pdf', 'Annonce de la WonderSwan Color par Bandai'],
   ],
   'playstation-2': [
     [

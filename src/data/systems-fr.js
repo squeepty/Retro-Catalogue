@@ -10,8 +10,7 @@ export const frenchSystems = {
   },
   'trs-80': {
     wikipediaTitle: 'TRS-80',
-    description: 'Radio Shack a fait découvrir la micro-informatique à ses clients avec le TRS-80, puis avec le Color Computer.',
-    sourceNote: 'Le PDF regroupe les deux machines sous 1977, l’année du premier TRS-80. Le Color Computer est sorti en 1980.',
+    description: 'Le premier TRS-80 vendu chez Radio Shack associait un processeur Z80, un BASIC intégré, un moniteur monochrome séparé et un lecteur de cassettes.',
   },
   'apple-ii': {
     wikipediaTitle: 'Apple II',
@@ -22,6 +21,10 @@ export const frenchSystems = {
     wikipediaTitle: 'Videopac',
     description: 'Cette console à cartouches dotée d’un clavier intégré mêlait jeux de salon et interactions inspirées des ordinateurs.',
   },
+  'videopac-g7000': {
+    wikipediaTitle: 'Videopac',
+    description: 'Version européenne de l’Odyssey 2, le G7000 de Philips associait des jeux sur cartouche à un clavier plat à membrane.',
+  },
   'exidy-sorcerer': {
     wikipediaTitle: 'Exidy Sorcerer',
     description: 'Spécialiste des bornes d’arcade, Exidy s’est lancé dans la micro-informatique avec un ordinateur à clavier et des logiciels sur cartouches ROM-Pac.',
@@ -30,19 +33,31 @@ export const frenchSystems = {
     wikipediaTitle: 'Astrocade',
     description: 'Cette console compacte se distingue par son pavé numérique en façade et ses manettes qui associent un joystick à une molette rotative.',
   },
+  'atari-400': {
+    wikipediaTitle: 'Atari 8-bits#Atari_400',
+    description: 'Ce micro-ordinateur 8 bits d’entrée de gamme disposait d’un clavier plat à membrane et d’un emplacement pour les cartouches de jeu et de programmation.',
+  },
   'atari-400-800': {
-    wikipediaTitle: 'Atari 8-bits',
-    description: 'Atari a transposé son savoir-faire dans le jeu vidéo à une famille d’ordinateurs domestiques avec graphismes en couleur, son et logiciels sur cartouche.',
+    wikipediaTitle: 'Atari 8-bits#Atari_800',
+    description: 'Le modèle haut de gamme d’Atari associait des graphismes en couleur et quatre ports manette à un clavier de type machine à écrire, deux emplacements pour cartouches et une mémoire extensible.',
+  },
+  'ti-99-4': {
+    wikipediaTitle: 'TI-99/4A',
+    description: 'Le premier ordinateur familial de Texas Instruments associait un processeur 16 bits, un clavier de type calculatrice et des logiciels sur cartouches Solid State Command Modules.',
   },
   'ti-99-4a': {
     wikipediaTitle: 'TI-99/4A',
-    description: 'Cet ordinateur domestique de Texas Instruments associe un clavier complet, le langage BASIC et un emplacement pour les cartouches logicielles.',
-    sourceNote: 'La date de 1979 reprise du PDF correspond au TI-99/4. Le TI-99/4A, sa version révisée, est sorti en 1981.',
+    description: 'La version 4A de l’ordinateur à cartouches de Texas Instruments a introduit un clavier de type machine à écrire et des graphismes en couleur améliorés.',
+    sourceNote: 'Le catalogue d’origine classe le 4A sous 1979, l’année du premier TI-99/4. Le 4A a été commercialisé en 1981.',
+  },
+  'trs-80-coco': {
+    wikipediaTitle: 'TRS-80 Color Computer#CoCo_I_-_Boîtier_gris_(1980-1983)',
+    description: 'Reconnaissable à son boîtier argenté, le premier CoCo réunissait graphismes en couleur, BASIC Microsoft et cartouches Program Pak autour d’un processeur Motorola 6809.',
   },
   intellivision: {
     wikipediaTitle: 'Intellivision',
     description: 'La console de Mattel proposait des manettes à disque directionnel et à pavé numérique, avec des fiches interchangeables propres à chaque jeu.',
-    sourceNote: 'Le PDF retient le lancement test de 1979. La commercialisation à plus grande échelle aux États-Unis a suivi en 1980.',
+    sourceNote: 'Le catalogue d’origine retient le lancement test de 1979. La commercialisation à plus grande échelle aux États-Unis a suivi en 1980.',
   },
   'vic-20': {
     wikipediaTitle: 'Commodore VIC-20',
@@ -70,9 +85,9 @@ export const frenchSystems = {
     description: 'Reconnaissable à son boîtier en forme de boîte à pain, le Commodore 64 associait un clavier de type machine à écrire, des jeux colorés et le son caractéristique de la puce SID.',
   },
   oric: {
-    wikipediaTitle: 'Oric',
-    description: 'Ces ordinateurs britanniques compacts offraient des graphismes en couleur et le BASIC. L’Atmos se distinguait par son boîtier rouge et noir et son clavier amélioré.',
-    sourceNote: 'Le PDF regroupe les deux modèles sous 1982. L’Oric-1 a été commercialisé en 1983 et l’Atmos en 1984.',
+    wikipediaTitle: 'Oric#Oric-1',
+    description: 'Ce micro-ordinateur compact offrait des graphismes en couleur, un son à trois voies et le BASIC intégré, avec 16 ou 48 Ko de mémoire vive.',
+    sourceNote: 'Le catalogue d’origine date cette machine de 1982. L’Oric-1 a été commercialisé en 1983.',
   },
   colecovision: {
     wikipediaTitle: 'ColecoVision',
@@ -86,10 +101,17 @@ export const frenchSystems = {
     wikipediaTitle: 'Vectrex',
     description: 'Le moniteur vectoriel intégré trace des lignes lumineuses, auxquelles des filtres en plastique placés devant l’écran apportent de la couleur.',
   },
+  'thomson-to7': {
+    wikipediaTitle: 'Thomson TO7',
+    description: 'Le TO7 associait un clavier à membrane et un crayon optique. Le BASIC Microsoft se chargeait depuis une cartouche MEMO7.',
+  },
   'dragon-32-64': {
-    wikipediaTitle: 'Dragon 32/64',
-    description: 'Ces ordinateurs domestiques gallois disposaient d’un clavier complet et du BASIC. Leurs noms correspondent à leurs 32 ou 64 kilo-octets de mémoire.',
-    sourceNote: 'Le PDF regroupe les Dragon 32 et 64 sous 1982. Le Dragon 64 est sorti en 1983.',
+    wikipediaTitle: 'Dragon 32',
+    description: 'Fabriqué au pays de Galles, le Dragon 32 associait un processeur Motorola 6809, 32 Ko de mémoire vive et le BASIC étendu de Microsoft.',
+  },
+  'dragon-64': {
+    wikipediaTitle: 'Dragon 32',
+    description: 'Le Dragon 64 doublait la mémoire vive du premier modèle, la portant à 64 Ko, et ajoutait un port série.',
   },
   msx: {
     wikipediaTitle: 'MSX',
@@ -109,30 +131,49 @@ export const frenchSystems = {
   'acorn-electron': {
     wikipediaTitle: 'Acorn Electron',
     description: 'Acorn a proposé BBC BASIC sur un ordinateur plus compact et moins cher, conçu pour le marché familial.',
-    sourceNote: 'Le lien du PDF pour l’Electron renvoie par erreur au SG-1000. Le lien Wikipédia de cette fiche mène à l’article sur l’Acorn Electron.',
+    sourceNote: 'Le lien du catalogue d’origine pour l’Electron renvoie par erreur au SG-1000. Le lien Wikipédia de cette fiche mène à l’article sur l’Acorn Electron.',
   },
   'sg-1000': {
     wikipediaTitle: 'SG-1000',
     description: 'Avec sa première console de salon, Sega a transposé son expérience de l’arcade dans une machine compacte à cartouches.',
   },
   videopac: {
-    wikipediaTitle: 'Videopac',
-    description: 'Philips a prolongé sa gamme Videopac à clavier intégré avec le G7400, qui ajoute des arrière-plans plus détaillés aux jeux compatibles.',
-    sourceNote: 'Le PDF regroupe les modèles sous 1983, l’année du Videopac+ G7400. Le Videopac d’origine appartient à la famille Odyssey 2.',
+    wikipediaTitle: 'Videopac#Historique',
+    description: 'Le G7400 ajoutait des arrière-plans détaillés aux jeux compatibles et acceptait les cartouches du premier Videopac.',
+  },
+  'oric-atmos': {
+    wikipediaTitle: 'Oric#Oric_Atmos_2',
+    description: 'L’Atmos, reconnaissable à son boîtier rouge et noir, modernisait la gamme Oric avec un clavier de taille standard et une version révisée du BASIC intégré.',
   },
   'othello-multivision': {
     wikipediaTitle: 'SG-1000#Variantes',
     description: 'Cette console japonaise de Tsukuda Original intègre un jeu d’Othello et repose sur une architecture dérivée de celle du Sega SG-1000.',
-    sourceNote: 'Le PDF renvoie à Sega Retro. Sur Wikipédia, l’Othello Multivision est présenté dans l’article consacré au SG-1000.',
+    sourceNote: 'Le catalogue d’origine renvoie à Sega Retro. Sur Wikipédia, l’Othello Multivision est présenté dans l’article consacré au SG-1000.',
   },
   thomson: {
+    wikipediaTitle: 'Thomson MO5',
+    description: 'Avec son clavier en caoutchouc et le BASIC intégré, le MO5 a équipé de nombreuses écoles françaises dans le cadre du plan Informatique pour tous.',
+  },
+  'thomson-to7-70': {
     wikipediaTitle: 'Thomson TO7/70',
-    description: 'Cette famille d’ordinateurs domestiques français associait clavier intégré, graphismes en couleur et programmation en BASIC.',
-    sourceNote: 'Le PDF regroupe les trois modèles sous 1984 et renvoie au TO7/70. Le TO8 est sorti en 1986.',
+    description: 'Le TO7/70 augmentait la mémoire et élargissait la palette de couleurs du TO7 tout en conservant les cartouches MEMO7 et le crayon optique.',
   },
   'amstrad-cpc': {
     wikipediaTitle: 'Amstrad CPC',
     description: 'Le CPC 464 réunissait un ordinateur à clavier, un lecteur de cassettes intégré et un moniteur dédié dans un ensemble prêt à l’emploi.',
+  },
+  'philips-vg5000': {
+    wikipediaTitle: 'Philips VG5000µ',
+    description: 'Cet ordinateur familial à processeur Z80 démarrait directement en BASIC et chargeait ses logiciels sur cassette. Il était aussi vendu sous les marques Radiola et Schneider.',
+  },
+  'exelvision-exl-100': {
+    wikipediaTitle: 'EXL 100',
+    description: 'Ce micro-ordinateur français associait un clavier infrarouge, une synthèse vocale en français et le langage de programmation ExelBasic sur cartouche.',
+  },
+  'matra-alice-90': {
+    wikipediaTitle: 'Alice (ordinateur)',
+    description: 'Successeur rouge vif de l’Alice 32, l’Alice 90 introduisait un clavier mécanique et portait la mémoire vive principale à 32 Ko.',
+    sourceNote: 'La presse informatique française a testé l’Alice 90 à la fin de 1984. Certains musées le datent de 1985.',
   },
   'atari-st': {
     wikipediaTitle: 'Atari ST',
@@ -141,7 +182,11 @@ export const frenchSystems = {
   amiga: {
     wikipediaTitle: 'Amiga',
     description: 'Ses graphismes colorés, son audio échantillonné et son interface multitâche ont fait de l’Amiga une machine prisée pour le jeu et la création numérique.',
-    sourceNote: 'Le PDF date la famille de 1985, l’année de sortie de l’Amiga 1000. La fiche regroupe aussi les modèles ultérieurs.',
+    sourceNote: 'Le catalogue d’origine date la famille de 1985, l’année de sortie de l’Amiga 1000. La fiche regroupe aussi les modèles ultérieurs.',
+  },
+  'thomson-to9': {
+    wikipediaTitle: 'Thomson TO9',
+    description: 'Le TO9 disposait d’un clavier séparé, d’un lecteur de disquettes intégré de 3,5 pouces et de logiciels de bureautique en ROM, en plus de deux versions du BASIC.',
   },
   'master-system': {
     wikipediaTitle: 'Master System',
@@ -151,7 +196,19 @@ export const frenchSystems = {
   'atari-7800': {
     wikipediaTitle: 'Atari 7800',
     description: 'Cette console Atari à cartouches proposait de nouveaux jeux de style arcade tout en restant compatible avec la majeure partie de la ludothèque de l’Atari 2600.',
-    sourceNote: 'Le PDF retient 1986, l’année de commercialisation à grande échelle. Un lancement limité en 1984 est parfois signalé.',
+    sourceNote: 'Le catalogue d’origine retient 1986, l’année de la commercialisation. Atari avait prévu un lancement test en 1984, et les ventes signalées cette année-là sont contestées.',
+  },
+  'thomson-mo6': {
+    wikipediaTitle: 'Thomson MO6',
+    description: 'Le successeur du MO5 offrait 128 Ko de mémoire, un lecteur de cassettes intégré et le BASIC 128 de Microsoft.',
+  },
+  'thomson-to8': {
+    wikipediaTitle: 'Thomson TO8',
+    description: 'Le TO8 combinait 256 Ko de mémoire et de nouveaux modes graphiques. Il acceptait un lecteur de disquettes externe de 3,5 pouces.',
+  },
+  'olivetti-pc128': {
+    wikipediaTitle: 'Thomson MO6',
+    description: 'Olivetti commercialisait en Italie cette version du MO6 de Thomson avec un clavier QWERTY, une ROM adaptée au marché italien et un lecteur de cassettes intégré.',
   },
   'sharp-x68000': {
     wikipediaTitle: 'Sharp X68000',
@@ -163,13 +220,20 @@ export const frenchSystems = {
   },
   'pc-engine': {
     wikipediaTitle: 'PC-Engine',
-    description: 'Cette petite console japonaise utilisait de fines cartes HuCard. Elle est arrivée en Amérique du Nord dans un boîtier plus grand sous le nom TurboGrafx-16.',
-    sourceNote: 'La PC Engine est sortie au Japon en 1987. La TurboGrafx-16 est arrivée en Amérique du Nord en 1989.',
+    description: 'Cette console japonaise compacte utilisait de fines cartes HuCard. Un lecteur de CD-ROM est venu la compléter l’année suivante.',
+  },
+  'turbografx-16': {
+    wikipediaTitle: 'PC-Engine#Historique',
+    description: 'Pour l’Amérique du Nord, la PC Engine a adopté un boîtier noir plus large et des cartes de jeu vendues sous le nom TurboChip.',
+  },
+  'sega-mega-drive': {
+    wikipediaTitle: 'Mega Drive',
+    description: 'La console 16 bits de Sega est sortie au Japon avec des adaptations de deux jeux d’arcade, Space Harrier II et Super Thunder Blade.',
   },
   'sega-genesis': {
     wikipediaTitle: 'Mega Drive',
-    description: 'La console 16 bits de Sega a apporté l’énergie de l’arcade au salon et a accueilli Sonic the Hedgehog.',
-    sourceNote: 'Le PDF retient 1988, l’année du lancement de la Mega Drive au Japon. La Genesis est sortie en Amérique du Nord en 1989.',
+    description: 'En Amérique du Nord, la console 16 bits de Sega était vendue avec Altered Beast à son lancement. Sega y a ensuite inclus Sonic the Hedgehog.',
+    sourceNote: 'Le catalogue d’origine classe la Genesis sous 1988, l’année du lancement de la Mega Drive au Japon. La Genesis est sortie en Amérique du Nord en 1989.',
   },
   'sam-coupe': {
     wikipediaTitle: 'SAM Coupé',
@@ -195,7 +259,7 @@ export const frenchSystems = {
   'neo-geo': {
     wikipediaTitle: 'Neo-Geo AES',
     description: 'SNK a rapproché l’arcade et le salon avec des machines proches sur le plan technique et une ludothèque de jeux de combat et d’action.',
-    sourceNote: 'Le PDF mentionne la plateforme Neo Geo. Cette fiche présente la console de salon et son lien avec les bornes d’arcade de la gamme.',
+    sourceNote: 'Le catalogue d’origine mentionne la plateforme Neo Geo. Cette fiche présente la console de salon et son lien avec les bornes d’arcade de la gamme.',
   },
   supervision: {
     wikipediaTitle: 'Watara Supervision',
@@ -223,8 +287,11 @@ export const frenchSystems = {
   },
   'neo-geo-pocket': {
     wikipediaTitle: 'Neo-Geo Pocket',
-    description: 'SNK a transposé l’esprit de l’arcade dans une gamme portable connue pour son mini-stick directionnel à clics et ses jeux de combat.',
-    sourceNote: 'Le PDF regroupe les deux consoles sous 1998, l’année de lancement du premier modèle. La Neo Geo Pocket Color est sortie en 1999.',
+    description: 'La première console portable de SNK associait un écran monochrome à un mini-stick directionnel à clics, adapté aux jeux de combat comme King of Fighters R-1.',
+  },
+  'neo-geo-pocket-color': {
+    wikipediaTitle: 'Neo-Geo Pocket Color',
+    description: 'Avec son écran couleur, cette console a conservé le mini-stick caractéristique de SNK. Elle lisait les cartouches d’origine et accueillait de nouveaux jeux comme SNK vs. Capcom: Match of the Millennium.',
   },
   dreamcast: {
     wikipediaTitle: 'Dreamcast',
@@ -232,8 +299,11 @@ export const frenchSystems = {
   },
   wonderswan: {
     wikipediaTitle: 'WonderSwan',
-    description: 'Cette gamme portable compacte de Bandai permettait de jouer à l’horizontale ou à la verticale. Le modèle monochrome a été suivi d’une version couleur.',
-    sourceNote: 'Le PDF regroupe les deux modèles sous 1999, l’année du premier WonderSwan. Le WonderSwan Color est sorti en 2000.',
+    description: 'La console monochrome de Bandai fonctionnait avec une seule pile AA et disposait de deux pavés directionnels pour jouer à l’horizontale ou à la verticale.',
+  },
+  'wonderswan-color': {
+    wikipediaTitle: 'WonderSwan Color',
+    description: 'Bandai a ajouté un écran couleur plus grand et davantage de mémoire à sa console portable, tout en gardant la compatibilité avec les cartouches d’origine.',
   },
   'playstation-2': {
     wikipediaTitle: 'PlayStation 2',

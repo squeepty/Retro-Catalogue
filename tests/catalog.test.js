@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { filterSystems, getDecades, groupByYear } from '../src/catalog.js';
+import { filterSystems, getBrands, getDecades, groupByYear } from '../src/catalog.js';
 
 const sampleSystems = [
   {
@@ -60,6 +60,19 @@ test('category, decade, and query filters intersect', () => {
   assert.deepEqual(ids(filterSystems(sampleSystems, { decade: '1980', category: 'console', query: 'atari' })), ['atari-lynx']);
   assert.deepEqual(filterSystems(sampleSystems, { decade: 1970, category: 'computer' }), []);
   assert.deepEqual(filterSystems(sampleSystems, { query: 'does not exist' }), []);
+});
+
+test('brand filtering includes each credited manufacturer and combines with the other filters', () => {
+  const systems = [
+    { id: 'vg5000', manufacturer: 'Philips', year: 1984, category: 'computer' },
+    { id: 'odyssey-2', manufacturer: 'Magnavox / Philips', year: 1978, category: 'console' },
+    { id: 'videopac', manufacturer: 'Philips', year: 1983, category: 'console' },
+  ];
+  assert.deepEqual(getBrands(systems), ['Magnavox', 'Philips']);
+  assert.deepEqual(ids(filterSystems(systems, { brand: 'Philips' })), ids(systems));
+  assert.deepEqual(ids(filterSystems(systems, { brand: 'Magnavox' })), ['odyssey-2']);
+  assert.deepEqual(ids(filterSystems(systems, { brand: 'Philips', category: 'console', decade: 1980, query: '1983' })), ['videopac']);
+  assert.deepEqual(filterSystems(systems, { brand: 'Philip' }), []);
 });
 
 test('decades include the first and last year and exclude neighboring decades', () => {
