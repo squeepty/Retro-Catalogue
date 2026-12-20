@@ -1,5 +1,85 @@
 // French catalogue copy keyed by the stable system IDs.
 export const frenchSystems = {
+  'magnavox-odyssey': {
+    wikipediaTitle: 'Magnavox Odyssey',
+    description: 'La première console de salon commercialisée affichait des formes simples sur le téléviseur. Des calques, des cartes et des feuilles de score complétaient les jeux.',
+  },
+  'intel-intellec-8-mod-80': {
+    wikipediaTitle: 'Intel 8080',
+    description: 'Intel a conçu ce système de développement pour le 8080. On pouvait examiner la mémoire en façade, charger des programmes sur bande perforée et programmer des puces PROM.',
+  },
+  'altair-8800': {
+    wikipediaTitle: 'Altair 8800',
+    description: 'Vendu en kit, l’Altair réunissait un Intel 8080 et un fond de panier extensible. Les voyants et interrupteurs en façade servaient à saisir et à examiner les programmes.',
+  },
+  'imsai-8080': {
+    wikipediaTitle: 'IMSAI 8080',
+    description: 'Compatible avec l’Altair, cet ordinateur offrait le même bus d’extension. Livré en kit ou assemblé, il se distinguait par ses grands interrupteurs à bascule et ses rangées de voyants.',
+  },
+  'atari-home-pong': {
+    wikipediaTitle: 'Pong',
+    description: 'Sears a vendu la version domestique de Pong d’Atari sous le nom Tele-Games. Deux molettes commandaient les raquettes et le téléviseur affichait le score.',
+  },
+  'apple-i': {
+    wikipediaTitle: 'Apple I',
+    description: 'Le premier ordinateur d’Apple, conçu par Steve Wozniak, tenait sur une seule carte et intégrait un terminal vidéo. L’acheteur fournissait l’alimentation, le clavier et l’écran.',
+  },
+  'sol-20': {
+    wikipediaTitle: null,
+    description: 'Le Sol-20 réunissait un clavier, un circuit vidéo et un fond de panier S-100 dans un même boîtier. Il se vendait en kit ou assemblé.',
+    sourceNote: 'Présenté en 1976, le Sol-20 a été livré pour la première fois en décembre de la même année. Zimul80r le classe en 1977.',
+  },
+  'heathkit-h8': {
+    wikipediaTitle: null,
+    description: 'Cet ordinateur en kit se pilotait depuis un pavé numérique et un afficheur à LED en façade. Un terminal, un lecteur de cassettes ou des lecteurs de disquettes pouvaient s’y ajouter.',
+  },
+  'heathkit-h89': {
+    wikipediaTitle: null,
+    description: 'Heath a réuni un ordinateur Z80, un terminal monochrome et un lecteur de disquettes dans le même boîtier. La machine pouvait utiliser HDOS ou CP/M.',
+  },
+  'cpt-word-processors': {
+    wikipediaTitle: 'Traitement de texte',
+    description: 'CPT fabriquait des ordinateurs de bureau spécialisés dans le traitement de texte. Ses modèles pleine page affichaient des caractères sombres sur fond clair sur un écran vertical et enregistraient les documents sur disquette.',
+    sourceNote: 'Cette fiche représente la gamme par un CPT 8100 daté d’environ 1980. Zimul80r fait commencer sa chronologie CPT en 1979 et couvre à la fois les écrans pleine page et les écrans de moindre hauteur.',
+  },
+  'trs-80-model-iii': {
+    wikipediaTitle: 'TRS-80',
+    description: 'Le successeur du Model I regroupait l’écran, le clavier et les lecteurs de disquettes en option dans un seul boîtier. Le BASIC intégré et la prise en charge des cassettes étaient toujours présents.',
+  },
+  zx80: {
+    wikipediaTitle: 'ZX80',
+    description: 'Ce micro-ordinateur bon marché se branchait sur un téléviseur. Il disposait d’un clavier plat, d’un kilo-octet de RAM et d’une prise pour magnétophone.',
+  },
+  'osborne-1': {
+    wikipediaTitle: 'Osborne 1',
+    description: 'L’Osborne logeait un écran de cinq pouces, deux lecteurs de disquettes et un clavier détachable dans une mallette. Il était livré avec CP/M et des logiciels de bureautique.',
+  },
+  'jupiter-ace': {
+    wikipediaTitle: 'Jupiter Ace',
+    description: 'Cet ordinateur britannique démarrait en Forth, un langage de programmation à pile. Il affichait une image monochrome sur un téléviseur et sauvegardait ses programmes sur cassette.',
+  },
+  'sord-m5': {
+    wikipediaTitle: null,
+    description: 'Ce petit ordinateur japonais chargeait le BASIC et les jeux depuis des cartouches et pouvait sauvegarder sur cassette. Takara en a commercialisé une version destinée au jeu.',
+  },
+  'kaypro-ii': {
+    wikipediaTitle: 'Kaypro',
+    description: 'L’ordinateur transportable de Kaypro réunissait un écran de neuf pouces, deux lecteurs de disquettes et un clavier détachable. Fonctionnant sous CP/M, il concurrençait l’Osborne 1.',
+    sourceNote: 'Les articles d’époque et la chronologie de Zimul80r datent le Kaypro II de 1982. L’en-tête de la fiche Kaypro sur Zimul80r indique 1983.',
+  },
+  'memotech-mtx': {
+    wikipediaTitle: 'Memotech MTX',
+    description: 'La gamme britannique MTX réunissait un processeur Z80, le BASIC et un assembleur dans un boîtier en aluminium. Elle acceptait les cassettes et des lecteurs de disquettes en option.',
+  },
+  'tatung-einstein': {
+    wikipediaTitle: null,
+    description: 'Fabriqué en Angleterre, l’Einstein associait un Z80, un lecteur de disquettes de trois pouces et Xtal DOS, compatible avec CP/M. Des studios s’en servaient aussi pour développer des jeux.',
+    sourceNote: 'Le TC-01 de 1984 représente la gamme. Zimul80r prend aussi en charge l’Einstein 256, équipé du circuit vidéo Yamaha V9938.',
+  },
+  msx2: {
+    wikipediaTitle: 'MSX',
+    description: 'La deuxième génération du standard MSX reprenait la logithèque MSX avec un circuit vidéo Yamaha V9938 et davantage de mémoire vidéo. De nombreux modèles intégraient un lecteur de disquettes.',
+  },
   'channel-f': {
     wikipediaTitle: 'Fairchild Channel F',
     description: 'Première console à cartouches ROM interchangeables, la Channel F a rendu possible une bibliothèque de jeux sur le téléviseur du salon.',
@@ -15,7 +95,7 @@ export const frenchSystems = {
   'apple-ii': {
     wikipediaTitle: 'Apple II',
     description: 'Apple a réuni graphismes en couleur, BASIC intégré, clavier et huit connecteurs d’extension dans un même boîtier.',
-    sourceNote: 'La note Retro History d’origine classe l’Apple II dans la rubrique Divers et indique l’émulateur Virtual ][.',
+    sourceNote: 'La note Retro History d’origine associe l’Apple II à l’émulateur Virtual ][. Zimul80r prend en charge l’Apple II d’origine, le II Plus, le IIe et le IIe amélioré.',
   },
   'commodore-pet': {
     wikipediaTitle: 'Commodore PET',
@@ -83,6 +163,7 @@ export const frenchSystems = {
   'zx-spectrum': {
     wikipediaTitle: 'ZX Spectrum',
     description: 'Une bande arc-en-ciel, des touches en caoutchouc et des jeux colorés ont fait de ce petit ordinateur Sinclair un symbole de l’informatique familiale.',
+    sourceNote: 'La chronologie retient la sortie du Spectrum d’origine en 1982. Zimul80r prend aussi en charge les modèles 128K, +2A et +3, y compris le lecteur de disquettes du +3.',
   },
   'commodore-64': {
     wikipediaTitle: 'Commodore 64',
@@ -100,6 +181,7 @@ export const frenchSystems = {
   'atari-5200': {
     wikipediaTitle: 'Atari 5200',
     description: 'Plus imposante que la console Atari précédente, la 5200 proposait des jeux sur cartouche et des manettes analogiques avec pavé numérique et bouton de pause.',
+    sourceNote: 'La 5200 reprenait l’architecture des ordinateurs Atari 400 et 800 avec son propre format de cartouche. La XEGS, sortie plus tard, utilisait le format des ordinateurs Atari.',
   },
   vectrex: {
     wikipediaTitle: 'Vectrex',
@@ -116,6 +198,11 @@ export const frenchSystems = {
   'dragon-64': {
     wikipediaTitle: 'Dragon 32',
     description: 'Le Dragon 64 doublait la mémoire vive du premier modèle, la portant à 64 Ko, et ajoutait un port série.',
+  },
+  'atari-800xl': {
+    wikipediaTitle: 'Atari 8-bits#Atari_800XL',
+    description: 'L’Atari 800XL a renouvelé la gamme d’ordinateurs Atari 400 et 800 avec 64 Ko de RAM, le BASIC Atari intégré et un port d’extension parallèle.',
+    sourceNote: 'Le 800XL représente la gamme XL, qui comprenait aussi le 1200XL et le 600XL, plus abordable. La plupart des logiciels des Atari 400 et 800 restaient compatibles. Certains titres exigeaient l’ancien système d’exploitation.',
   },
   msx: {
     wikipediaTitle: 'MSX',
@@ -173,6 +260,7 @@ export const frenchSystems = {
   'amstrad-cpc': {
     wikipediaTitle: 'Amstrad CPC',
     description: 'Le CPC 464 réunissait un ordinateur à clavier, un lecteur de cassettes intégré et un moniteur dédié dans un ensemble prêt à l’emploi.',
+    sourceNote: 'L’année 1984 correspond au lancement du CPC 464. Les CPC 664 et 6128 suivent en 1985 avec un lecteur de disquettes intégré. Zimul80r prend en charge les trois modèles.',
   },
   'philips-vg5000': {
     wikipediaTitle: 'Philips VG5000µ',
@@ -186,6 +274,11 @@ export const frenchSystems = {
     wikipediaTitle: 'Alice (ordinateur)',
     description: 'Successeur rouge vif de l’Alice 32, l’Alice 90 introduisait un clavier mécanique et portait la mémoire vive principale à 32 Ko.',
     sourceNote: 'La presse informatique française a testé l’Alice 90 à la fin de 1984. Certains musées le datent de 1985.',
+  },
+  'atari-130xe': {
+    wikipediaTitle: 'Atari 8-bits#Atari_130XE',
+    description: 'L’Atari 130XE a prolongé la gamme d’ordinateurs 8 bits d’Atari avec 128 Ko de RAM et la compatibilité avec la plupart des logiciels de la gamme XL.',
+    sourceNote: 'Le 130XE représente la gamme XE. Les 65XE et 800XE disposaient de 64 Ko de RAM. Le 65XE a servi de base à la console XE Game System.',
   },
   'atari-st': {
     wikipediaTitle: 'Atari ST',
@@ -229,6 +322,11 @@ export const frenchSystems = {
   'acorn-archimedes': {
     wikipediaTitle: 'Acorn Archimedes',
     description: 'Avec ses processeurs ARM, la gamme Archimedes d’Acorn a introduit une nouvelle architecture dans la bureautique, l’éducation et le jeu.',
+  },
+  'atari-xegs': {
+    wikipediaTitle: 'Atari XE Video Game System',
+    description: 'La XE Game System reprenait l’ordinateur 65XE sous la forme d’une console de salon avec un clavier détachable et le jeu Missile Command intégré.',
+    sourceNote: 'La XEGS accepte la plupart des cartouches des ordinateurs Atari 8 bits. Son port SIO permet de brancher des lecteurs de disquettes et de cassettes. La 5200 utilise ses propres cartouches.',
   },
   'pc-engine': {
     wikipediaTitle: 'PC-Engine',

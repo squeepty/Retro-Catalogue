@@ -1,8 +1,28 @@
 // Prefer a dedicated player that opens in the browser. `scope` describes what
 // the linked player covers when a card groups models or links to one title.
 const dcmoto = { name: 'DCMOTO', url: 'https://dcmoto.pages-perso.free.fr/emulateur/index.html', kind: 'desktopEmulator' };
+const zimul80r = { name: 'Zimul80r', url: 'https://sarahdragon.com/zimul80r/#download', kind: 'desktopEmulator' };
 
 export const systemEmulators = {
+  'magnavox-odyssey': { name: 'Odyssey Now: HAL', url: 'https://pathealy.itch.io/odyssey-now-hal', kind: 'desktopSimulator' },
+  'intel-intellec-8-mod-80': zimul80r,
+  'altair-8800': zimul80r,
+  'imsai-8080': zimul80r,
+  'atari-home-pong': { name: 'Pong Consoles Simulation', url: 'https://github.com/ThomasVisvader/Pong', kind: 'desktopSimulator', scope: 'homePongSimulatorScope' },
+  'apple-i': zimul80r,
+  'sol-20': zimul80r,
+  'heathkit-h8': zimul80r,
+  'heathkit-h89': zimul80r,
+  'cpt-word-processors': zimul80r,
+  'trs-80-model-iii': zimul80r,
+  zx80: zimul80r,
+  'osborne-1': zimul80r,
+  'jupiter-ace': zimul80r,
+  'sord-m5': zimul80r,
+  'kaypro-ii': zimul80r,
+  'memotech-mtx': zimul80r,
+  'tatung-einstein': zimul80r,
+  msx2: { name: 'WebMSX', url: 'https://webmsx.org/' },
   'channel-f': { name: 'Fairchild Channel F on Emulators Online', url: 'https://emulators.org/emulator/channelf/' },
   'atari-2600': { name: 'Javatari', url: 'https://javatari.org/' },
   'trs-80': { name: 'Chris Collins’s TRS-80 emulator', url: 'https://geekychris.github.io/tools/trs80/', scope: 'trs80EmulatorScope' },
@@ -32,6 +52,7 @@ export const systemEmulators = {
   'thomson-to7': dcmoto,
   'dragon-32-64': { name: 'XRoar Online', url: 'https://www.6809.org.uk/xroar/online/' },
   'dragon-64': { name: 'XRoar Online', url: 'https://www.6809.org.uk/xroar/online/' },
+  'atari-800xl': { name: 'Atari800', url: 'https://atari800.github.io/', kind: 'desktopEmulator' },
   msx: { name: 'WebMSX', url: 'https://webmsx.org/' },
   famicom: { name: 'JSNES', url: 'https://jsnes.org/' },
   nes: { name: 'JSNES', url: 'https://jsnes.org/' },
@@ -47,6 +68,7 @@ export const systemEmulators = {
   'philips-vg5000': { name: 'DCVG5K', url: 'https://dcvg5k.pages-perso.free.fr/', kind: 'desktopEmulator' },
   'exelvision-exl-100': { name: 'EXL 100 Web Emulator', url: 'https://exl100.schurger.org/' },
   'matra-alice-90': { name: 'DCAlice', url: 'https://alice32.pages-perso.free.fr/emulateur/index.html', kind: 'desktopEmulator' },
+  'atari-130xe': { name: 'Atari800', url: 'https://atari800.github.io/', kind: 'desktopEmulator' },
   'atari-st': { name: 'EstyJS', url: 'https://kaiec.github.io/EstyJS/' },
   amiga: { name: 'Scripted Amiga Emulator', url: 'https://scriptedamigaemulator.net/' },
   'thomson-to9': dcmoto,
@@ -57,6 +79,7 @@ export const systemEmulators = {
   'olivetti-pc128': dcmoto,
   'sharp-x68000': { name: 'WebX68k', url: 'https://uraraworks.github.io/WebX68k/' },
   'acorn-archimedes': { name: 'Archimedes Live!', url: 'https://archi.medes.live/' },
+  'atari-xegs': { name: 'Atari800', url: 'https://atari800.github.io/', kind: 'desktopEmulator' },
   'pc-engine': { name: 'JSPCE', url: 'https://yhzmr442.github.io/jspce/' },
   'turbografx-16': { name: 'JSPCE', url: 'https://yhzmr442.github.io/jspce/' },
   'sega-mega-drive': { name: 'Genesis Plus GX', url: 'https://emulators.org/emulator/genesis/' },

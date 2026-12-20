@@ -1,5 +1,81 @@
 // Each entry has a label, URL, and an optional French label for translated descriptions.
 export const systemResources = {
+  'magnavox-odyssey': [
+    ['OdysseyNow archive', 'https://www.odysseynow.org/', 'Archives OdysseyNow'],
+    ['Smithsonian Odyssey collection', 'https://www.si.edu/object/magnavox-odyssey-video-game-unit-1972:nmah_1302004', 'Magnavox Odyssey dans les collections du Smithsonian'],
+  ],
+  'intel-intellec-8-mod-80': [
+    ['Zimul80r: Intel Intellec 8/MOD 80', 'https://sarahdragon.com/zimul80r/intellec8/'],
+    ['Intel reference manual', 'https://bitsavers.org/components/intel/MCS80/Intellec_8_Mod_80/Intel_Intellec_8_Mod_80_Reference_Manual_Feb75.pdf', 'Manuel de référence Intel'],
+  ],
+  'altair-8800': [
+    ['Zimul80r: MITS Altair 8800', 'https://sarahdragon.com/zimul80r/altair/'],
+    ['Altair 8800 operator’s manual', 'https://vtda.org/docs/computing/MITS/MITS_Altari8800OperatorsManual_1975.pdf', 'Manuel de l’Altair 8800'],
+  ],
+  'imsai-8080': [
+    ['Zimul80r: IMSAI 8080', 'https://sarahdragon.com/zimul80r/imsai/'],
+    ['Smithsonian IMSAI 8080 collection', 'https://www.si.edu/object/imsai-8080-microcomputer:nmah_1422364', 'IMSAI 8080 dans les collections du Smithsonian'],
+  ],
+  'atari-home-pong': [
+    ['Sears Tele-Games Pong manual', 'https://wiki.retrotechcollection.com/Atari_Home_Pong_Documentation', 'Manuel du Pong Sears Tele-Games'],
+    ['The Strong: Home Pong and early consoles', 'https://artsandculture.google.com/story/early-home-video-game-history-making-television-play/EQURMn3lzjV8JQ', 'Home Pong et les premières consoles au musée The Strong'],
+  ],
+  'apple-i': [
+    ['Zimul80r: Apple-1', 'https://sarahdragon.com/zimul80r/apple1/'],
+    ['Apple-1 at the Computer History Museum', 'https://www.computerhistory.org/timeline/1976/', 'L’Apple-1 au Computer History Museum'],
+  ],
+  'sol-20': [
+    ['Zimul80r: Sol-20', 'https://sarahdragon.com/zimul80r/sol20/'],
+    ['Sol-20 documentation archive', 'https://www.sol20.org/', 'Documentation du Sol-20'],
+  ],
+  'heathkit-h8': [
+    ['Zimul80r: Heathkit H8', 'https://sarahdragon.com/zimul80r/h8/'],
+    ['Classic Heathkit Computers', 'https://heathkit.garlanger.com/'],
+  ],
+  'heathkit-h89': [
+    ['Zimul80r: Heathkit H89', 'https://sarahdragon.com/zimul80r/h89/'],
+    ['Classic Heathkit Computers', 'https://heathkit.garlanger.com/'],
+  ],
+  'cpt-word-processors': [
+    ['Zimul80r: CPT word processors', 'https://sarahdragon.com/zimul80r/cpt/', 'Zimul80r : traitements de texte CPT'],
+    ['CPT 8100 at Museums Victoria', 'https://collections.museumsvictoria.com.au/items/1394129', 'Le CPT 8100 aux Museums Victoria'],
+  ],
+  'trs-80-model-iii': [
+    ['Zimul80r: TRS-80 Models I and III', 'https://sarahdragon.com/zimul80r/trs80/', 'Zimul80r : TRS-80 modèles I et III'],
+    ['Computer History Museum Radio Shack collection', 'https://archive.computerhistory.org/resources/access/text/finding-aids/102724780-RadioShack/102724780-RadioShack.pdf#page=3', 'Collection Radio Shack du Computer History Museum'],
+  ],
+  zx80: [
+    ['Zimul80r: Sinclair ZX80 and ZX81', 'https://sarahdragon.com/zimul80r/zx81/', 'Zimul80r : Sinclair ZX80 et ZX81'],
+    ['ZX80 documentation at Timex/Sinclair Computers', 'https://www.timexsinclair.com/computers/sinclair-zx80/', 'Documentation du ZX80 sur Timex/Sinclair Computers'],
+  ],
+  'osborne-1': [
+    ['Zimul80r: Osborne 1', 'https://sarahdragon.com/zimul80r/osborne/'],
+    ['Computer History Museum Osborne archive', 'https://www.computerhistory.org/brochures/osborne-computer-corporation/', 'Archives Osborne du Computer History Museum'],
+  ],
+  'jupiter-ace': [
+    ['Zimul80r: Jupiter Ace', 'https://sarahdragon.com/zimul80r/jupiter-ace/'],
+    ['Jupiter Ace Resource Site', 'https://jupiter-ace.co.uk/', 'Ressources Jupiter Ace'],
+  ],
+  'sord-m5': [
+    ['Zimul80r: Sord M5', 'https://sarahdragon.com/zimul80r/sordm5/'],
+    ['Sord M5 at the IPSJ Computer Museum', 'https://museum.ipsj.or.jp/en/computer/personal/0089.html', 'Le Sord M5 au musée informatique de l’IPSJ'],
+  ],
+  'kaypro-ii': [
+    ['Zimul80r: Kaypro II', 'https://sarahdragon.com/zimul80r/kaypro/'],
+    ['Kaypro II at the Centre for Computing History', 'https://www.computinghistory.org.uk/det/1612/kaypro-ii/', 'Le Kaypro II au Centre for Computing History'],
+  ],
+  'memotech-mtx': [
+    ['Zimul80r: Memotech MTX', 'https://sarahdragon.com/zimul80r/memotech/'],
+    ['Memotech MTX at HomeComputerMuseum', 'https://www.homecomputermuseum.nl/collectie/memotech/memotech-mtx512-2-2/', 'Le Memotech MTX au HomeComputerMuseum'],
+  ],
+  'tatung-einstein': [
+    ['Zimul80r: Tatung Einstein', 'https://sarahdragon.com/zimul80r/einstein/'],
+    ['Tatung Einstein at the Centre for Computing History', 'https://www.computinghistory.org.uk/det/519/Tatung-Einstein-TC-01/', 'Le Tatung Einstein au Centre for Computing History'],
+  ],
+  msx2: [
+    ['Zimul80r: MSX and MSX2', 'https://sarahdragon.com/zimul80r/msx/', 'Zimul80r : MSX et MSX2'],
+    ['MSX2 Technical Handbook', 'https://konamiman.github.io/MSX2-Technical-Handbook/', 'Manuel technique MSX2'],
+  ],
   'channel-f': [
     ['Channel F Wiki', 'https://channelf.se/veswiki/index.php?title=Main_Page'],
     ['Sean Riddle’s Channel F', 'https://seanriddle.com/chanf.html', 'Channel F de Sean Riddle'],
@@ -19,6 +95,7 @@ export const systemResources = {
     ['HomeComputerMuseum Color Computer', 'https://www.homecomputermuseum.nl/en/collectie/tandy/tandy-trs80-color-computer/'],
   ],
   'apple-ii': [
+    ['Zimul80r: Apple II family', 'https://sarahdragon.com/zimul80r/apple2/', 'Zimul80r : gamme Apple II'],
     ['Apple II History', 'https://www.apple2history.org/'],
     ['Apple II Asimov Archive', 'https://mirrors.apple2.org.za/ftp.apple.asimov.net/', 'Archives Asimov de l’Apple II'],
     ['Brutal Deluxe Documentation', 'https://www.brutaldeluxe.fr/documentation/', 'Documentation de Brutal Deluxe'],
@@ -100,6 +177,7 @@ export const systemResources = {
     ['The Stairway to Hell', 'https://www.stairwaytohell.com/bbc/homepage.html'],
   ],
   'zx-spectrum': [
+    ['Zimul80r: ZX Spectrum family', 'https://sarahdragon.com/zimul80r/spectrum/', 'Zimul80r : gamme ZX Spectrum'],
     ['Spectrum Computing', 'https://spectrumcomputing.co.uk/'],
     ['World of Spectrum', 'https://worldofspectrum.org/'],
     ['Spectrum for Everyone', 'https://spectrumforeveryone.com/'],
@@ -151,6 +229,10 @@ export const systemResources = {
     ['The Dragon Archive', 'https://worldofdragon.org/index.php?title=Main_Page', 'Archives Dragon'],
     ['XRoar', 'https://www.6809.org.uk/xroar/'],
     ['Centre for Computing History', 'https://www.computinghistory.org.uk/det/5772/Dragon-64/'],
+  ],
+  'atari-800xl': [
+    ['Atarimania 8-bit', 'https://www.atarimania.com/machines/atari-400-800-xl-xe/home', 'Atarimania 8 bits'],
+    ['Atari XL User’s Handbook', 'https://www.atarimania.com/documents/Atari_XL_User_s_Handbook.pdf', 'Manuel de l’utilisateur Atari XL'],
   ],
   msx: [
     ['MSX Resource Center', 'https://www.msx.org/'],
@@ -206,6 +288,7 @@ export const systemResources = {
     ['Histoire Informatique TO7/70', 'https://www.histoireinformatique.info/1984/06/01/thomson-to7-70/'],
   ],
   'amstrad-cpc': [
+    ['Zimul80r: Amstrad CPC family', 'https://sarahdragon.com/zimul80r/cpc/', 'Zimul80r : gamme Amstrad CPC'],
     ['CPC Rulez', 'https://cpcrulez.fr/info-cpcrulez.htm'],
     ['CPCWiki', 'https://www.cpcwiki.eu/index.php/Main_Page'],
     ['CPC-Power', 'https://www.cpc-power.com/'],
@@ -219,6 +302,10 @@ export const systemResources = {
   'matra-alice-90': [
     ['The Alice Wiki', 'https://alice.system-cfg.com/', 'Le wiki d’Alice'],
     ['Centre for Computing History Alice 90', 'https://www.computinghistory.org.uk/det/31844/Alice-90/'],
+  ],
+  'atari-130xe': [
+    ['Atarimania 8-bit', 'https://www.atarimania.com/machines/atari-400-800-xl-xe/home', 'Atarimania 8 bits'],
+    ['Atari 130XE Owner’s Manual', 'https://www.digitpress.com/library/manuals/atari8bit/130xe_manual.pdf', 'Manuel de l’Atari 130XE'],
   ],
   'atari-st': [
     ['Atari Legend', 'https://www.atarilegend.com/'],
@@ -265,6 +352,10 @@ export const systemResources = {
     ['Archimedes Archive', 'https://arcarc.nl/', 'Archives Archimedes'],
     ['Arculator', 'https://b-em.bbcmicro.com/arculator/'],
     ['4corn Acorn Archive', 'https://www.4corn.co.uk/archive.php', 'Archives Acorn de 4corn'],
+  ],
+  'atari-xegs': [
+    ['Atarimania XEGS FAQ', 'https://www.atarimania.com/machines/atari-400-800-xl-xe/faq/11', 'FAQ XEGS sur Atarimania'],
+    ['Atari XE Game System Owner’s Manual', 'https://www.atarimania.com/documents/atari-xegs.pdf', 'Manuel de l’Atari XE Game System'],
   ],
   'pc-engine': [
     ['PC Engine Software Bible', 'https://www.pcengine.co.uk/'],

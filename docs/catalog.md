@@ -1,6 +1,6 @@
 # Catalog data and sources
 
-`src/data/systems.js` contains **78 hardware entries** spanning 1976–2000. The collection includes **38 computer entries and 40 console entries**, ten of them handhelds. Each grouped family counts as one entry.
+`src/data/systems.js` contains **100 hardware entries** spanning 1972–2000. The collection includes **57 computer entries and 43 console entries**, ten of them handhelds. Each grouped family counts as one entry.
 
 The timeline generally follows the original catalog’s dates and model groupings. Split models and later additions use the historical sources listed here. The entry-level `sourceNote` explains grouped releases, regional names and known discrepancies. The descriptions and manufacturer labels are original editorial text.
 
@@ -21,6 +21,9 @@ The timeline generally follows the original catalog’s dates and model grouping
 | `pdfEntry` | Optional year, label or URL from the original catalog for an entry split into individual models. |
 | `sourceUrl` | Original catalog link when it differs from the reader-facing Wikipedia link. |
 | `sourceNote` | Explanation of source grouping, date or link differences. |
+| `relatedSystems` | Optional list of system IDs for links to related cards on the timeline. |
+
+French entries with `wikipediaTitle: null` retain the English article link while displaying translated card text.
 
 The catalog intentionally contains no DOM, fetching or image-loading behavior. A future CMS or API can supply the same records without changing the timeline's rendering model. Keep IDs stable when enriching an existing entry.
 
@@ -63,8 +66,13 @@ Some entries use a single year for several models or pair an early release year 
 
 | Entry in the app | Release years |
 | --- | --- |
+| 1974–1975 · Intellec, Altair and IMSAI | The 1974 entry is the 8080-based Intellec 8/MOD 80. The Altair 8800 and the compatible IMSAI both date to 1975. [Museums Victoria](https://collections.museumsvictoria.com.au/items/1172747) · [Computer History Museum](https://www.computerhistory.org/timeline/1975/) · [Smithsonian IMSAI](https://www.si.edu/object/imsai-8080-microcomputer:nmah_1422364) |
+| 1976 · Processor Technology Sol-20 | The timeline uses the first shipments in December 1976. Zimul80r lists the machine under 1977. [January 1977 advertisement and shipping history](https://nosher.net/archives/computers/byte_1977-01-00_002a?idx=PROM) · [Zimul80r timeline](https://sarahdragon.com/zimul80r/timeline/) |
 | 1977 · Commodore PET | The first PET 2001 combined a monochrome monitor, cassette drive and keyboard. [Computer History Museum](https://www.computerhistory.org/timeline/1977/) |
+| 1980 · CPT Word Processors | The CPT 8100 represents the family. Its display year reflects the Science Museum Group’s approximate date. The photo shows a museum example dated to around 1982. [Science Museum Group](https://collection.sciencemuseumgroup.org.uk/objects/co433422/word-processing-system-by-cpt-corp-model-cpt8100) · [Museums Victoria](https://collections.museumsvictoria.com.au/items/1394129) |
+| 1982 · Kaypro II | Zimul80r’s timeline and a December 1982 review support 1982. The emulator’s Kaypro page heading uses 1983. [Zimul80r timeline](https://sarahdragon.com/zimul80r/timeline/) · [Contemporary Kaypro II review](https://retrocmp.de/kaypro/1982-12-00_Microcomputing_1982_December_OCR.pdf#page=4) |
 | 1982–1986 · Other Thomson and Olivetti models | The TO7 launched in 1982, the TO9 in 1985, and the MO6 and Italian Olivetti Prodest PC128 in 1986. [Thomson chronology](https://www.histoireinformatique.info/wp-content/uploads/1984/03/thomson-mo5-to7-to8-histoire.pdf#page=76) · [HomeComputerMuseum PC128](https://www.homecomputermuseum.nl/en/collectie/olivetti/olivetti-prodest-pc-128/) |
+| 1983–1987 · Atari XL, XE and XEGS | The 800XL (1983) represents the XL computers. The 130XE (1985) represents the XE computers. The XEGS (1987) is a console based on the 65XE and uses Atari 8-bit computer cartridges. [Atari 8-bit FAQ](https://atarimuseum.ctrl-alt-rees.com/archives/atari-8-bit-faq/faq-doc-2.html) · [Atari XEGS manual](https://www.atarimania.com/documents/atari-xegs.pdf#page=27) |
 | 1984 · Matra Alice 90 | French magazines reviewed the Alice 90 in late 1984. The Vintage Computer Museum dates it to 1985. [Science & Vie Micro, December 1984](https://www.oric.org/ftp/ceo/ceomag/downloads/svm/1984/SVM-12ocr.pdf#page=18) · [Vintage Computer Museum](https://vintagecomputermuseum.com/collection/matra-hachette-alice-90/) |
 | 1984 · Commodore Plus/4 | Commodore’s 64 KB model in the TED family came with the 3-Plus-1 software suite in ROM. [Vintage Computer Museum](https://vintagecomputermuseum.com/collection/commodore-plus-4/) |
 | 1985 · Commodore Amiga | The 1985 Amiga 1000 debut represents the family. |

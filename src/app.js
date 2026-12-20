@@ -15,6 +15,7 @@ const searchableSystems = systems.map((system) => ({
   ...system,
   searchDescription: frenchSystems[system.id]?.description,
 }));
+const systemsById = new Map(systems.map((system) => [system.id, system]));
 const decades = getDecades(systems);
 const brands = getBrands(systems);
 const frenchBrandLabels = new Map(systems.flatMap(({ id, manufacturer }) => {
@@ -80,6 +81,9 @@ function card(system) {
     const name = language === 'fr' ? frenchTitle ?? title : title;
     return `<li><a href="${escape(url)}" target="_blank" rel="noopener" aria-label="${escape(t('resourceLabel', { name }))}">${escape(name)} <span aria-hidden="true">↗</span></a></li>`;
   }).join('');
+  const relatedLinks = system.relatedSystems?.map((id) =>
+    `<li><a href="?lang=${language}#${escape(id)}">${escape(systemsById.get(id).name)}</a></li>`,
+  ).join('');
   return `<article class="system-card category-${system.category}" id="${system.id}" aria-labelledby="name-${system.id}" style="--transition-name:system-${system.id}">
     <div class="card-main">${cardPhoto(system)}<div class="system-info">
       <p class="card-kicker">${escape(system.manufacturer)}</p><h3 id="name-${system.id}">${escape(system.name)}</h3>
@@ -95,6 +99,10 @@ function card(system) {
     ${resources.length ? `<div class="system-resources">
       <p>${escape(t('resources'))}</p>
       <ul role="list">${resourceLinks}</ul>
+    </div>` : ''}
+    ${relatedLinks ? `<div class="system-resources" hidden>
+      <p>${escape(t('relatedSystems'))}</p>
+      <ul role="list">${relatedLinks}</ul>
     </div>` : ''}
     <div class="card-footer"><span class="card-category"><span class="category-dot ${system.category}-dot" aria-hidden="true"></span>${escape(t(label))}</span><span>${escape(t('catalogYear', { year: system.year }))}</span></div>
     ${system.sourceNote ? `<details class="source-note"><summary>${escape(t('catalogNote'))}<span class="sr-only">${escape(t('noteFor', { name: system.name }))}</span></summary><p>${escape(system.sourceNote)}</p>${system.sourceUrl ? `<a href="${escape(system.sourceUrl)}" target="_blank" rel="noopener">${escape(t('originalLink'))} <span aria-hidden="true">↗</span></a>` : ''}</details>` : ''}

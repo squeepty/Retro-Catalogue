@@ -1,6 +1,6 @@
 # Retro-Catalogue
 
-Retro-Catalogue is an illustrated timeline and catalogue of 78 classic hardware entries from 1976 to 2000. The collection includes 38 computers and 40 consoles, ten of them handhelds. Computers appear to the left of the year axis and consoles to the right. On small screens, the lanes stack beneath each year.
+Retro-Catalogue is an illustrated timeline and catalogue of 100 classic hardware entries from 1972 to 2000. The collection includes 57 computers and 43 consoles, ten of them handhelds. Computers appear to the left of the year axis and consoles to the right. On small screens, the lanes stack beneath each year.
 
 Online here https://squeepty.github.io/Retro-Catalogue/ 🔥
 
@@ -56,4 +56,4 @@ Store new photographs under `public/images/systems/` and record their author, so
 
 Some entries group related models under a single year. Catalog notes explain differences in release dates and regional names. Photo captions identify which model or variant is pictured. [Date conventions and historical sources](docs/catalog.md)
 
-Photographs are from Wikimedia Commons, with per-image authors, source pages and license links available on the site and in `src/data/images.js`. Fonts are distributed with their licenses in `public/fonts/`.
+Photographs are from Wikimedia Commons and Museums Victoria, with per-image authors, source pages and license links available on the site and in `src/data/images.js`. Fonts are distributed with their licenses in `public/fonts/`.

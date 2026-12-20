@@ -86,15 +86,37 @@ test('the catalog preserves the PDF rows and records the source of subsequent en
   assert.deepEqual(
     systems.filter(({ source }) => source === 'addition').map(({ id, year, category }) => [id, year, category]),
     [
+      ['magnavox-odyssey', 1972, 'console'],
+      ['intel-intellec-8-mod-80', 1974, 'computer'],
+      ['altair-8800', 1975, 'computer'],
+      ['imsai-8080', 1975, 'computer'],
+      ['atari-home-pong', 1975, 'console'],
+      ['apple-i', 1976, 'computer'],
+      ['sol-20', 1976, 'computer'],
+      ['heathkit-h8', 1977, 'computer'],
       ['commodore-pet', 1977, 'computer'],
+      ['heathkit-h89', 1979, 'computer'],
+      ['cpt-word-processors', 1980, 'computer'],
+      ['trs-80-model-iii', 1980, 'computer'],
+      ['zx80', 1980, 'computer'],
+      ['osborne-1', 1981, 'computer'],
+      ['jupiter-ace', 1982, 'computer'],
+      ['sord-m5', 1982, 'computer'],
+      ['kaypro-ii', 1982, 'computer'],
       ['thomson-to7', 1982, 'computer'],
+      ['atari-800xl', 1983, 'computer'],
+      ['memotech-mtx', 1983, 'computer'],
       ['commodore-plus-4', 1984, 'computer'],
+      ['tatung-einstein', 1984, 'computer'],
       ['philips-vg5000', 1984, 'computer'],
       ['exelvision-exl-100', 1984, 'computer'],
       ['matra-alice-90', 1984, 'computer'],
+      ['msx2', 1985, 'computer'],
+      ['atari-130xe', 1985, 'computer'],
       ['thomson-to9', 1985, 'computer'],
       ['thomson-mo6', 1986, 'computer'],
       ['olivetti-pc128', 1986, 'computer'],
+      ['atari-xegs', 1987, 'console'],
       ['virtual-boy', 1995, 'console'],
     ],
   );
@@ -107,6 +129,9 @@ test('individual model cards have their own names and release years', () => {
     ['trs-80-coco', 'TRS-80 Color Computer (CoCo)', 1980],
     ['atari-400', 'Atari 400', 1979],
     ['atari-400-800', 'Atari 800', 1979],
+    ['atari-800xl', 'Atari 800XL', 1983],
+    ['atari-130xe', 'Atari 130XE', 1985],
+    ['atari-xegs', 'Atari XEGS', 1987, 'console'],
     ['ti-99-4', 'TI-99/4', 1979],
     ['ti-99-4a', 'TI-99/4A', 1981],
     ['oric', 'Oric-1', 1983],
@@ -144,7 +169,8 @@ test('individual model cards have their own names and release years', () => {
 });
 
 test('all releases have unique stable identifiers and useful metadata', () => {
-  assert.equal(new Set(systems.map(({ id }) => id)).size, systems.length);
+  const ids = new Set(systems.map(({ id }) => id));
+  assert.equal(ids.size, systems.length);
   for (const system of systems) {
     assert.match(system.id, /^[a-z0-9]+(?:-[a-z0-9]+)*$/, system.name);
     for (const field of ['name', 'manufacturer', 'description', 'sourceLabel']) {
@@ -152,14 +178,17 @@ test('all releases have unique stable identifiers and useful metadata', () => {
       assert.ok(system[field].trim().length > 0, `${system.id}.${field} is empty`);
     }
     assert.ok(['computer', 'console'].includes(system.category), system.id);
-    assert.ok(Number.isInteger(system.year) && system.year >= 1976 && system.year <= 2000, system.id);
+    assert.ok(Number.isInteger(system.year) && system.year >= 1972 && system.year <= 2000, system.id);
     const wikipedia = new URL(system.wikipediaUrl);
     assert.equal(wikipedia.protocol, 'https:', system.id);
     assert.equal(wikipedia.hostname, 'en.wikipedia.org', system.id);
     assert.ok(wikipedia.pathname.startsWith('/wiki/'), system.id);
+    for (const relatedId of system.relatedSystems ?? []) {
+      assert.ok(ids.has(relatedId) && relatedId !== system.id, `${system.id}: invalid related system ${relatedId}`);
+    }
   }
-  assert.equal(systems.filter(({ category }) => category === 'computer').length, 38);
-  assert.equal(systems.filter(({ category }) => category === 'console').length, 40);
+  assert.equal(systems.filter(({ category }) => category === 'computer').length, 57);
+  assert.equal(systems.filter(({ category }) => category === 'console').length, 43);
 });
 
 test('source links correspond to the PDF when the source file is available', async (t) => {
@@ -237,13 +266,13 @@ test('every card has a subreddit and the Thomson family shares its community', (
   for (const label of messages.redditLinkLabel) assert.match(label, /r\/\{subreddit\}/);
 });
 
-test('every system has a French description and article, with catalogue notes where applicable', () => {
+test('every system has a French description and a localized article or explicit English fallback', () => {
   assert.deepEqual(Object.keys(frenchSystems).sort(), systems.map(({ id }) => id).sort());
   for (const { id, description, sourceNote } of systems) {
     const translation = frenchSystems[id];
     assert.ok(translation.description.trim().length > 0, id);
     assert.notEqual(translation.description, description, id);
-    assert.ok(translation.wikipediaTitle.trim().length > 0, id);
+    assert.ok(translation.wikipediaTitle === null || translation.wikipediaTitle?.trim().length > 0, id);
     if (sourceNote) {
       assert.ok(translation.sourceNote.trim().length > 0, id);
       assert.notEqual(translation.sourceNote, sourceNote, id);
@@ -273,10 +302,18 @@ test('every release has a distinct local system image with attribution', async (
   assert.equal(new Set(Object.values(images).map(({ src }) => src)).size, systems.length);
 
   const imageSources = JSON.parse(await readFile(new URL('../scripts/image-sources.json', import.meta.url), 'utf8'));
-  const sourceCaptions = new Map(imageSources.map(({ id, caption }) => [id, caption]));
+  assert.deepEqual(imageSources.map(({ id }) => id).sort(), systems.map(({ id }) => id).sort());
+  const sourcesById = new Map(imageSources.map((source) => [source.id, source]));
   await Promise.all(systems.map(async ({ id }) => {
     const image = images[id];
-    assert.deepEqual(image.caption, sourceCaptions.get(id), `${id}.caption differs from its source`);
+    const source = sourcesById.get(id);
+    assert.deepEqual(image.caption, source.caption, `${id}.caption differs from its source`);
+    if (source.imageUrl) {
+      assert.equal(new URL(source.imageUrl).protocol, 'https:', id);
+      for (const field of ['credit', 'sourceUrl', 'license', 'licenseUrl']) {
+        assert.equal(image[field], source[field], `${id}.${field} differs from its source`);
+      }
+    }
     if (image.caption !== undefined) {
       assert.ok(Array.isArray(image.caption) && image.caption.length === 2, `${id}.caption needs two languages`);
       assert.ok(image.caption.every((line) => typeof line === 'string' && line.trim()), `${id}.caption is empty`);

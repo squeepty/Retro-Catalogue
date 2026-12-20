@@ -6,6 +6,10 @@ const cassetteOrDisk = ['Cassette tape or floppy disk', 'Cassette audio ou disqu
 const noAudio = ['No dedicated sound hardware', 'Aucun circuit sonore dédié'];
 const beeper = ['Built-in beeper', 'Buzzer intégré'];
 const atari8bitReference = 'https://www.atarimania.com/documents/atari-400-800-hardware-manual.pdf';
+const atariXlXeClock = ['1.79 MHz (NTSC) · 1.77 MHz (PAL)', '1,79 MHz (NTSC) · 1,77 MHz (PAL)'];
+const atariXlXeVideo = ['ANTIC + GTIA · up to 320 × 192', 'ANTIC + GTIA · jusqu’à 320 × 192'];
+const atari8bitSound = ['POKEY · 4 channels', 'POKEY · 4 voies'];
+const atari8bitMedia = ['Cartridge, cassette or floppy disk', 'Cartouche, cassette ou disquette'];
 const videopacReference = 'https://github.com/mamedev/mame/blob/master/src/mame/philips/odyssey2.cpp';
 const thomsonSound = ['1-bit sound generator and 6-bit DAC', 'Générateur sonore 1 bit et convertisseur numérique-analogique 6 bits'];
 const thomsonColorVideo = ['Thomson video gate array · EF9369 palette of 4,096 colors', 'Circuit vidéo Thomson · palette EF9369 de 4 096 couleurs'];
@@ -42,6 +46,145 @@ const ntscSuperNintendo = {
 };
 
 export const systemSpecs = {
+  'magnavox-odyssey': {
+    cpu: ['Discrete transistor and diode logic', 'Logique à transistors et diodes discrets'],
+    cpuBits: ['No CPU', 'Sans processeur'], clock: ['Dedicated video timing', 'Synchronisation vidéo dédiée'],
+    memory: ['No addressable RAM', 'Sans RAM adressable'],
+    video: ['Monochrome spots and a line · color supplied by screen overlays', 'Points et ligne monochromes · couleur apportée par des calques'],
+    sound: noAudio, media: ['Circuit-selecting game cards', 'Cartes de jeu qui sélectionnent les circuits'],
+    reference: 'https://www.odysseynow.org/',
+  },
+  'intel-intellec-8-mod-80': {
+    model: 'Intellec 8/MOD 80', cpu: 'Intel 8080', cpuBits: '8 bits', clock: '2 MHz',
+    memory: ['16 KB RAM in the documented museum unit', '16 Ko de RAM sur l’exemplaire du musée'],
+    video: ['Front-panel LEDs · external terminal', 'Voyants en façade · terminal externe'],
+    sound: noAudio, media: ['Paper tape · PROM programmer', 'Bande perforée · programmateur de PROM'],
+    reference: 'https://computermuseum.informatik.uni-stuttgart.de/dev/intellec8/',
+  },
+  'altair-8800': {
+    cpu: 'Intel 8080', cpuBits: '8 bits', clock: '2 MHz',
+    memory: ['256 bytes in the base kit · expandable to 64 KB', '256 octets dans le kit de base · extensibles à 64 Ko'],
+    video: ['Front-panel LEDs · optional terminal', 'Voyants en façade · terminal en option'],
+    sound: noAudio, media: ['Optional paper tape, cassette or floppy disk', 'Bande perforée, cassette ou disquette en option'],
+    reference: 'https://www.computerhistory.org/timeline/1975/',
+  },
+  'imsai-8080': {
+    cpu: 'Intel 8080A', cpuBits: '8 bits', clock: '2 MHz',
+    memory: ['Memory on S-100 cards · up to 64 KB', 'Mémoire sur cartes S-100 · jusqu’à 64 Ko'],
+    video: ['Front-panel LEDs · optional terminal', 'Voyants en façade · terminal en option'],
+    sound: noAudio, media: ['Optional cassette or floppy disk', 'Cassette ou disquette en option'],
+    reference: 'https://retrocmp.de/imsai/1976-08_imsai_8080_brochure_ocr.pdf#page=4',
+  },
+  'atari-home-pong': {
+    model: ['Sears Tele-Games Pong', 'Pong Sears Tele-Games'],
+    cpu: ['Custom Atari game logic chip', 'Circuit logique de jeu Atari'],
+    cpuBits: ['No CPU', 'Sans processeur'], clock: ['Dedicated video timing', 'Synchronisation vidéo dédiée'],
+    memory: ['No addressable RAM', 'Sans RAM adressable'],
+    video: ['Monochrome paddles, ball and on-screen score', 'Raquettes, balle et score à l’écran en monochrome'],
+    sound: ['Electronic game tones', 'Tonalités de jeu électroniques'], media: ['Built-in game', 'Jeu intégré'],
+    reference: 'https://wiki.retrotechcollection.com/Atari_Home_Pong_Documentation',
+  },
+  'apple-i': {
+    cpu: 'MOS Technology 6502', cpuBits: '8 bits', clock: '1 MHz',
+    memory: ['4 KB RAM · expandable to 8 KB on the main board', '4 Ko de RAM · extensibles à 8 Ko sur la carte mère'],
+    video: ['40 × 24 monochrome text', 'Texte monochrome en 40 × 24'],
+    sound: noAudio, media: ['Optional Apple Cassette Interface', 'Interface cassette Apple en option'],
+    reference: 'https://sarahdragon.com/zimul80r/apple1/',
+  },
+  'sol-20': {
+    cpu: 'Intel 8080', cpuBits: '8 bits', clock: '2 MHz',
+    memory: ['RAM on S-100 cards', 'RAM sur cartes S-100'],
+    video: ['64 × 16 monochrome text', 'Texte monochrome en 64 × 16'],
+    sound: noAudio, media: cassetteOrDisk,
+    reference: 'https://sarahdragon.com/zimul80r/sol20/',
+  },
+  'heathkit-h8': {
+    cpu: 'Intel 8080A', cpuBits: '8 bits', clock: '2 MHz',
+    memory: ['RAM on Heath expansion cards', 'RAM sur cartes d’extension Heath'],
+    video: ['LED numeric display · optional external terminal', 'Afficheur numérique à LED · terminal externe en option'],
+    sound: ['Front-panel speaker', 'Haut-parleur en façade'], media: cassetteOrDisk,
+    reference: 'https://sarahdragon.com/zimul80r/h8/',
+  },
+  'heathkit-h89': {
+    cpu: 'Zilog Z80', cpuBits: '8 bits', clock: '2.048 MHz',
+    memory: ['16 KB RAM · expandable to 64 KB', '16 Ko de RAM · extensibles à 64 Ko'],
+    video: ['Built-in H19 terminal · 80 × 25 text', 'Terminal H19 intégré · texte en 80 × 25'],
+    sound: ['Terminal bell', 'Sonnerie du terminal'], media: ['5.25-inch floppy disk', 'Disquette de 5,25 pouces'],
+    reference: 'https://sarahdragon.com/zimul80r/h89/',
+  },
+  'cpt-word-processors': {
+    model: 'CPT 8100', cpu: 'Intel 8080', cpuBits: '8 bits', clock: '2 MHz',
+    memory: ['32 KB fixed RAM · also uses bank-switched RAM', '32 Ko de RAM fixe · mémoire supplémentaire commutée par banques'],
+    video: ['Portrait monochrome CRT · 80 × 54 text', 'Écran cathodique monochrome vertical · texte en 80 × 54'],
+    sound: noAudio, media: ['8-inch floppy disk', 'Disquette de 8 pouces'],
+    reference: 'https://sarahdragon.com/zimul80r/cpt/',
+  },
+  'trs-80-model-iii': {
+    cpu: 'Zilog Z80A', cpuBits: '8 bits', clock: '2.03 MHz',
+    memory: ['4–48 KB RAM', '4 à 48 Ko de RAM'],
+    video: ['Built-in monochrome monitor · 64 × 16 text', 'Moniteur monochrome intégré · texte en 64 × 16'],
+    sound: ['Cassette audio output', 'Sortie audio du lecteur de cassettes'], media: cassetteOrDisk,
+    reference: 'https://sarahdragon.com/zimul80r/trs80/',
+  },
+  zx80: {
+    cpu: 'NEC µPD780C (Z80 compatible)', cpuBits: '8 bits', clock: '3.25 MHz',
+    memory: ['1 KB RAM · expandable to 16 KB', '1 Ko de RAM · extensible à 16 Ko'],
+    video: ['32 × 24 monochrome text', 'Texte monochrome en 32 × 24'],
+    sound: noAudio, media: cassette,
+    reference: 'https://www.timexsinclair.com/computers/sinclair-zx80/',
+  },
+  'osborne-1': {
+    cpu: 'Zilog Z80A', cpuBits: '8 bits', clock: '4 MHz',
+    memory: ['64 KB RAM', '64 Ko de RAM'],
+    video: ['5-inch CRT · 52 × 24 visible text', 'Écran cathodique de 5 pouces · texte visible en 52 × 24'],
+    sound: ['System beep', 'Signal sonore système'], media: ['Two 5.25-inch floppy drives', 'Deux lecteurs de disquettes de 5,25 pouces'],
+    reference: 'https://www.computerhistory.org/brochures/osborne-computer-corporation/',
+  },
+  'jupiter-ace': {
+    cpu: 'Zilog Z80A', cpuBits: '8 bits', clock: '3.25 MHz',
+    memory: ['3 KB RAM', '3 Ko de RAM'],
+    video: ['32 × 24 monochrome text with programmable characters', 'Texte monochrome en 32 × 24 avec caractères programmables'],
+    sound: ['Built-in speaker', 'Haut-parleur intégré'], media: cassette,
+    reference: 'https://www.computinghistory.org.uk/det/1332/jupiter-ace/',
+  },
+  'sord-m5': {
+    cpu: 'Zilog Z80A', cpuBits: '8 bits', clock: '3.58 MHz',
+    memory: ['4 KB RAM · 16 KB video RAM', '4 Ko de RAM · 16 Ko de RAM vidéo'],
+    video: 'TMS9918A · 256 × 192',
+    sound: ['SN76489A · 3 tones + noise', 'SN76489A · 3 tonalités et bruit'],
+    media: ['Cartridge or cassette tape', 'Cartouche ou cassette audio'],
+    reference: 'https://museum.ipsj.or.jp/en/computer/personal/0089.html',
+  },
+  'kaypro-ii': {
+    cpu: 'Zilog Z80', cpuBits: '8 bits', clock: '2.5 MHz',
+    memory: ['64 KB RAM', '64 Ko de RAM'],
+    video: ['9-inch monochrome CRT · 80 × 24 text', 'Écran cathodique monochrome de 9 pouces · texte en 80 × 24'],
+    sound: noAudio, media: ['Two 5.25-inch floppy drives', 'Deux lecteurs de disquettes de 5,25 pouces'],
+    reference: 'https://www.computinghistory.org.uk/det/1612/kaypro-ii/',
+  },
+  'memotech-mtx': {
+    model: 'Memotech MTX500', cpu: 'Zilog Z80A', cpuBits: '8 bits', clock: '4 MHz',
+    memory: ['32 KB RAM · 16 KB video RAM', '32 Ko de RAM · 16 Ko de RAM vidéo'],
+    video: 'TMS9929A · 256 × 192 (PAL)',
+    sound: ['SN76489 · 3 tones + noise', 'SN76489 · 3 tonalités et bruit'], media: cassetteOrDisk,
+    reference: 'https://sarahdragon.com/zimul80r/memotech/',
+  },
+  'tatung-einstein': {
+    model: 'Tatung Einstein TC-01', cpu: 'Zilog Z80A', cpuBits: '8 bits', clock: '4 MHz',
+    memory: ['64 KB RAM · 16 KB video RAM', '64 Ko de RAM · 16 Ko de RAM vidéo'],
+    video: 'TMS9129 · 256 × 192', sound: ['AY-3-8910 · 3 tone channels', 'AY-3-8910 · 3 voies tonales'],
+    media: ['3-inch floppy disk', 'Disquette de 3 pouces'],
+    reference: 'https://www.computinghistory.org.uk/det/519/Tatung-Einstein-TC-01/',
+  },
+  msx2: {
+    model: ['MSX2 standard', 'Standard MSX2'], cpu: ['Zilog Z80A or compatible', 'Zilog Z80A ou compatible'],
+    cpuBits: '8 bits', clock: '3.58 MHz',
+    memory: ['At least 64 KB RAM · 64 or 128 KB video RAM', 'Au moins 64 Ko de RAM · 64 ou 128 Ko de RAM vidéo'],
+    video: ['Yamaha V9938 · up to 512 × 212 in bitmap modes', 'Yamaha V9938 · jusqu’à 512 × 212 en mode bitmap'],
+    sound: ['AY-3-8910-compatible PSG', 'Générateur sonore compatible AY-3-8910'],
+    media: ['Cartridge, cassette or optional floppy disk', 'Cartouche, cassette ou disquette en option'],
+    reference: 'https://konamiman.github.io/MSX2-Technical-Handbook/md/Chapter1.html',
+  },
   'channel-f': {
     model: 'Channel F Series I (NTSC)',
     cpu: 'Fairchild F8', clock: '1.79 MHz', memory: '64 B RAM · 2 KB VRAM',
@@ -112,16 +255,14 @@ export const systemSpecs = {
     cpu: 'MOS Technology 6502', clock: '1.79 MHz (NTSC)', memory: '8 or 16 KB RAM',
     cpuBits: '8 bits',
     video: ['ANTIC with CTIA or GTIA · up to 320 × 192', 'ANTIC avec CTIA ou GTIA · jusqu’à 320 × 192'],
-    sound: ['POKEY · 4 channels', 'POKEY · 4 voies'],
-    media: ['Cartridge, cassette or floppy disk', 'Cartouche, cassette ou disquette'], reference: atari8bitReference,
+    sound: atari8bitSound, media: atari8bitMedia, reference: atari8bitReference,
   },
   'atari-400-800': {
     cpu: 'MOS Technology 6502', clock: '1.79 MHz (NTSC)',
     cpuBits: '8 bits',
     memory: ['8 KB RAM, expandable to 48 KB', '8 Ko de RAM, extensibles à 48 Ko'],
     video: ['ANTIC with CTIA or GTIA · up to 320 × 192', 'ANTIC avec CTIA ou GTIA · jusqu’à 320 × 192'],
-    sound: ['POKEY · 4 channels', 'POKEY · 4 voies'],
-    media: ['Cartridge, cassette or floppy disk', 'Cartouche, cassette ou disquette'], reference: atari8bitReference,
+    sound: atari8bitSound, media: atari8bitMedia, reference: atari8bitReference,
   },
   'ti-99-4': {
     cpu: 'Texas Instruments TMS9900', clock: '3 MHz', memory: '256 B RAM · 16 KB VRAM',
@@ -242,6 +383,12 @@ export const systemSpecs = {
     video: ['Motorola MC6847 · up to 256 × 192', 'Motorola MC6847 · jusqu’à 256 × 192'],
     sound: ['6-bit DAC', 'Convertisseur numérique-analogique 6 bits'], media: cassetteOrDisk,
     reference: 'https://www.computinghistory.org.uk/det/5772/Dragon-64/',
+  },
+  'atari-800xl': {
+    cpu: 'Atari 6502C (SALLY)', clock: atariXlXeClock, cpuBits: '8 bits',
+    memory: ['64 KB RAM', '64 Ko de RAM'],
+    video: atariXlXeVideo, sound: atari8bitSound, media: atari8bitMedia,
+    reference: 'https://www.1000bit.it/ad/bro/atari/atariCatalog1984.pdf#page=6',
   },
   msx: {
     model: 'Sony HB-10P (MSX1)',
@@ -365,6 +512,12 @@ export const systemSpecs = {
     sound: ['Single tone channel through the television', 'Une voie tonale via le téléviseur'], media: cassette,
     reference: 'https://vintagecomputermuseum.com/collection/matra-hachette-alice-90/',
   },
+  'atari-130xe': {
+    cpu: 'Atari 6502C (SALLY)', clock: atariXlXeClock, cpuBits: '8 bits',
+    memory: ['128 KB RAM · 64 KB bank-switched', '128 Ko de RAM · 64 Ko commutés par banques'],
+    video: atariXlXeVideo, sound: atari8bitSound, media: atari8bitMedia,
+    reference: 'https://www.digitpress.com/library/manuals/atari8bit/130xe_manual.pdf#page=125',
+  },
   'atari-st': {
     model: 'Atari 520ST',
     cpu: 'Motorola 68000', clock: '8 MHz', memory: '512 KB RAM',
@@ -443,6 +596,13 @@ export const systemSpecs = {
     sound: ['VIDC · 8 stereo-positionable audio channels', 'VIDC · 8 voies avec position stéréo réglable'],
     media: ['3.5-inch floppy disk', 'Disquette de 3,5 pouces'],
     reference: 'https://chrisacorns.computinghistory.org.uk/Computers/A300.html',
+  },
+  'atari-xegs': {
+    cpu: 'Atari 6502C (SALLY)', clock: atariXlXeClock, cpuBits: '8 bits',
+    memory: ['64 KB RAM', '64 Ko de RAM'],
+    video: atariXlXeVideo, sound: atari8bitSound,
+    media: ['Cartridge, cassette or floppy disk · built-in Missile Command', 'Cartouche, cassette ou disquette · Missile Command intégré'],
+    reference: 'https://www.atarimania.com/documents/atari-xegs.pdf#page=27',
   },
   'pc-engine': {
     cpu: 'Hudson HuC6280', clock: ['7.16 MHz or 1.79 MHz', '7,16 MHz ou 1,79 MHz'], memory: '8 KB RAM · 64 KB VRAM',

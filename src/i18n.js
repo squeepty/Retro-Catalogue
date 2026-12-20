@@ -18,15 +18,16 @@ export function localizeSystem(system) {
   const translation = frenchSystems[system.id];
   if (language === 'en' || !translation) return system;
   const { description, manufacturer, sourceNote, wikipediaTitle } = translation;
-  const [article, anchor] = wikipediaTitle.split('#');
-  const slug = encodeURIComponent(article.replaceAll(' ', '_'));
-  const fragment = anchor ? '#' + encodeURIComponent(anchor) : '';
+  const [article, anchor] = wikipediaTitle?.split('#') ?? [];
+  const wikipediaUrl = article
+    ? 'https://fr.wikipedia.org/wiki/' + encodeURIComponent(article.replaceAll(' ', '_')) + (anchor ? '#' + encodeURIComponent(anchor) : '')
+    : system.wikipediaUrl;
   return {
     ...system,
     description,
     manufacturer: manufacturer ?? system.manufacturer,
     sourceNote,
-    wikipediaUrl: `https://fr.wikipedia.org/wiki/${slug}${fragment}`,
+    wikipediaUrl,
   };
 }
 

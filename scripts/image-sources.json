@@ -1,5 +1,122 @@
 [
   {
+    "id": "magnavox-odyssey",
+    "title": "Magnavox Odyssey",
+    "filename": "Magnavox-Odyssey-Console-Set.jpg"
+  },
+  {
+    "id": "intel-intellec-8-mod-80",
+    "title": "Intel Intellec 8/MOD 80",
+    "filename": "Intellec 8 computers.jpg",
+    "caption": [
+      "Photo shows two Intellec 8 development systems. The specs cover the 8080-based MOD 80.",
+      "La photo montre deux systèmes de développement Intellec 8. La fiche technique présente le MOD 80 à processeur 8080."
+    ]
+  },
+  {
+    "id": "altair-8800",
+    "title": "MITS Altair 8800",
+    "filename": "Altair 8800 Computer.jpg"
+  },
+  {
+    "id": "imsai-8080",
+    "title": "IMSAI 8080",
+    "filename": "IMSAI 8080, cropped.jpg"
+  },
+  {
+    "id": "atari-home-pong",
+    "title": "Atari Home Pong",
+    "filename": "TeleGames-Atari-Pong.jpg",
+    "caption": [
+      "Photo shows the Sears Tele-Games edition of Atari Home Pong.",
+      "La photo montre l’édition Sears Tele-Games de l’Atari Home Pong."
+    ]
+  },
+  {
+    "id": "apple-i",
+    "title": "Apple-1",
+    "filename": "2019-08-04 Apple I computer.jpg"
+  },
+  {
+    "id": "sol-20",
+    "title": "Processor Technology Sol-20",
+    "filename": "Processor Technology SOL 20 Computer.jpg"
+  },
+  {
+    "id": "heathkit-h8",
+    "title": "Heathkit H8",
+    "filename": "Heathkit H8 Digital Computer (1978) with H17 Floppy Disk.jpg"
+  },
+  {
+    "id": "heathkit-h89",
+    "title": "Heathkit H89",
+    "filename": "Heathkit H89 Computer.jpg",
+    "credit": "Computermuseum Groningen"
+  },
+  {
+    "id": "cpt-word-processors",
+    "title": "CPT Word Processors",
+    "filename": "407420-small.jpg",
+    "imageUrl": "https://collections.museumsvictoria.com.au/content/media/20/407420-small.jpg",
+    "sourceUrl": "https://collections.museumsvictoria.com.au/items/1394129",
+    "credit": "Matilda Vaughan, Museums Victoria",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": [
+      "Photo shows the CPT 8100, the full-page model described in the specs.",
+      "La photo montre le CPT 8100, le modèle à écran pleine page présenté dans la fiche technique."
+    ]
+  },
+  {
+    "id": "trs-80-model-iii",
+    "title": "TRS-80 Model III",
+    "filename": "Radio Shack TRS-80 Model III.jpg"
+  },
+  {
+    "id": "zx80",
+    "title": "Sinclair ZX80",
+    "filename": "Sinclair ZX80 (1980) - Computer History Museum.jpg"
+  },
+  {
+    "id": "osborne-1",
+    "title": "Osborne 1",
+    "filename": "Osborne 1 open.jpg"
+  },
+  {
+    "id": "jupiter-ace",
+    "title": "Jupiter Ace",
+    "filename": "Jupiter Ace - Retrosystems 2010.jpg"
+  },
+  {
+    "id": "sord-m5",
+    "title": "Sord M5",
+    "filename": "SordM5.jpg"
+  },
+  {
+    "id": "kaypro-ii",
+    "title": "Kaypro II",
+    "filename": "Kaypro II.jpg"
+  },
+  {
+    "id": "memotech-mtx",
+    "title": "Memotech MTX",
+    "filename": "Memotech MTX500 (cropped).jpg"
+  },
+  {
+    "id": "tatung-einstein",
+    "title": "Tatung Einstein TC-01",
+    "filename": "Tatung Einstein Computer.jpg"
+  },
+  {
+    "id": "msx2",
+    "title": "MSX2",
+    "filename": "Philips NMS8250 MSX2 front.JPG",
+    "caption": [
+      "Photo shows a Philips NMS-8250, an MSX2 computer released in 1986.",
+      "La photo montre le Philips NMS-8250, un ordinateur MSX2 commercialisé en 1986."
+    ]
+  },
+  {
     "id": "channel-f",
     "title": "Fairchild Channel F",
     "filename": "Fairchild-Channel-F.jpg"
@@ -170,6 +287,11 @@
     "filename": "Dragon 64.jpg"
   },
   {
+    "id": "atari-800xl",
+    "title": "Atari 800XL",
+    "filename": "Atari-800XL.jpg"
+  },
+  {
     "id": "msx",
     "title": "MSX",
     "filename": "Sony_HitBit_HB-10P_(White_Background).jpg",
@@ -260,6 +382,11 @@
     "filename": "Alice 90 console.jpg"
   },
   {
+    "id": "atari-130xe",
+    "title": "Atari 130XE",
+    "filename": "Atari-130XE.jpg"
+  },
+  {
     "id": "atari-st",
     "title": "Atari ST",
     "filename": "Atari_1040STf.jpg",
@@ -336,6 +463,11 @@
       "Photo shows the Archimedes A410/1. The specs cover the A310.",
       "La photo montre l’Archimedes A410/1. La fiche technique présente l’A310."
     ]
+  },
+  {
+    "id": "atari-xegs",
+    "title": "Atari XEGS",
+    "filename": "Atari XEGS with Keyboard-7949.jpg"
   },
   {
     "id": "pc-engine",

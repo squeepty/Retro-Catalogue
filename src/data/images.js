@@ -1,5 +1,173 @@
-// Local Wikimedia hardware photography. See each record for attribution.
+// Local hardware photography. See each record for attribution.
 export const images = {
+  "magnavox-odyssey": {
+    "src": "/images/systems/magnavox-odyssey.jpg",
+    "alt": "Magnavox Odyssey hardware",
+    "credit": "Evan-Amos",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Magnavox-Odyssey-Console-Set.jpg",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "intel-intellec-8-mod-80": {
+    "src": "/images/systems/intel-intellec-8-mod-80.jpg",
+    "alt": "Intel Intellec 8/MOD 80 hardware",
+    "credit": "Wolfgang Stief",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Intellec_8_computers.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "caption": [
+      "Photo shows two Intellec 8 development systems. The specs cover the 8080-based MOD 80.",
+      "La photo montre deux systèmes de développement Intellec 8. La fiche technique présente le MOD 80 à processeur 8080."
+    ]
+  },
+  "altair-8800": {
+    "src": "/images/systems/altair-8800.jpg",
+    "alt": "MITS Altair 8800 hardware",
+    "credit": "Michael Holley",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Altair_8800_Computer.jpg",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "imsai-8080": {
+    "src": "/images/systems/imsai-8080.jpg",
+    "alt": "IMSAI 8080 hardware",
+    "credit": "Morn",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:IMSAI_8080,_cropped.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "atari-home-pong": {
+    "src": "/images/systems/atari-home-pong.jpg",
+    "alt": "Atari Home Pong hardware",
+    "credit": "Evan-Amos",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:TeleGames-Atari-Pong.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "caption": [
+      "Photo shows the Sears Tele-Games edition of Atari Home Pong.",
+      "La photo montre l’édition Sears Tele-Games de l’Atari Home Pong."
+    ]
+  },
+  "apple-i": {
+    "src": "/images/systems/apple-i.jpg",
+    "alt": "Apple-1 hardware",
+    "credit": "Maksym Kozlenko",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2019-08-04_Apple_I_computer.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "sol-20": {
+    "src": "/images/systems/sol-20.jpg",
+    "alt": "Processor Technology Sol-20 hardware",
+    "credit": "Michael Holley",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Processor_Technology_SOL_20_Computer.jpg",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "heathkit-h8": {
+    "src": "/images/systems/heathkit-h8.jpg",
+    "alt": "Heathkit H8 hardware",
+    "credit": "Jeff Keyzer",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Heathkit_H8_Digital_Computer_(1978)_with_H17_Floppy_Disk.jpg",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "heathkit-h89": {
+    "src": "/images/systems/heathkit-h89.jpg",
+    "alt": "Heathkit H89 hardware",
+    "credit": "Computermuseum Groningen",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Heathkit_H89_Computer.jpg",
+    "license": "Copyrighted free use",
+    "licenseUrl": ""
+  },
+  "cpt-word-processors": {
+    "src": "/images/systems/cpt-word-processors.jpg",
+    "alt": "CPT Word Processors hardware",
+    "credit": "Matilda Vaughan, Museums Victoria",
+    "sourceUrl": "https://collections.museumsvictoria.com.au/items/1394129",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "caption": [
+      "Photo shows the CPT 8100, the full-page model described in the specs.",
+      "La photo montre le CPT 8100, le modèle à écran pleine page présenté dans la fiche technique."
+    ]
+  },
+  "trs-80-model-iii": {
+    "src": "/images/systems/trs-80-model-iii.jpg",
+    "alt": "TRS-80 Model III hardware",
+    "credit": "Zalasem1",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Radio_Shack_TRS-80_Model_III.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "zx80": {
+    "src": "/images/systems/zx80.jpg",
+    "alt": "Sinclair ZX80 hardware",
+    "credit": "Michael Hicks",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sinclair_ZX80_(1980)_-_Computer_History_Museum.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "osborne-1": {
+    "src": "/images/systems/osborne-1.jpg",
+    "alt": "Osborne 1 hardware",
+    "credit": "Bilby",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Osborne_1_open.jpg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+  },
+  "jupiter-ace": {
+    "src": "/images/systems/jupiter-ace.jpg",
+    "alt": "Jupiter Ace hardware",
+    "credit": "Soupmeister",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jupiter_Ace_-_Retrosystems_2010.jpg",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "sord-m5": {
+    "src": "/images/systems/sord-m5.jpg",
+    "alt": "Sord M5 hardware",
+    "credit": "liftarn",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:SordM5.jpg",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "kaypro-ii": {
+    "src": "/images/systems/kaypro-ii.jpg",
+    "alt": "Kaypro II hardware",
+    "credit": "diaper",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kaypro_II.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "memotech-mtx": {
+    "src": "/images/systems/memotech-mtx.jpg",
+    "alt": "Memotech MTX hardware",
+    "credit": "Bilby",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Memotech_MTX500_(cropped).jpg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+  },
+  "tatung-einstein": {
+    "src": "/images/systems/tatung-einstein.jpg",
+    "alt": "Tatung Einstein TC-01 hardware",
+    "credit": "RetroEditor",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tatung_Einstein_Computer.jpg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "msx2": {
+    "src": "/images/systems/msx2.jpg",
+    "alt": "MSX2 hardware",
+    "credit": "Miguel Durán",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Philips_NMS8250_MSX2_front.JPG",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "caption": [
+      "Photo shows a Philips NMS-8250, an MSX2 computer released in 1986.",
+      "La photo montre le Philips NMS-8250, un ordinateur MSX2 commercialisé en 1986."
+    ]
+  },
   "channel-f": {
     "src": "/images/systems/channel-f.jpg",
     "alt": "Fairchild Channel F hardware",
@@ -260,6 +428,14 @@ export const images = {
     "license": "CC0",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
   },
+  "atari-800xl": {
+    "src": "/images/systems/atari-800xl.jpg",
+    "alt": "Atari 800XL hardware",
+    "credit": "Evan-Amos",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Atari-800XL.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
   "msx": {
     "src": "/images/systems/msx.jpg",
     "alt": "MSX hardware",
@@ -392,6 +568,14 @@ export const images = {
     "license": "CC BY-SA 2.5",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5"
   },
+  "atari-130xe": {
+    "src": "/images/systems/atari-130xe.jpg",
+    "alt": "Atari 130XE hardware",
+    "credit": "Evan-Amos",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Atari-130XE.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
   "atari-st": {
     "src": "/images/systems/atari-st.jpg",
     "alt": "Atari ST hardware",
@@ -499,6 +683,14 @@ export const images = {
       "Photo shows the Archimedes A410/1. The specs cover the A310.",
       "La photo montre l’Archimedes A410/1. La fiche technique présente l’A310."
     ]
+  },
+  "atari-xegs": {
+    "src": "/images/systems/atari-xegs.jpg",
+    "alt": "Atari XEGS hardware",
+    "credit": "Raimond Spekking",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Atari_XEGS_with_Keyboard-7949.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
   },
   "pc-engine": {
     "src": "/images/systems/pc-engine.jpg",

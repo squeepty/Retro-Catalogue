@@ -6,6 +6,49 @@
  */
 export const systems = [
   {
+    id: 'magnavox-odyssey', year: 1972, name: 'Magnavox Odyssey', category: 'console', manufacturer: 'Magnavox',
+    description: 'The first commercial home video game console drew simple shapes on a television. Screen overlays, cards and scoring sheets supplied the boards and rules for different games.',
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Magnavox_Odyssey', sourceLabel: 'Magnavox Odyssey 1', source: 'addition',
+    relatedSystems: ['atari-home-pong', 'odyssey-2'],
+  },
+  {
+    id: 'intel-intellec-8-mod-80', year: 1974, name: 'Intel Intellec 8/MOD 80', category: 'computer', manufacturer: 'Intel',
+    description: 'Intel built this development system for the 8080. Engineers could inspect memory from the front panel, load programs from paper tape and program PROM chips.',
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Intellec', sourceLabel: 'Intel Intellec 8 MOD 80 / Intellec 8/80', source: 'addition',
+    relatedSystems: ['altair-8800', 'imsai-8080'],
+  },
+  {
+    id: 'altair-8800', year: 1975, name: 'MITS Altair 8800', category: 'computer', manufacturer: 'MITS',
+    description: 'The Altair put an Intel 8080 and an expandable backplane in a kit. Lights and toggle switches let owners enter and examine programs directly from the front panel.',
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Altair_8800', sourceLabel: 'MITS Altair 8800 S-100 computer', source: 'addition',
+    relatedSystems: ['intel-intellec-8-mod-80', 'imsai-8080', 'sol-20'],
+  },
+  {
+    id: 'imsai-8080', year: 1975, name: 'IMSAI 8080', category: 'computer', manufacturer: 'IMS Associates',
+    description: 'This early Altair-compatible computer used the same expansion bus and came as a kit or an assembled machine. Its front panel used large paddle switches and rows of LEDs.',
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/IMSAI_8080', sourceLabel: 'IMS Associates IMSAI 8080 S-100 computer', source: 'addition',
+    relatedSystems: ['intel-intellec-8-mod-80', 'altair-8800'],
+  },
+  {
+    id: 'atari-home-pong', year: 1975, name: 'Atari Home Pong', category: 'console', manufacturer: 'Atari',
+    description: 'Sears sold Atari’s home version of Pong under the Tele-Games name. Two knobs on the console controlled the paddles, and the game kept score on the TV.',
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Pong#Home_version', sourceLabel: 'Atari Home Pong / Sears Tele-Games Pong / C-100', source: 'addition',
+    relatedSystems: ['magnavox-odyssey', 'atari-2600'],
+  },
+  {
+    id: 'apple-i', year: 1976, name: 'Apple-1', category: 'computer', manufacturer: 'Apple Computer',
+    description: 'Steve Wozniak’s single-board computer had a built-in video terminal. Buyers supplied their own power supply, keyboard and display.',
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Apple_I', sourceLabel: 'Apple-1 / Apple I / Apple 1', source: 'addition',
+    relatedSystems: ['apple-ii'],
+  },
+  {
+    id: 'sol-20', year: 1976, name: 'Processor Technology Sol-20', category: 'computer', manufacturer: 'Processor Technology',
+    description: 'The Sol-20 put a keyboard, video circuitry and an S-100 backplane in one case. It was available as a kit or as an assembled computer.',
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Sol-20', sourceLabel: 'Processor Technology Sol-20 / Sol Terminal Computer', source: 'addition',
+    sourceNote: 'The Sol-20 was shown in 1976 and the first units shipped that December. Zimul80r groups the computer under 1977.',
+    relatedSystems: ['altair-8800', 'apple-i'],
+  },
+  {
     id: 'channel-f', year: 1976, name: 'Fairchild Channel F', category: 'console', manufacturer: 'Fairchild',
     description: 'The first console with interchangeable ROM cartridges opened the door to a library of games in your living room.',
     wikipediaUrl: 'https://en.wikipedia.org/wiki/Fairchild_Channel_F', sourceLabel: 'Fairchild Channel F',
@@ -14,18 +57,27 @@ export const systems = [
     id: 'atari-2600', year: 1977, name: 'Atari 2600', category: 'console', manufacturer: 'Atari',
     description: 'Woodgrain styling, a single-button joystick and swappable cartridges became defining images of home video gaming.',
     wikipediaUrl: 'https://en.wikipedia.org/wiki/Atari_2600', sourceLabel: 'Atari 2600',
+    relatedSystems: ['atari-home-pong'],
   },
   {
     id: 'trs-80', year: 1977, name: 'TRS-80 Model I', category: 'computer', manufacturer: 'Tandy / Radio Shack',
     description: 'The original TRS-80 put a Z80 computer on Radio Shack shelves with built-in BASIC, a separate monochrome monitor and cassette storage.',
     wikipediaUrl: 'https://en.wikipedia.org/wiki/TRS-80', sourceLabel: 'TRS-80 Model 1 (TRS80)',
     pdfEntry: { label: 'TRS-80 & Coco (TRS80 & XRoar)' },
+    relatedSystems: ['trs-80-model-iii', 'trs-80-coco'],
   },
   {
     id: 'apple-ii', year: 1977, name: 'Apple II', category: 'computer', manufacturer: 'Apple Computer',
     description: 'Apple paired color graphics and built-in BASIC with a keyboard and eight expansion slots in a single case.',
     wikipediaUrl: 'https://en.wikipedia.org/wiki/Apple_II', sourceLabel: 'Apple II (Virtual ][)', source: 'note',
-    sourceNote: 'The original Retro History note lists the Apple II under Misc. with the Virtual ][ emulator.',
+    sourceNote: 'The original Retro History note lists the Apple II with the Virtual ][ emulator. Zimul80r covers the original Apple II, II Plus, IIe and enhanced IIe.',
+    relatedSystems: ['apple-i'],
+  },
+  {
+    id: 'heathkit-h8', year: 1977, name: 'Heathkit H8', category: 'computer', manufacturer: 'Heath Company',
+    description: 'This build-it-yourself computer used a numeric keypad and LED display for front-panel operation. Owners could add a terminal, cassette storage or floppy drives.',
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Heathkit_H8', sourceLabel: 'Heathkit H8 / Heath H-8 Digital Computer', source: 'addition',
+    relatedSystems: ['altair-8800', 'heathkit-h89'],
   },
   {
     id: 'commodore-pet', year: 1977, name: 'Commodore PET', category: 'computer', manufacturer: 'Commodore',
@@ -36,6 +88,7 @@ export const systems = [
     id: 'odyssey-2', year: 1978, name: 'Magnavox Odyssey 2', category: 'console', manufacturer: 'Magnavox / Philips',
     description: 'A cartridge console with a built-in keyboard, combining living-room games with a taste of computer-style interaction.',
     wikipediaUrl: 'https://en.wikipedia.org/wiki/Magnavox_Odyssey_2', sourceLabel: 'Magnavox Odyssey 2',
+    relatedSystems: ['magnavox-odyssey'],
   },
   {
     id: 'videopac-g7000', year: 1978, name: 'Philips Videopac (G7000)', category: 'console', manufacturer: 'Philips',
@@ -56,12 +109,14 @@ export const systems = [
     id: 'atari-400', year: 1979, name: 'Atari 400', category: 'computer', manufacturer: 'Atari',
     description: 'Atari’s lower-cost 8-bit computer had a flat membrane keyboard and a single cartridge slot for games and programming tools.',
     wikipediaUrl: 'https://en.wikipedia.org/wiki/Atari_8-bit_computers#400_and_800_release', sourceLabel: 'Atari 400 8-bit computer', source: 'model',
+    relatedSystems: ['atari-400-800', 'atari-800xl'],
   },
   {
     id: 'atari-400-800', year: 1979, name: 'Atari 800', category: 'computer', manufacturer: 'Atari',
     description: 'The higher-end Atari 800 matched color graphics and four joystick ports with a typewriter-style keyboard, two cartridge slots and expandable memory.',
     wikipediaUrl: 'https://en.wikipedia.org/wiki/Atari_8-bit_computers#400_and_800_release', sourceLabel: 'Atari 800 8-bit computer',
     pdfEntry: { label: 'Atari 400/800 8-bit computers', url: 'https://en.wikipedia.org/wiki/Atari_8-bit_computers' },
+    relatedSystems: ['atari-400', 'atari-800xl'],
   },
   {
     id: 'ti-99-4', year: 1979, name: 'TI-99/4', category: 'computer', manufacturer: 'Texas Instruments',
@@ -74,6 +129,24 @@ export const systems = [
     wikipediaUrl: 'https://en.wikipedia.org/wiki/TI-99/4A', sourceLabel: 'TI-99/4A (Mame)',
     pdfEntry: { year: 1979 },
     sourceNote: 'The original catalog lists the 4A under 1979, the year of the original TI-99/4. The 4A went on sale in 1981.',
+  },
+  {
+    id: 'heathkit-h89', year: 1979, name: 'Heathkit H89', category: 'computer', manufacturer: 'Heath Company / Zenith Data Systems',
+    description: 'Heath combined a Z80 computer, monochrome terminal and floppy drive in one case. It could run Heath’s HDOS or CP/M.',
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Heathkit_H89', sourceLabel: 'Heathkit H89 / Heath H-89 / Zenith Z-89', source: 'addition',
+    relatedSystems: ['heathkit-h8', 'osborne-1'],
+  },
+  {
+    id: 'cpt-word-processors', year: 1980, name: 'CPT Word Processors', category: 'computer', manufacturer: 'CPT Corporation',
+    description: 'CPT made dedicated office computers for editing text. Its full-page models used a portrait monitor with dark text on a light background and stored documents on floppy disks.',
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/CPT_Corporation#CPT_8000_series', sourceLabel: 'CPT 8000, 8100, 8800, 6100 and 6600 word processors', source: 'addition',
+    sourceNote: 'This entry represents the family with a CPT 8100 dated to around 1980. Zimul80r starts its CPT timeline entry in 1979 and covers models with both full-page and shorter displays.',
+  },
+  {
+    id: 'trs-80-model-iii', year: 1980, name: 'TRS-80 Model III', category: 'computer', manufacturer: 'Tandy / Radio Shack',
+    description: 'Tandy’s successor to the Model I brought the monitor, keyboard and optional floppy drives into one enclosure. It retained cassette support and built-in BASIC.',
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/TRS-80#Model_III', sourceLabel: 'Tandy Radio Shack TRS-80 Model III / Model 3', source: 'addition',
+    relatedSystems: ['trs-80', 'trs-80-coco'],
   },
   {
     id: 'trs-80-coco', year: 1980, name: 'TRS-80 Color Computer (CoCo)', category: 'computer', manufacturer: 'Tandy / Radio Shack',
@@ -98,9 +171,22 @@ export const systems = [
     wikipediaUrl: 'https://en.wikipedia.org/wiki/Game_%26_Watch', sourceLabel: 'Game and Watch',
   },
   {
+    id: 'zx80', year: 1980, name: 'Sinclair ZX80', category: 'computer', manufacturer: 'Science of Cambridge / Sinclair',
+    description: 'This low-cost computer connected to a television and used a flat keyboard, 1 KB of RAM and a cassette recorder for storage.',
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/ZX80', sourceLabel: 'Sinclair ZX80 / ZX 80', source: 'addition',
+    relatedSystems: ['zx81', 'zx-spectrum'],
+  },
+  {
     id: 'zx81', year: 1981, name: 'Sinclair ZX81', category: 'computer', manufacturer: 'Sinclair',
     description: 'A small black case, membrane keyboard and BASIC prompt offered a remarkably simple introduction to home computing.',
     wikipediaUrl: 'https://en.wikipedia.org/wiki/ZX81', sourceLabel: 'ZX 81',
+    relatedSystems: ['zx80', 'zx-spectrum'],
+  },
+  {
+    id: 'osborne-1', year: 1981, name: 'Osborne 1', category: 'computer', manufacturer: 'Osborne Computer Corporation',
+    description: 'The Osborne packed a five-inch monitor, two floppy drives and a detachable keyboard into a carry case. It shipped with CP/M and a bundle of business software.',
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Osborne_1', sourceLabel: 'Osborne 1 / Osborne I portable CP/M computer', source: 'addition',
+    relatedSystems: ['kaypro-ii'],
   },
   {
     id: 'bbc-micro', year: 1981, name: 'BBC Micro', category: 'computer', manufacturer: 'Acorn',
@@ -111,6 +197,27 @@ export const systems = [
     id: 'zx-spectrum', year: 1982, name: 'ZX Spectrum', category: 'computer', manufacturer: 'Sinclair',
     description: 'A rainbow stripe, rubber keys and colorful games made Sinclair’s compact computer an unmistakable part of the home-computing era.',
     wikipediaUrl: 'https://en.wikipedia.org/wiki/ZX_Spectrum', sourceLabel: 'ZX Spectrum',
+    sourceNote: 'The timeline dates the Spectrum to its original 1982 release. Zimul80r also supports the later 128K, +2A and +3 models, including the +3’s disk drive.',
+    relatedSystems: ['zx80', 'zx81', 'jupiter-ace'],
+  },
+  {
+    id: 'jupiter-ace', year: 1982, name: 'Jupiter Ace', category: 'computer', manufacturer: 'Jupiter Cantab',
+    description: 'This British home computer started in Forth, a stack-based programming language. It used a television for its monochrome display and cassette tape for storage.',
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Jupiter_Ace', sourceLabel: 'Jupiter Ace / Jupiter ACE 4000', source: 'addition',
+    relatedSystems: ['zx81', 'zx-spectrum'],
+  },
+  {
+    id: 'sord-m5', year: 1982, name: 'Sord M5', category: 'computer', manufacturer: 'Sord',
+    description: 'Sord’s compact Japanese home computer ran BASIC and games from plug-in cartridges and supported cassette storage. Takara marketed a version for gaming.',
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Sord_M5', sourceLabel: 'Sord M5 Creative Computer / CGL M5 / Takara Game M5', source: 'addition',
+    relatedSystems: ['msx', 'colecovision'],
+  },
+  {
+    id: 'kaypro-ii', year: 1982, name: 'Kaypro II', category: 'computer', manufacturer: 'Non-Linear Systems / Kaypro',
+    description: 'Kaypro’s transportable CP/M computer put a nine-inch monitor and two floppy drives behind a detachable keyboard. It competed with the Osborne 1.',
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Kaypro', sourceLabel: 'Kaypro II / Kaycomp II portable CP/M computer', source: 'addition',
+    sourceNote: 'Contemporary reviews and Zimul80r’s timeline date the Kaypro II to 1982. The heading on Zimul80r’s Kaypro page uses 1983.',
+    relatedSystems: ['osborne-1'],
   },
   {
     id: 'commodore-64', year: 1982, name: 'Commodore 64', category: 'computer', manufacturer: 'Commodore',
@@ -133,6 +240,8 @@ export const systems = [
     id: 'atari-5200', year: 1982, name: 'Atari 5200', category: 'console', manufacturer: 'Atari',
     description: 'Atari’s larger follow-up console paired cartridge games with analog joysticks, numeric keypads and dedicated pause buttons.',
     wikipediaUrl: 'https://en.wikipedia.org/wiki/Atari_5200', sourceLabel: 'Atari 5200',
+    sourceNote: 'The 5200 reused the Atari 400 and 800 computer architecture with a separate cartridge format. The later XEGS used the Atari computer cartridge format.',
+    relatedSystems: ['atari-400', 'atari-400-800', 'atari-xegs'],
   },
   {
     id: 'vectrex', year: 1982, name: 'Vectrex', category: 'console', manufacturer: 'General Consumer Electronics',
@@ -156,10 +265,24 @@ export const systems = [
     wikipediaUrl: 'https://en.wikipedia.org/wiki/Dragon_32/64', sourceLabel: 'Dragon 64 (MAME, XRoar)', source: 'model',
   },
   {
+    id: 'atari-800xl', year: 1983, name: 'Atari 800XL', category: 'computer', manufacturer: 'Atari',
+    description: 'The 800XL updated Atari’s 400/800 home computer line with 64 KB of RAM, built-in Atari BASIC and a parallel expansion port.',
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Atari_8-bit_computers#600XL_and_800XL', sourceLabel: 'Atari XL series (1200XL, 600XL, 800XL)', source: 'addition',
+    sourceNote: 'The 800XL represents the XL range, which also included the 1200XL and the lower-cost 600XL. Most 400/800 software carried over, though some early titles needed the older operating system.',
+    relatedSystems: ['atari-400', 'atari-400-800', 'atari-130xe'],
+  },
+  {
     id: 'msx', year: 1983, name: 'MSX', category: 'computer', manufacturer: 'Multiple manufacturers',
     description: 'A shared home-computer standard promoted by ASCII and Microsoft, bringing compatible software to machines from several manufacturers.',
     wikipediaUrl: 'https://en.wikipedia.org/wiki/MSX', sourceLabel: 'ASCII MSX',
     sourceNote: 'MSX is a computer standard used by multiple manufacturers, rather than a single machine made by ASCII.',
+    relatedSystems: ['sord-m5', 'msx2'],
+  },
+  {
+    id: 'memotech-mtx', year: 1983, name: 'Memotech MTX', category: 'computer', manufacturer: 'Memotech',
+    description: 'The British MTX series housed a Z80 computer in an aluminium case, with built-in BASIC and an assembler. It supported cassettes and optional floppy drives.',
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Memotech_MTX', sourceLabel: 'Memotech MTX500 / MTX512 / RS128', source: 'addition',
+    relatedSystems: ['amstrad-cpc', 'tatung-einstein'],
   },
   {
     id: 'famicom', year: 1983, name: 'Nintendo Famicom', category: 'console', manufacturer: 'Nintendo',
@@ -228,6 +351,14 @@ export const systems = [
     id: 'amstrad-cpc', year: 1984, name: 'Amstrad CPC', category: 'computer', manufacturer: 'Amstrad',
     description: 'The CPC 464 packaged a keyboard computer, built-in cassette deck and dedicated monitor into a complete home-computing setup.',
     wikipediaUrl: 'https://en.wikipedia.org/wiki/Amstrad_CPC', sourceLabel: 'Amstrad CPC',
+    sourceNote: 'The 1984 date marks the CPC 464 launch. The CPC 664 and 6128 followed in 1985 with built-in disk drives. Zimul80r supports all three.',
+  },
+  {
+    id: 'tatung-einstein', year: 1984, name: 'Tatung Einstein TC-01', category: 'computer', manufacturer: 'Tatung',
+    description: 'Built in England, the Einstein paired a Z80 with a three-inch floppy drive and the CP/M-compatible Xtal DOS. Game studios also used it for development.',
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Tatung_Einstein', sourceLabel: 'Tatung Einstein TC-01 / Einstein TC01 / Einstein 256', source: 'addition',
+    sourceNote: 'The 1984 TC-01 represents the family. Zimul80r also supports the later Einstein 256, which used a Yamaha V9938 video chip.',
+    relatedSystems: ['memotech-mtx', 'msx2'],
   },
   {
     id: 'philips-vg5000', year: 1984, name: 'Philips VG5000', category: 'computer', manufacturer: 'Philips',
@@ -244,6 +375,19 @@ export const systems = [
     description: 'The bright red successor to the Alice 32 added a mechanical keyboard and expanded main memory to 32 KB.',
     wikipediaUrl: 'https://en.wikipedia.org/wiki/Matra_Alice#Successor_Models', sourceLabel: 'Matra-Hachette Alice 90', source: 'addition',
     sourceNote: 'French computing magazines reviewed the Alice 90 in late 1984. Some museum records date it to 1985.',
+  },
+  {
+    id: 'msx2', year: 1985, name: 'MSX2', category: 'computer', manufacturer: 'Multiple manufacturers',
+    description: 'The second MSX standard built on the original cartridge and software library with Yamaha V9938 graphics and more video memory. Many models included a floppy drive.',
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/MSX#MSX2', sourceLabel: 'MSX2 / MSX 2 / MSX second generation', source: 'addition',
+    relatedSystems: ['msx', 'tatung-einstein'],
+  },
+  {
+    id: 'atari-130xe', year: 1985, name: 'Atari 130XE', category: 'computer', manufacturer: 'Atari',
+    description: 'The 130XE continued Atari’s 8-bit computer line with 128 KB of RAM and compatibility with most XL software.',
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Atari_8-bit_computers#XE_series', sourceLabel: 'Atari XE series (65XE, 130XE, 800XE)', source: 'addition',
+    sourceNote: 'The 130XE represents the XE range. The 65XE and 800XE had 64 KB of RAM. The 65XE was the basis for the later XE Game System.',
+    relatedSystems: ['atari-800xl', 'atari-xegs'],
   },
   {
     id: 'atari-st', year: 1985, name: 'Atari ST', category: 'computer', manufacturer: 'Atari',
@@ -297,6 +441,13 @@ export const systems = [
     id: 'acorn-archimedes', year: 1987, name: 'Acorn Archimedes', category: 'computer', manufacturer: 'Acorn',
     description: 'Acorn’s ARM-powered computer family brought a new processor architecture to desktop computing, education and games.',
     wikipediaUrl: 'https://en.wikipedia.org/wiki/Acorn_Archimedes', sourceLabel: 'Acorn Archimedes (online em)',
+  },
+  {
+    id: 'atari-xegs', year: 1987, name: 'Atari XEGS', category: 'console', manufacturer: 'Atari',
+    description: 'The XE Game System repackaged the 65XE computer as a home console with a detachable keyboard and built-in Missile Command.',
+    wikipediaUrl: 'https://en.wikipedia.org/wiki/Atari_XEGS', sourceLabel: 'Atari XE Game System (XE Video Game System)', source: 'addition',
+    sourceNote: 'The XEGS runs most Atari 8-bit computer cartridges and supports disk and cassette drives through its SIO port. The earlier 5200 uses its own cartridges.',
+    relatedSystems: ['atari-130xe', 'atari-5200'],
   },
   {
     id: 'pc-engine', year: 1987, name: 'PC Engine', category: 'console', manufacturer: 'NEC / Hudson Soft',

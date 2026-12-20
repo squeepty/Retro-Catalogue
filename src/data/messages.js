@@ -1,13 +1,13 @@
 export const messages = {
   timelineTitle: ['Retro-Catalogue — Small machines. Big possibilities.', 'Retro-Catalogue — Petites machines, grandes possibilités'],
   timelineMeta: [
-    'Explore 78 classic computers and game consoles from 1976 to 2000 in Retro-Catalogue’s illustrated timeline.',
-    'Découvrez 78 ordinateurs et consoles de 1976 à 2000 dans la chronologie illustrée de Retro-Catalogue.',
+    'Explore 100 classic computers and game consoles from 1972 to 2000 in Retro-Catalogue’s illustrated timeline.',
+    'Découvrez 100 ordinateurs et consoles de 1972 à 2000 dans la chronologie illustrée de Retro-Catalogue.',
   ],
   catalogueTitle: ['Computers and consoles · Retro-Catalogue', 'Ordinateurs et consoles · Retro-Catalogue'],
   catalogueMeta: [
-    'Browse computers and consoles from 1976 to 2000 in Retro-Catalogue.',
-    'Parcourez les ordinateurs et consoles de 1976 à 2000 dans Retro-Catalogue.',
+    'Browse computers and consoles from 1972 to 2000 in Retro-Catalogue.',
+    'Parcourez les ordinateurs et consoles de 1972 à 2000 dans Retro-Catalogue.',
   ],
   home: ['Retro-Catalogue home', 'Accueil de Retro-Catalogue'],
   navigation: ['Main navigation', 'Navigation principale'],
@@ -74,8 +74,8 @@ export const messages = {
   closeAbout: ['Close archive information', 'Fermer les informations sur les archives'],
   dialogTitle: ['Every machine has a story.', 'Chaque machine a son histoire.'],
   dialogIntro: [
-    'This illustrated timeline covers 78 computers and consoles from 1976 through 2000. Computers sit on the left; home consoles and handhelds sit on the right.',
-    'Cette chronologie illustrée présente 78 ordinateurs et consoles de 1976 à 2000. Les ordinateurs sont à gauche, et les consoles de salon et portables à droite.',
+    'This illustrated timeline covers 100 computers and consoles from 1972 through 2000. Computers sit on the left; home consoles and handhelds sit on the right.',
+    'Cette chronologie illustrée présente 100 ordinateurs et consoles de 1972 à 2000. Les ordinateurs sont à gauche, et les consoles de salon et portables à droite.',
   ],
   datesHeading: ['A note on dates', 'À propos des dates'],
   datesText: [
@@ -84,8 +84,8 @@ export const messages = {
   ],
   curiosityHeading: ['Follow your curiosity', 'Pour aller plus loin'],
   curiosityText: [
-    'Each machine links to Wikipedia for its broader history. The links below credit Wikimedia Commons photos, their authors, and their licenses. Card captions identify representative models and regional variants.',
-    'Chaque fiche renvoie à Wikipédia pour approfondir l’histoire de la machine. Les liens ci-dessous indiquent les photos de Wikimedia Commons, leurs auteurs et leurs licences. Les légendes des fiches précisent le modèle représenté ou la variante régionale.',
+    'Each machine links to Wikipedia for its broader history. The links below credit the hardware photos, their authors, and their licenses. Card captions identify representative models and regional variants.',
+    'Chaque fiche renvoie à Wikipédia pour approfondir l’histoire de la machine. Les liens ci-dessous indiquent la provenance des photos, leurs auteurs et leurs licences. Les légendes des fiches précisent le modèle représenté ou la variante régionale.',
   ],
   credits: ['Hardware photography & credits', 'Photographies et crédits'],
   dialogFooter: ['KEEP THE CURIOSITY. PASS IT ON.', 'RESTEZ CURIEUX, PARTAGEZ VOS DÉCOUVERTES.'],
@@ -135,6 +135,7 @@ export const messages = {
   browserEmulator: ['Browser emulator', 'Émulateur en ligne'],
   browserSimulator: ['Browser simulator', 'Simulateur en ligne'],
   desktopEmulator: ['Desktop emulator', 'Émulateur à installer'],
+  desktopSimulator: ['Desktop simulator', 'Simulateur à installer'],
   emulatorLinkLabel: [
     '{label} · {name} for {system} (opens in a new tab)',
     '{label} · {name} pour {system} (nouvel onglet)',
@@ -144,6 +145,7 @@ export const messages = {
     'Visiter r/{subreddit} sur Reddit (nouvel onglet)',
   ],
   trs80EmulatorScope: ['TRS-80 Models I and III', 'TRS-80 modèles I et III'],
+  homePongSimulatorScope: ['Requires Python and Pygame', 'Nécessite Python et Pygame'],
   sorcererEmulatorScope: ['Galaxians preloaded', 'Galaxians préchargé'],
   multivisionEmulatorScope: ['Space Armor via SG-1000 emulation', 'Space Armor via l’émulation de la SG-1000'],
   saturnEmulatorScope: ['Load a disc image and select Sega Saturn', 'Chargez une image disque et choisissez Sega Saturn'],
@@ -153,6 +155,7 @@ export const messages = {
   ],
   catalogueWikiLabel: ['{name} on Wikipedia (opens in a new tab)', '{name} sur Wikipédia (nouvel onglet)'],
   resources: ['Hardware & software', 'Matériel et logiciels'],
+  relatedSystems: ['Related systems', 'Systèmes apparentés'],
   resourceLabel: ['{name} (opens in a new tab)', '{name} (nouvel onglet)'],
   catalogYear: ['CATALOG YEAR · {year}', 'ANNÉE DU CATALOGUE · {year}'],
   catalogNote: ['Catalog note', 'Note du catalogue'],
