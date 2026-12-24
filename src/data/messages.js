@@ -136,6 +136,7 @@ export const messages = {
   browserSimulator: ['Browser simulator', 'Simulateur en ligne'],
   desktopEmulator: ['Desktop emulator', 'Émulateur à installer'],
   desktopSimulator: ['Desktop simulator', 'Simulateur à installer'],
+  retroarchCore: ['RetroArch core · {name}', 'Cœur RetroArch · {name}'],
   emulatorLinkLabel: [
     '{label} · {name} for {system} (opens in a new tab)',
     '{label} · {name} pour {system} (nouvel onglet)',

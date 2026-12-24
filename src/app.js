@@ -2,6 +2,7 @@ import { systems } from './data/systems.js';
 import { images } from './data/images.js';
 import { systemResources } from './data/resources.js';
 import { systemEmulators } from './data/emulators.js';
+import { systemRetroarchCores } from './data/retroarch-cores.js';
 import { systemSubreddits } from './data/subreddits.js';
 import { systemSpecs } from './data/specs.js';
 import { frenchSystems } from './data/systems-fr.js';
@@ -77,6 +78,8 @@ function card(system) {
   const redditUrl = `https://www.reddit.com/r/${subreddit}/`;
   const { name: emulator, url: emulatorUrl, kind = 'browserEmulator', scope } = systemEmulators[system.id];
   const emulatorLabel = t(kind);
+  const core = systemRetroarchCores[system.id];
+  const coreLabel = core ? t('retroarchCore', { name: core.name }) : '';
   const resourceLinks = resources.map(([title, url, frenchTitle]) => {
     const name = language === 'fr' ? frenchTitle ?? title : title;
     return `<li><a href="${escape(url)}" target="_blank" rel="noopener" aria-label="${escape(t('resourceLabel', { name }))}">${escape(name)} <span aria-hidden="true">↗</span></a></li>`;
@@ -91,7 +94,8 @@ function card(system) {
       <div class="card-links">
         <a class="wiki-link" href="${escape(system.wikipediaUrl)}" target="_blank" rel="noopener" aria-label="${escape(t('cardWikiLabel', { name: system.name }))}">${escape(t('cardWiki'))} <span aria-hidden="true">↗</span></a>
         <button class="wiki-link specs-link" type="button" data-specs="${system.id}" aria-haspopup="dialog" aria-controls="specs-dialog" aria-label="${escape(t('specsButtonLabel', { name: system.name }))}">${escape(t('specs'))}</button>
-        <a class="emulator-link" href="${escape(emulatorUrl)}" target="_blank" rel="noopener" title="${escape(emulator)}" aria-label="${escape(t('emulatorLinkLabel', { label: emulatorLabel, name: emulator, system: system.name }))}">${escape(emulatorLabel)} <span aria-hidden="true">↗</span></a>
+        ${emulatorUrl !== core?.url ? `<a class="emulator-link" href="${escape(emulatorUrl)}" target="_blank" rel="noopener" title="${escape(emulator)}" aria-label="${escape(t('emulatorLinkLabel', { label: emulatorLabel, name: emulator, system: system.name }))}">${escape(emulatorLabel)} <span aria-hidden="true">↗</span></a>` : ''}
+        ${core ? `<a class="emulator-link retroarch-core-link" href="${escape(core.url)}" target="_blank" rel="noopener" aria-label="${escape(t('resourceLabel', { name: coreLabel }))}">${escape(coreLabel)} <span aria-hidden="true">↗</span></a>` : ''}
         <a class="wiki-link reddit-link" href="${escape(redditUrl)}" target="_blank" rel="noopener" aria-label="${escape(t('redditLinkLabel', { subreddit }))}">r/${escape(subreddit)} <span aria-hidden="true">↗</span></a>
       </div>
       ${scope ? `<p class="emulator-scope">${escape(t(scope))}</p>` : ''}

@@ -396,6 +396,11 @@ dialog{border:1px solid var(--control-border);border-radius:5px;background:var(-
 .emulator-link span { line-height: 1; }
 .emulator-link:hover { border-color: var(--strong-border); }
 
+.retroarch-core-link {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
 .emulator-scope {
   margin-top: 6px;
   color: var(--muted);
